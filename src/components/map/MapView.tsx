@@ -73,17 +73,64 @@ export default function MapView({ activeSegments, onFacilitySelect }: MapViewPro
       instance.on('load', () => {
         if (!map.current) return;
 
-        // 1. Add GeoJSON source pointing to Next.js API route
+        // 1. Add GeoJSON source with clustering enabled below zoom level 9
         map.current.addSource('semiconductor-facilities', {
           type: 'geojson',
           data: '/api/facilities',
+          cluster: true,
+          clusterMaxZoom: 9,
+          clusterRadius: 50,
         });
 
-        // 2. Add circle layer with match expression for segment color coding
+        // 2. Add cluster circles layer
+        map.current.addLayer({
+          id: 'clusters',
+          type: 'circle',
+          source: 'semiconductor-facilities',
+          filter: ['has', 'point_count'],
+          paint: {
+            'circle-color': [
+              'step',
+              ['get', 'point_count'],
+              '#3b82f6', 5,
+              '#8b5cf6', 10,
+              '#ec4899',
+            ],
+            'circle-radius': [
+              'step',
+              ['get', 'point_count'],
+              18, 5,
+              24, 10,
+              30,
+            ],
+            'circle-stroke-width': 2,
+            'circle-stroke-color': '#ffffff',
+            'circle-opacity': 0.9,
+          },
+        });
+
+        // 3. Add cluster count symbol layer
+        map.current.addLayer({
+          id: 'cluster-count',
+          type: 'symbol',
+          source: 'semiconductor-facilities',
+          filter: ['has', 'point_count'],
+          layout: {
+            'text-field': '{point_count_abbreviated}',
+            'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
+            'text-size': 12,
+          },
+          paint: {
+            'text-color': '#ffffff',
+          },
+        });
+
+        // 4. Add unclustered facility points layer
         map.current.addLayer({
           id: 'facilities-layer',
           type: 'circle',
           source: 'semiconductor-facilities',
+          filter: ['!', ['has', 'point_count']],
           paint: {
             'circle-color': [
               'match',
@@ -109,7 +156,33 @@ export default function MapView({ activeSegments, onFacilitySelect }: MapViewPro
           },
         });
 
-        // 3. Interactive Popup & Drawer trigger on Click
+        // Cluster click event: Zoom in on cluster
+        map.current.on('click', 'clusters', (e) => {
+          if (!map.current) return;
+          const features = map.current.queryRenderedFeatures(e.point, { layers: ['clusters'] });
+          if (!features.length) return;
+
+          const clusterId = features[0].properties?.cluster_id;
+          const source = map.current.getSource('semiconductor-facilities') as mapboxgl.GeoJSONSource;
+
+          source.getClusterExpansionZoom(clusterId, (err, zoom) => {
+            if (err || !map.current) return;
+            const coordinates = (features[0].geometry as GeoJSON.Point).coordinates.slice() as [number, number];
+            map.current.easeTo({
+              center: coordinates,
+              zoom: zoom ?? 9,
+            });
+          });
+        });
+
+        map.current.on('mouseenter', 'clusters', () => {
+          if (map.current) map.current.getCanvas().style.cursor = 'pointer';
+        });
+        map.current.on('mouseleave', 'clusters', () => {
+          if (map.current) map.current.getCanvas().style.cursor = '';
+        });
+
+        // 5. Interactive Popup & Drawer trigger on unclustered point click
         map.current.on('click', 'facilities-layer', (e: mapboxgl.MapLayerMouseEvent) => {
           if (!e.features || !e.features[0]) return;
 
@@ -202,16 +275,19 @@ export default function MapView({ activeSegments, onFacilitySelect }: MapViewPro
     if (!map.current || !isLoaded || !map.current.getLayer('facilities-layer')) return;
 
     if (activeSegments && activeSegments.length > 0) {
-      map.current.setFilter('facilities-layer', [
-        'in',
-        ['get', 'segment'],
-        ['literal', activeSegments],
-      ]);
+      const segmentFilter = ['in', ['get', 'segment'], ['literal', activeSegments]];
+      map.current.setFilter('facilities-layer', ['all', ['!', ['has', 'point_count']], segmentFilter]);
+      map.current.setFilter('clusters', ['all', ['has', 'point_count'], segmentFilter]);
+      map.current.setFilter('cluster-count', ['all', ['has', 'point_count'], segmentFilter]);
     } else if (activeSegments && activeSegments.length === 0) {
-      // Hide all features if activeSegments is explicitly empty
-      map.current.setFilter('facilities-layer', ['==', ['get', 'segment'], '']);
+      const emptyFilter = ['==', ['get', 'segment'], ''];
+      map.current.setFilter('facilities-layer', emptyFilter);
+      map.current.setFilter('clusters', emptyFilter);
+      map.current.setFilter('cluster-count', emptyFilter);
     } else {
-      map.current.setFilter('facilities-layer', null);
+      map.current.setFilter('facilities-layer', ['!', ['has', 'point_count']]);
+      map.current.setFilter('clusters', ['has', 'point_count']);
+      map.current.setFilter('cluster-count', ['has', 'point_count']);
     }
   }, [activeSegments, isLoaded]);
 

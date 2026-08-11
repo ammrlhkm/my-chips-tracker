@@ -1,9 +1,10 @@
 // src/app/page.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import MapView from '@/components/map/MapView';
 import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
+import StatsBar from '@/components/ui/StatsBar';
 import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 import { Filter } from 'lucide-react';
 
@@ -26,7 +27,57 @@ export default function Home() {
     'R_AND_D_ACADEMIA',
   ]);
 
+  const [facilities, setFacilities] = useState<SemiconductorFacility[]>([]);
   const [selectedFacility, setSelectedFacility] = useState<SemiconductorFacility | null>(null);
+
+  // Fetch facilities dataset for StatsBar calculations & CSV export
+  useEffect(() => {
+    fetch('/api/facilities')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && Array.isArray(data.features)) {
+          const parsed = data.features.map((f: { properties: Record<string, unknown>; geometry?: { coordinates?: number[] } }) => {
+            const props = f.properties || {};
+            const coords = f.geometry?.coordinates || [];
+
+            let capabilities: string[] = [];
+            if (props.capabilities) {
+              if (Array.isArray(props.capabilities)) {
+                capabilities = props.capabilities as string[];
+              } else if (typeof props.capabilities === 'string') {
+                try {
+                  capabilities = JSON.parse(props.capabilities);
+                } catch {
+                  capabilities = [props.capabilities as string];
+                }
+              }
+            }
+
+            return {
+              id: String(props.id || ''),
+              name: String(props.name || ''),
+              slug: String(props.slug || ''),
+              parent_company: props.parent_company ? String(props.parent_company) : undefined,
+              ownership_type: (props.ownership_type || props.company_ownership || 'LOCAL_MNC') as SemiconductorFacility['ownership_type'],
+              segment: (props.segment || props.industry_segment || 'OSAT_ATP') as IndustrySegment,
+              address: String(props.address || ''),
+              state: String(props.state || ''),
+              industrial_zone: props.industrial_zone ? String(props.industrial_zone) : undefined,
+              longitude: coords[0] ?? Number(props.longitude) ?? 0,
+              latitude: coords[1] ?? Number(props.latitude) ?? 0,
+              description: props.description ? String(props.description) : undefined,
+              website_url: props.website_url ? String(props.website_url) : undefined,
+              year_established: props.year_established ? Number(props.year_established) : undefined,
+              estimated_workforce: props.estimated_workforce ? Number(props.estimated_workforce) : undefined,
+              capabilities,
+              is_nss_champion: Boolean(props.is_nss_champion),
+            };
+          });
+          setFacilities(parsed);
+        }
+      })
+      .catch((err) => console.error('Failed to fetch facilities:', err));
+  }, []);
 
   const toggleSegment = (segment: IndustrySegment) => {
     setActiveSegments((prev) =>
@@ -36,24 +87,34 @@ export default function Home() {
     );
   };
 
+  const filteredFacilities = facilities.filter((f) =>
+    activeSegments.includes(f.segment)
+  );
+
   return (
-    <main className="flex flex-col h-screen bg-slate-950 text-slate-100 p-4 gap-4">
+    <main className="flex flex-col h-screen bg-slate-950 text-slate-100 p-4 gap-4 overflow-hidden">
       {/* Header Bar */}
-      <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-slate-900 border border-slate-800 rounded-xl shadow-lg">
+      <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 bg-slate-900 border border-slate-800 rounded-xl shadow-lg shrink-0">
         <div>
           <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
             🇲🇾 Malaysian Semiconductor Ecosystem Tracker
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-400 mt-0.5">
             Interactive spatial mapping of IC Design, Wafer Fabs, OSAT, and ATE Equipment aligned with National Semiconductor Strategy (NSS) targets.
           </p>
         </div>
       </header>
 
+      {/* Real-time Aggregate StatsBar & Export Header */}
+      <StatsBar
+        facilities={filteredFacilities}
+        activeSegments={activeSegments}
+      />
+
       {/* Main Workspace */}
       <div className="flex flex-1 gap-4 overflow-hidden relative">
         {/* Left Control Panel */}
-        <aside className="w-64 bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-4 z-10">
+        <aside className="w-64 bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col gap-4 z-10 shrink-0 overflow-y-auto">
           <div className="flex items-center gap-2 font-semibold text-sm text-slate-200 border-b border-slate-800 pb-2">
             <Filter size={16} />
             <span>Value Chain Filters</span>
@@ -83,8 +144,8 @@ export default function Home() {
           </div>
         </aside>
 
-        {/* Map View */}
-        <section className="flex-1 relative h-full">
+        {/* Map View Workspace */}
+        <section className="flex-1 relative h-full rounded-xl overflow-hidden">
           <MapView
             activeSegments={activeSegments}
             onFacilitySelect={(facility) => setSelectedFacility(facility)}
