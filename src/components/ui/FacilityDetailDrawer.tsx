@@ -1,8 +1,9 @@
 // src/components/ui/FacilityDetailDrawer.tsx
 'use client';
 
-import { SemiconductorFacility, IndustrySegment, CompanyOwnership } from '@/lib/types';
-import { X, ExternalLink, MapPin, Building2, Cpu, Globe, Award, Users, Calendar } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { SemiconductorFacility, IndustrySegment, CompanyOwnership, NSSMilestone } from '@/lib/types';
+import { X, ExternalLink, MapPin, Building2, Cpu, Globe, Award, Users, Calendar, CheckCircle2, Clock, Zap } from 'lucide-react';
 
 interface FacilityDetailDrawerProps {
   facility: SemiconductorFacility | null;
@@ -26,7 +27,24 @@ const OWNERSHIP_BADGES: Record<CompanyOwnership, { label: string; style: string 
 };
 
 export default function FacilityDetailDrawer({ facility, onClose }: FacilityDetailDrawerProps) {
+  const [milestones, setMilestones] = useState<NSSMilestone[]>([]);
+
+  useEffect(() => {
+    fetch('/api/nss-milestones')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setMilestones(data);
+        }
+      })
+      .catch((err) => console.error('Failed to fetch NSS milestones:', err));
+  }, []);
+
   if (!facility) return null;
+
+  const facilityMilestones = milestones.filter(
+    (m) => m.facility_slug === facility.slug
+  );
 
   const segmentInfo = SEGMENT_LABELS[facility.segment] || {
     label: facility.segment?.replace(/_/g, ' ') || 'Semiconductor',
@@ -40,7 +58,6 @@ export default function FacilityDetailDrawer({ facility, onClose }: FacilityDeta
     style: 'bg-slate-800 text-slate-300 border-slate-700',
   };
 
-  // Safely parse capabilities array if stringified
   const capabilitiesList: string[] = Array.isArray(facility.capabilities)
     ? facility.capabilities
     : typeof facility.capabilities === 'string'
@@ -121,9 +138,35 @@ export default function FacilityDetailDrawer({ facility, onClose }: FacilityDeta
                   NSS Champion Facility
                 </h4>
                 <p className="text-xs text-emerald-400/80 mt-0.5 leading-relaxed">
-                  Recognized key facility aligned with Malaysia National Semiconductor Strategy targets.
+                  Key strategic facility aligned with National Semiconductor Strategy (NSS) targets and MIDA investment incentives.
                 </p>
               </div>
+            </div>
+          )}
+
+          {/* NSS & Government Strategy Alignment Section */}
+          {facilityMilestones.length > 0 && (
+            <div className="space-y-2 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+              <h4 className="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Zap size={14} className="text-purple-400" />
+                <span>NSS & Government Strategy Alignment</span>
+              </h4>
+
+              {facilityMilestones.map((m) => (
+                <div key={m.id} className="space-y-1.5 text-xs text-slate-300 pt-2 border-t border-slate-800/80">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-white leading-tight">{m.initiative_name}</span>
+                    <span className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                      m.status === 'ACHIEVED' ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-amber-950 text-amber-300 border border-amber-800'
+                    }`}>
+                      {m.status.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed"><strong className="text-slate-300">Target:</strong> {m.target_objective}</p>
+                  <p className="text-[11px] text-emerald-400/90 leading-relaxed"><strong className="text-emerald-300">Progress:</strong> {m.current_progress}</p>
+                  <div className="text-[10px] text-slate-500 font-mono">Source: {m.source_document}</div>
+                </div>
+              ))}
             </div>
           )}
 

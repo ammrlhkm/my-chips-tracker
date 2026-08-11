@@ -32,6 +32,33 @@ export interface SemiconductorFacility {
   estimated_workforce?: number;
   capabilities: string[];
   is_nss_champion: boolean;
+  nss_milestones?: NSSMilestone[];
+}
+
+export type NSSPillar =
+  | 'TALENT_DEVELOPMENT'
+  | 'FRONT_END_FABS'
+  | 'ADVANCED_PACKAGING'
+  | 'LOCAL_DESIGN_CHAMPIONS'
+  | 'EQUIPMENT_SUPPLY_CHAIN';
+
+export type NSSStatus =
+  | 'PLANNED'
+  | 'IN_PROGRESS'
+  | 'ACHIEVED'
+  | 'BEHIND_SCHEDULE';
+
+export interface NSSMilestone {
+  id: string;
+  facility_id?: string;
+  facility_slug?: string;
+  initiative_name: string;
+  pillar: NSSPillar;
+  target_objective: string;
+  current_progress: string;
+  status: NSSStatus;
+  source_document: string;
+  last_updated?: string;
 }
 
 export interface FacilityGeoJSONProperties extends Omit<SemiconductorFacility, 'longitude' | 'latitude'> {}

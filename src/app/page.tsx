@@ -6,6 +6,7 @@ import MapView from '@/components/map/MapView';
 import LeftSidebar from '@/components/ui/LeftSidebar';
 import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
 import StatsBar from '@/components/ui/StatsBar';
+import NSSProgressBanner from '@/components/ui/NSSProgressBanner';
 import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 
 export default function Home() {
@@ -79,6 +80,9 @@ export default function Home() {
           </p>
         </div>
       </header>
+
+      {/* Top Progress & Policy Gauge Banner */}
+      <NSSProgressBanner />
 
       {/* Real-time Aggregate KPI & Export StatsBar */}
       <StatsBar facilities={filteredFacilities} />
