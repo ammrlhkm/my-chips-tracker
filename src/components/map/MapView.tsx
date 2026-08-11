@@ -42,6 +42,19 @@ export default function MapView({
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasToken, setHasToken] = useState<boolean | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [geoJsonData, setGeoJsonData] = useState<GeoJSON.FeatureCollection | null>(null);
+
+  // Fetch full GeoJSON data on component mount
+  useEffect(() => {
+    fetch('/api/facilities')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && data.type === 'FeatureCollection') {
+          setGeoJsonData(data);
+        }
+      })
+      .catch((err) => console.error('Failed to fetch GeoJSON for map:', err));
+  }, []);
 
   useEffect(() => {
     const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
@@ -60,7 +73,7 @@ export default function MapView({
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/dark-v11',
         center: [101.5, 4.2],
-        zoom: 6.5,
+        zoom: 6.2,
         pitch: 0,
       });
 
@@ -84,10 +97,10 @@ export default function MapView({
         // 1. Add GeoJSON source with point clustering enabled below zoom level 9
         map.current.addSource('semiconductor-facilities', {
           type: 'geojson',
-          data: '/api/facilities',
+          data: { type: 'FeatureCollection', features: [] },
           cluster: true,
           clusterMaxZoom: 9,
-          clusterRadius: 40,
+          clusterRadius: 45,
         });
 
         // 2. Add Cluster Circles layer
@@ -100,20 +113,20 @@ export default function MapView({
             'circle-color': [
               'step',
               ['get', 'point_count'],
-              '#2563eb', 4,
-              '#9333ea', 8,
-              '#e11d48',
+              '#2563eb', 4,   // Blue for small clusters
+              '#9333ea', 8,   // Purple for medium clusters
+              '#e11d48',      // Rose for large clusters
             ],
             'circle-radius': [
               'step',
               ['get', 'point_count'],
-              16, 4,
-              22, 8,
-              28,
+              18, 4,
+              24, 8,
+              30,
             ],
-            'circle-stroke-width': 2,
+            'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
-            'circle-opacity': 0.85,
+            'circle-opacity': 0.9,
           },
         });
 
@@ -126,7 +139,7 @@ export default function MapView({
           layout: {
             'text-field': '{point_count_abbreviated}',
             'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'],
-            'text-size': 12,
+            'text-size': 13,
           },
           paint: {
             'text-color': '#ffffff',
@@ -166,7 +179,7 @@ export default function MapView({
           },
         });
 
-        // Cluster Click: Zoom in on cluster center
+        // Cluster Click: Zoom in smoothly on cluster center
         map.current.on('click', 'clusters', (e) => {
           if (!map.current) return;
           const features = map.current.queryRenderedFeatures(e.point, { layers: ['clusters'] });
@@ -181,6 +194,7 @@ export default function MapView({
             map.current.easeTo({
               center: coordinates,
               zoom: (zoom ?? 10) + 0.5,
+              duration: 800,
             });
           });
         });
@@ -312,29 +326,27 @@ export default function MapView({
     };
   }, []);
 
-  // Synchronize map layer filter with filteredFacilities prop
+  // Update Mapbox GeoJSON source data dynamically whenever filteredFacilities or geoJsonData updates
   useEffect(() => {
-    if (!map.current || !isLoaded || !map.current.getLayer('facilities-layer')) return;
+    if (!map.current || !isLoaded) return;
+    const source = map.current.getSource('semiconductor-facilities') as mapboxgl.GeoJSONSource;
+    if (!source) return;
 
-    if (filteredFacilities && Array.isArray(filteredFacilities)) {
-      const allowedSlugs = filteredFacilities.map((f) => f.slug);
-      if (allowedSlugs.length === 0) {
-        const hideAll = ['==', ['get', 'slug'], '___NON_EXISTENT___'];
-        map.current.setFilter('facilities-layer', hideAll);
-        map.current.setFilter('clusters', hideAll);
-        map.current.setFilter('cluster-count', hideAll);
-      } else {
-        const slugFilter = ['in', ['get', 'slug'], ['literal', allowedSlugs]];
-        map.current.setFilter('facilities-layer', ['all', ['!', ['has', 'point_count']], slugFilter]);
-        map.current.setFilter('clusters', ['all', ['has', 'point_count'], slugFilter]);
-        map.current.setFilter('cluster-count', ['all', ['has', 'point_count'], slugFilter]);
-      }
-    } else {
-      map.current.setFilter('facilities-layer', ['!', ['has', 'point_count']]);
-      map.current.setFilter('clusters', ['has', 'point_count']);
-      map.current.setFilter('cluster-count', ['has', 'point_count']);
+    if (geoJsonData && filteredFacilities) {
+      const allowedSlugs = new Set(filteredFacilities.map((f) => f.slug));
+      const filteredFeatures = geoJsonData.features.filter((feat) => {
+        const slug = feat.properties?.slug;
+        return slug && allowedSlugs.has(slug);
+      });
+
+      source.setData({
+        type: 'FeatureCollection',
+        features: filteredFeatures,
+      });
+    } else if (geoJsonData) {
+      source.setData(geoJsonData);
     }
-  }, [filteredFacilities, isLoaded]);
+  }, [filteredFacilities, geoJsonData, isLoaded]);
 
   // Smoothly fly map view to target facility coordinates when triggered from LeftSidebar
   useEffect(() => {
