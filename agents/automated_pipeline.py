@@ -58,6 +58,7 @@ class NSSMilestoneSchema(BaseModel):
     current_progress: str = Field(description="Key milestone achieved to date.")
     status: str = Field(description="MUST be one of: 'PLANNED', 'IN_PROGRESS', 'ACHIEVED', 'BEHIND_SCHEDULE'")
     source_document: str = Field(description="Official source document or release name.")
+    source_url: str = Field(description="Official URL link to press release or policy document.")
 
 
 def is_valid_malaysian_geofence(address: str, state: str) -> bool:

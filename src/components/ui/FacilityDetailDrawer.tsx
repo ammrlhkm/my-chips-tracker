@@ -164,7 +164,20 @@ export default function FacilityDetailDrawer({ facility, onClose }: FacilityDeta
                   </div>
                   <p className="text-[11px] text-slate-400 leading-relaxed"><strong className="text-slate-300">Target:</strong> {m.target_objective}</p>
                   <p className="text-[11px] text-emerald-400/90 leading-relaxed"><strong className="text-emerald-300">Progress:</strong> {m.current_progress}</p>
-                  <div className="text-[10px] text-slate-500 font-mono">Source: {m.source_document}</div>
+                  <div className="text-[10px] text-slate-500 font-mono flex items-center justify-between pt-1">
+                    <span>Source: {m.source_document}</span>
+                    {m.source_url && (
+                      <a
+                        href={m.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-purple-400 hover:text-purple-300 font-sans font-semibold transition-colors"
+                      >
+                        <span>Verify Source</span>
+                        <ExternalLink size={11} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

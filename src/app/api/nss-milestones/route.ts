@@ -10,9 +10,10 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     initiative_name: 'NSS Phase 1 Target: World Largest SiC Power Fab',
     pillar: 'FRONT_END_FABS',
     target_objective: 'Establish Kulim as global 200mm/300mm Silicon Carbide (SiC) & GaN mega-fab hub with €5B investment target.',
-    current_progress: 'Module 1 200mm SiC cleanroom operational; Module 2 construction underway.',
+    current_progress: 'Module 1 200mm SiC cleanroom operational; Module 2 construction active.',
     status: 'ACHIEVED',
     source_document: 'National Semiconductor Strategy Launch (May 2024)',
+    source_url: 'https://www.mida.gov.my/media-release/infineon-builds-the-worlds-largest-200mm-silicon-carbide-power-fab-in-kulim-malaysia/',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -24,6 +25,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'Tool installation and cleanroom qualification completed in Batu Kawan.',
     status: 'IN_PROGRESS',
     source_document: 'MIDA E&E Industrial Report 2024',
+    source_url: 'https://www.mida.gov.my/industries/manufacturing/electrical-and-electronics/',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -35,6 +37,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'PFCC Puchong Park 1 fully leased to 12 fabless teams; EDA server farm operational.',
     status: 'ACHIEVED',
     source_document: 'Selangor Information Technology & Digital Economy Corporation (SIDEC)',
+    source_url: 'https://myicpark.com',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -46,6 +49,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'Successful silicon validation on 5nm FinFET process node.',
     status: 'ACHIEVED',
     source_document: 'MIDA High-Tech Investment Release',
+    source_url: 'https://www.skyechip.com',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -57,6 +61,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: '12,500 engineers and graduates trained through Academy in Industry & MIMOS courses.',
     status: 'IN_PROGRESS',
     source_document: 'Ministry of Economy & MITI Strategy Roadmap',
+    source_url: 'https://www.miti.gov.my',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -68,6 +73,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'RM645M capital expenditure expansion active for high-voltage automotive nodes.',
     status: 'IN_PROGRESS',
     source_document: 'Khazanah & DNeX Annual Strategy Report',
+    source_url: 'https://www.silterra.com',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -79,6 +85,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'Exporting SiC power semiconductor ATE testers to US, Europe, and China OEMs.',
     status: 'ACHIEVED',
     source_document: 'MSIA Industry Report 2024',
+    source_url: 'https://msia.org.my',
     last_updated: '2026-08-11T12:00:00Z',
   },
   {
@@ -90,6 +97,7 @@ const INITIAL_NSS_MILESTONES: NSSMilestone[] = [
     current_progress: 'Global supplier of ultra-high precision dispensing equipment for advanced packaging.',
     status: 'ACHIEVED',
     source_document: 'MIDA E&E Progress Report',
+    source_url: 'https://nswautomation.com',
     last_updated: '2026-08-11T12:00:00Z',
   },
 ];
@@ -106,12 +114,12 @@ export async function GET() {
         .select('*');
 
       if (!error && data && data.length > 0) {
-        return Response.json(data);
+        return NextResponse.json(data);
       }
     } catch {
       // Fall back to INITIAL_NSS_MILESTONES if table is not present
     }
   }
 
-  return Response.json(INITIAL_NSS_MILESTONES);
+  return NextResponse.json(INITIAL_NSS_MILESTONES);
 }

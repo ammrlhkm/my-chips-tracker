@@ -2,7 +2,6 @@
 -- Malaysian Semiconductor Ecosystem Tracker
 -- National Semiconductor Strategy (NSS) Progress & Policy Milestones Schema Migration
 
--- 1. Create Enums for NSS Pillars and Statuses
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'nss_pillar') THEN
@@ -25,7 +24,6 @@ BEGIN
     END IF;
 END$$;
 
--- 2. Create nss_milestones Table
 CREATE TABLE IF NOT EXISTS nss_milestones (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     facility_id UUID REFERENCES semiconductor_facilities(id) ON DELETE SET NULL,
@@ -36,25 +34,25 @@ CREATE TABLE IF NOT EXISTS nss_milestones (
     current_progress TEXT NOT NULL,
     status nss_status NOT NULL DEFAULT 'IN_PROGRESS',
     source_document TEXT NOT NULL,
+    source_url TEXT,
     last_updated TIMESTAMPTZ DEFAULT NOW(),
     CONSTRAINT unique_facility_initiative UNIQUE (facility_slug, initiative_name)
 );
 
--- Index for efficient joining and querying
 CREATE INDEX IF NOT EXISTS idx_nss_milestones_pillar ON nss_milestones(pillar);
 CREATE INDEX IF NOT EXISTS idx_nss_milestones_facility_slug ON nss_milestones(facility_slug);
 
--- 3. Seed Initial Policy & National Strategy Milestones
-INSERT INTO nss_milestones (facility_slug, initiative_name, pillar, target_objective, current_progress, status, source_document)
+INSERT INTO nss_milestones (facility_slug, initiative_name, pillar, target_objective, current_progress, status, source_document, source_url)
 VALUES
 (
     'infineon-technologies-kulim-fab3',
     'NSS Phase 1 Target: World Largest SiC Power Fab',
     'FRONT_END_FABS',
     'Establish Kulim as global 200mm/300mm Silicon Carbide (SiC) & GaN mega-fab hub with €5B investment target.',
-    'Module 1 200mm SiC cleanroom operational; Module 2 construction underway.',
+    'Module 1 200mm SiC cleanroom operational; Module 2 construction active.',
     'ACHIEVED',
-    'National Semiconductor Strategy Launch (May 2024)'
+    'National Semiconductor Strategy Launch (May 2024)',
+    'https://www.mida.gov.my/media-release/infineon-builds-the-worlds-largest-200mm-silicon-carbide-power-fab-in-kulim-malaysia/'
 ),
 (
     'intel-batu-kawan-km9',
@@ -63,7 +61,8 @@ VALUES
     'Commission Intel KM9 $7B mega-site for next-gen 3D disaggregated chiplet packaging & die bonding.',
     'Tool installation and cleanroom qualification completed in Batu Kawan.',
     'IN_PROGRESS',
-    'MIDA E&E Industrial Report 2024'
+    'MIDA E&E Industrial Report 2024',
+    'https://www.mida.gov.my/industries/manufacturing/electrical-and-electronics/'
 ),
 (
     'selangor-ic-design-park-hub',
@@ -72,7 +71,8 @@ VALUES
     'Establish 10 local IC design champions with RM1B+ market valuation and 300+ fabless engineers.',
     'PFCC Puchong Park 1 fully leased to 12 fabless teams; EDA server farm operational.',
     'ACHIEVED',
-    'Selangor Information Technology & Digital Economy Corporation (SIDEC)'
+    'Selangor Information Technology & Digital Economy Corporation (SIDEC)',
+    'https://myicpark.com'
 ),
 (
     'skyechip-semi-selangor',
@@ -81,7 +81,8 @@ VALUES
     'Tape-out 4nm/5nm HBM3 memory controller & AI accelerator silicon IP for global cloud OEMs.',
     'Successful silicon validation on 5nm FinFET process node.',
     'ACHIEVED',
-    'MIDA High-Tech Investment Release'
+    'MIDA High-Tech Investment Release',
+    'https://www.skyechip.com'
 ),
 (
     'mimos-berhad-national-wafer-fab',
@@ -90,7 +91,8 @@ VALUES
     'Train 60,000 high-skilled Malaysian semiconductor engineers, IC designers, and fab technicians by 2030.',
     '12,500 engineers and graduates trained through Academy in Industry & MIMOS semiconductor courses.',
     'IN_PROGRESS',
-    'Ministry of Economy & MITI Strategy Roadmap'
+    'Ministry of Economy & MITI Strategy Roadmap',
+    'https://www.miti.gov.my'
 ),
 (
     'silterra-malaysia',
@@ -99,7 +101,8 @@ VALUES
     'Expand 200mm specialty foundry capacity for automotive MEMS, CMOS image sensors, and BCD process.',
     'RM645M capital expenditure expansion active for high-voltage automotive nodes.',
     'IN_PROGRESS',
-    'Khazanah & DNeX Annual Strategy Report'
+    'Khazanah & DNeX Annual Strategy Report',
+    'https://www.silterra.com'
 ),
 (
     'pentamaster-corporation-berhad',
@@ -108,7 +111,8 @@ VALUES
     'Localize 40%+ of semiconductor ATE test handlers, optical vision inspection, and burn-in hardware.',
     'Exporting SiC power semiconductor ATE testers to US, Europe, and China OEMs.',
     'ACHIEVED',
-    'MSIA Industry Report 2024'
+    'MSIA Industry Report 2024',
+    'https://msia.org.my'
 ),
 (
     'nsw-automation-puchong',
@@ -117,11 +121,13 @@ VALUES
     'Supply 3D packaging sub-nano fluid micro-dispensing equipment for micro-LED & SiP packaging.',
     'Global supplier of ultra-high precision dispensing equipment for advanced packaging.',
     'ACHIEVED',
-    'MIDA E&E Progress Report'
+    'MIDA E&E Progress Report',
+    'https://nswautomation.com'
 )
 ON CONFLICT (facility_slug, initiative_name) DO UPDATE SET
     target_objective = EXCLUDED.target_objective,
     current_progress = EXCLUDED.current_progress,
     status = EXCLUDED.status,
     source_document = EXCLUDED.source_document,
+    source_url = EXCLUDED.source_url,
     last_updated = NOW();

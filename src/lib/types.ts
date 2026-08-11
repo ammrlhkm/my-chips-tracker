@@ -58,6 +58,7 @@ export interface NSSMilestone {
   current_progress: string;
   status: NSSStatus;
   source_document: string;
+  source_url?: string;
   last_updated?: string;
 }
 

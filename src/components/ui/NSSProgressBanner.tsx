@@ -8,14 +8,10 @@ import {
   Users,
   Building,
   Target,
-  ChevronDown,
-  ChevronUp,
   ExternalLink,
   CheckCircle2,
   Clock,
-  Sparkles,
   Zap,
-  Layers,
   X
 } from 'lucide-react';
 
@@ -206,8 +202,19 @@ export default function NSSProgressBanner() {
                       <div><strong className="text-emerald-400">Current Milestone:</strong> {item.current_progress}</div>
                     </div>
 
-                    <div className="text-[11px] text-slate-500 flex items-center justify-between pt-1 font-mono">
+                    <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1 font-mono">
                       <span>Source: {item.source_document}</span>
+                      {item.source_url && (
+                        <a
+                          href={item.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-1 text-purple-400 hover:text-purple-300 font-sans font-semibold transition-colors"
+                        >
+                          <span>Verify Official Source</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
                     </div>
                   </div>
                 );
