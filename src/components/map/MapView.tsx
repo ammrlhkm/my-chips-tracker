@@ -68,14 +68,23 @@ export default function MapView({
     if (map.current || !mapContainer.current) return;
 
     try {
-      // Centered on Peninsular & East Malaysia with flat 2D top-down orientation (pitch: 0)
+      // Centered on Peninsular & East Malaysia with locked 2D top-down orientation (no tilt, no rotation)
       const instance = new mapboxgl.Map({
         container: mapContainer.current,
         style: 'mapbox://styles/mapbox/dark-v11',
         center: [101.5, 4.2],
         zoom: 6.2,
         pitch: 0,
+        bearing: 0,
+        dragRotate: false,
+        touchPitch: false,
+        pitchWithRotate: false,
+        maxPitch: 0,
+        minPitch: 0,
       });
+
+      // Disable touch & gesture rotation handlers
+      instance.touchZoomRotate.disableRotation();
 
       map.current = instance;
 
