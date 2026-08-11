@@ -6,7 +6,7 @@ import { Download, Award, Globe2, Building, Cpu, Layers } from 'lucide-react';
 
 interface StatsBarProps {
   facilities: SemiconductorFacility[];
-  activeSegments: IndustrySegment[];
+  activeSegments?: IndustrySegment[];
 }
 
 export default function StatsBar({ facilities, activeSegments }: StatsBarProps) {
