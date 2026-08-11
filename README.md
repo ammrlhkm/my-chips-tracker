@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🇲🇾 Malaysian Semiconductor Ecosystem Tracker
 
-## Getting Started
+An interactive spatial intelligence platform mapping the value chain of Malaysia's semiconductor ecosystem—inspired by the EU Chips Ecosystem Tracker and aligned with strategic targets under Malaysia's **National Semiconductor Strategy (NSS)** and **New Industrial Master Plan (NIMP) 2030**.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)
+![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-3.0-000000?style=flat&logo=mapbox)
+![Supabase](https://img.shields.io/badge/Supabase-PostGIS-3FCF8E?style=flat&logo=supabase)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## ⚡ Key Features
+
+- **Spatial Value-Chain Mapping:** Color-coded vector mapping for IC Design, Wafer Fabrication, OSAT/Packaging, ATE Equipment, Materials & Chemicals, R&D & Academia, and Data Center AI.
+- **77+ High-Precision Domestic Facilities:** Tracking multi-site facilities down to building/unit level across Penang, Kulim (Kedah), Selangor, Melaka, Negeri Sembilan, Johor, Perak, Sarawak, and Kuala Lumpur.
+- **Strict Malaysian Geofencing Engine:** Automated pipeline filters out non-domestic entities to preserve dataset integrity.
+- **Multi-Site Corporate Tracking:** Supports multiple distinct physical sites per corporate parent (e.g., SkyeChip Penang @ Suntech vs SkyeChip Selangor @ PFCC Tower 4; Intel Bayan Lepas vs Intel Batu Kawan vs Intel Kulim).
+- **Executive Analytics Bar (`StatsBar`):** Real-time KPI summary displaying visible facilities count, Domestic vs. Foreign MNC ownership ratio, and National Semiconductor Strategy (NSS) Champion alignment.
+- **Interactive Facility Detail Drawer (`FacilityDetailDrawer`):** Dark glassmorphism slide-over panel displaying plant capabilities, workforce estimates, address details, and official links.
+- **CSV Data Exporter:** One-click structured export of active map datasets for market analysis and policy research.
+- **PostGIS Engine:** Native PostGIS spatial queries (`ST_SetSRID`, `ST_AsGeoJSON`) via Supabase RPC functions (`agent_upsert_facility`).
+
+---
+
+## 🛠️ Tech Stack & Architecture
+
+- **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS, Lucide Icons.
+- **Mapping:** Mapbox GL JS (`mapbox-gl`).
+- **Database Layer:** Supabase (PostgreSQL with PostGIS extension enabled).
+- **Data Ingestion Swarm:** Python pipeline (`agents/automated_pipeline.py`) using BeautifulSoup directory crawlers, `pydantic` validation, `google-genai` (Gemini API), and PostGIS RPC functions.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+┌─────────────────────────────────────────────────────────────────┐
+│                    NEXT.JS APP ROUTER (UI)                      │
+│  MapView Canvas  │  StatsBar  │  FilterPanel  │  DetailDrawer   │
+└────────────────────────────────┬────────────────────────────────┘
+                                 │ GeoJSON / REST API
+                                 ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                 NEXT.JS ROUTE HANDLER (/api/facilities)         │
+│               Executes PostGIS RPC Function via Supabase         │
+└────────────────────────────────┬────────────────────────────────┘
+                                 │ SQL Query
+                                 ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                  SUPABASE POSTGRESQL + POSTGIS                  │
+│   semiconductor_facilities Table (GEOGRAPHY POINT 4326)         │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started Locally
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Clone repository & install dependencies:**
+   ```bash
+   git clone https://github.com/ammrlhkm/my-chips-tracker.git
+   cd my-chips-tracker
+   npm install
+   ```
 
-## Learn More
+2. **Configure environment variables:**
+   Create a `.env.local` file:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://<your-supabase-id>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.eyJ1...
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Run local development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Verify TypeScript compilation & production build:**
+   ```bash
+   npx tsc --noEmit && npm run build
+   ```
