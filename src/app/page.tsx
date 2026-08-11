@@ -7,6 +7,7 @@ import LeftSidebar from '@/components/ui/LeftSidebar';
 import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
 import StatsBar from '@/components/ui/StatsBar';
 import NSSProgressBanner from '@/components/ui/NSSProgressBanner';
+import MalaysiaFlag from '@/components/ui/MalaysiaFlag';
 import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 
 export default function Home() {
@@ -72,8 +73,9 @@ export default function Home() {
       {/* Platform Header */}
       <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl shadow-lg shrink-0 backdrop-blur-md">
         <div>
-          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-            🇲🇾 Malaysian Semiconductor Ecosystem Tracker
+          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
+            <MalaysiaFlag className="w-7 h-4.5 rounded-xs" />
+            <span>Malaysian Semiconductor Ecosystem Tracker</span>
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">
             Spatial intelligence platform mapping Malaysia&apos;s semiconductor value chain aligned with National Semiconductor Strategy (NSS) targets.
