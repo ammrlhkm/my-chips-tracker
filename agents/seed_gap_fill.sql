@@ -1,6 +1,6 @@
 -- agents/seed_gap_fill.sql
 -- Malaysian Semiconductor Ecosystem Tracker
--- Gap Fill Migration Script: Fabless IC Design Houses, Niche Equipment & Substrates
+-- High-Precision Site Multi-Subsidiary Migration Script
 
 -- 1. Helper Function Definition
 CREATE OR REPLACE FUNCTION agent_upsert_facility(
@@ -78,41 +78,21 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- 2. Upsert Gap Fill Entities
+-- 2. High-Precision Physical Sites Ingestion
 
--- Infinecs Systems (Bayan Lepas, Penang) - IC_DESIGN
+-- Weeroc Space Sdn Bhd (Puchong, Selangor)
 SELECT agent_upsert_facility(
-  'Infinecs Systems',
-  'infinecs-systems',
-  'Infinecs Systems Sdn. Bhd.',
-  'LOCAL_SME_STARTUP',
-  'IC_DESIGN',
-  'Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang',
-  'Penang',
-  'Bayan Lepas Free Industrial Zone',
-  100.2870,
-  5.2950,
-  'Specialist Malaysian IC design and silicon engineering house providing full turnkey ASIC development, SoC design, and DFT verification.',
-  'https://www.infinecs.com',
-  2016,
-  120,
-  ARRAY['IC_DESIGN', 'ASIC', 'soc-design', 'dft-verification', 'rtl-design', 'silicon-engineering'],
-  true
-);
-
--- Weeroc Space (Cyberjaya, Selangor) - IC_DESIGN
-SELECT agent_upsert_facility(
-  'Weeroc Space',
-  'weeroc-space',
+  'Weeroc Space Sdn Bhd',
+  'weeroc-space-puchong',
   'Weeroc SAS',
   'FOREIGN_MNC',
   'IC_DESIGN',
-  'Persiaran APEC, 63000 Cyberjaya, Selangor',
+  '5F-01, Tower 4, PFCC, Jalan Puteri 1/2, Bandar Puteri Puchong, 47100 Puchong, Selangor',
   'Selangor',
-  'Cyberjaya Tech Hub',
-  101.6560,
-  2.9220,
-  'Fabless IC design company specialized in radiation-hardened analog and mixed-signal ASICs for space and aerospace electronics.',
+  'Selangor IC Design Park',
+  101.6171,
+  3.0251,
+  'Fabless IC design company specialized in radiation-hardened analog and mixed-signal ASICs for space and aerospace.',
   'https://www.weeroc.com',
   2019,
   45,
@@ -120,130 +100,190 @@ SELECT agent_upsert_facility(
   false
 );
 
--- Efinix Technology (M) Sdn Bhd (Bayan Lepas, Penang) - IC_DESIGN
+-- SkyeChip Semi Sdn Bhd (Selangor Site)
 SELECT agent_upsert_facility(
-  'Efinix Technology (M) Sdn Bhd',
-  'efinix-technology-malaysia',
+  'SkyeChip Semi Sdn Bhd (Selangor Site)',
+  'skyechip-semi-selangor',
+  'SkyeChip Sdn Bhd',
+  'LOCAL_SME_STARTUP',
+  'IC_DESIGN',
+  'Lot No. 3F-1&2, 3rd Floor, Tower 4, @PFCC, Jalan Puteri 1/2, Bandar Puteri, 47100 Puchong, Selangor',
+  'Selangor',
+  'Selangor IC Design Park',
+  101.6169,
+  3.0250,
+  'High-performance IP and ASIC design house specializing in AI accelerators and HBM3 controllers.',
+  'https://www.skyechip.com',
+  2019,
+  120,
+  ARRAY['IC_DESIGN', 'ASIC', 'hbm3-controller', 'ai-accelerator', 'finfet-nodes'],
+  true
+);
+
+-- SkyeChip Technology Sdn Bhd (Penang Site)
+SELECT agent_upsert_facility(
+  'SkyeChip Technology Sdn Bhd (Penang Site)',
+  'skyechip-technology-penang',
+  'SkyeChip Sdn Bhd',
+  'LOCAL_SME_STARTUP',
+  'IC_DESIGN',
+  '1-18-12, Suntech @ Penang Cybercity, Lintang Mayang Pasir 3, 11950 Bayan Baru, Penang',
+  'Penang',
+  'Penang Cybercity',
+  100.2831,
+  5.3235,
+  'SkyeChip Penang silicon engineering and R&D validation site.',
+  'https://www.skyechip.com',
+  2021,
+  60,
+  ARRAY['IC_DESIGN', 'silicon-verification', 'pcie-gen6-ip', 'dft-verification'],
+  true
+);
+
+-- MaiStorage / Phison Malaysia (Selangor)
+SELECT agent_upsert_facility(
+  'MaiStorage / Phison Malaysia',
+  'maistorage-phison-malaysia',
+  'Phison Electronics / MAI Storage',
+  'LOCAL_SME_STARTUP',
+  'IC_DESIGN',
+  'Selangor IC Design Park, PFCC, Bandar Puteri Puchong, 47100 Puchong, Selangor',
+  'Selangor',
+  'Selangor IC Design Park',
+  101.6173,
+  3.0252,
+  'Storage controller IC design, NAND flash controller architecture, and micro-SaaS storage testing.',
+  'https://www.phison.com',
+  2024,
+  80,
+  ARRAY['IC_DESIGN', 'nand-controller-design', 'flash-memory-ic', 'pcie-ssd-controller'],
+  true
+);
+
+-- Infinecs Systems (Penang)
+SELECT agent_upsert_facility(
+  'Infinecs Systems',
+  'infinecs-systems-penang',
+  'Infinecs Systems Sdn. Bhd.',
+  'LOCAL_SME_STARTUP',
+  'IC_DESIGN',
+  'Suntech @ Penang Cybercity, Lintang Mayang Pasir 3, 11950 Bayan Baru, Penang',
+  'Penang',
+  'Penang Cybercity',
+  100.2833,
+  5.3237,
+  'Turnkey ASIC development, SoC design services, and silicon verification center.',
+  'https://www.infinecs.com',
+  2016,
+  120,
+  ARRAY['IC_DESIGN', 'ASIC', 'soc-verification', 'rtl-design', 'dft-verification'],
+  true
+);
+
+-- Efinix Technology (Selangor Site)
+SELECT agent_upsert_facility(
+  'Efinix Technology (Selangor Site)',
+  'efinix-technology-selangor',
   'Efinix, Inc.',
   'FOREIGN_MNC',
   'IC_DESIGN',
-  'Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang',
+  'Tower 5, PFCC, Bandar Puteri Puchong, 47100 Puchong, Selangor',
+  'Selangor',
+  'Selangor IC Design Park',
+  101.6167,
+  3.0247,
+  'Efinix FPGA architecture and logic synthesis design office in Selangor IC Design Park.',
+  'https://www.efinixinc.com',
+  2024,
+  50,
+  ARRAY['IC_DESIGN', 'fpga-architecture', 'logic-synthesis', 'quantum-fabric'],
+  true
+);
+
+-- Efinix Technology (Penang Site)
+SELECT agent_upsert_facility(
+  'Efinix Technology (Penang Site)',
+  'efinix-technology-penang',
+  'Efinix, Inc.',
+  'FOREIGN_MNC',
+  'IC_DESIGN',
+  'Bayan Lepas Free Industrial Zone, 11900 Bayan Lepas, Penang',
   'Penang',
   'Bayan Lepas Free Industrial Zone',
   100.2860,
   5.2940,
-  'Efinix''s programmable FPGA architecture, Quantum technology, and silicon design development center.',
+  'Efinix Penang programmable FPGA chip design development site.',
   'https://www.efinixinc.com',
   2018,
-  180,
-  ARRAY['IC_DESIGN', 'fpga-architecture', 'quantum-fabric', 'logic-synthesis', 'ip-cores'],
+  130,
+  ARRAY['IC_DESIGN', 'fpga-chip-design', 'ip-core-development'],
   true
 );
 
--- Cortical Labs Bio-Compute R&D (Selangor) - IC_DESIGN
+-- Cortical Labs Bio-Compute
 SELECT agent_upsert_facility(
-  'Cortical Labs Bio-Compute R&D',
-  'cortical-labs-bio-compute',
+  'Cortical Labs Bio-Compute',
+  'cortical-labs-bio-compute-puchong',
   'Cortical Labs',
   'FOREIGN_MNC',
-  'IC_DESIGN',
-  'Selangor IC Design Park, Bandar Puteri Puchong, 47100 Puchong, Selangor',
+  'DATA_CENTER_AI',
+  'PFCC Tower 4, Bandar Puteri Puchong, 47100 Puchong, Selangor',
   'Selangor',
   'Selangor IC Design Park',
   101.6175,
   3.0255,
-  'Next-generation biological semiconductor and synthetic neural compute architecture research center.',
+  'Synthetic neural compute architecture research and biological semiconductor lab.',
   'https://corticallabs.com',
   2023,
   35,
-  ARRAY['IC_DESIGN', 'bio-semiconductors', 'neural-compute-architecture', 'custom-silicon', 'wetware-interface'],
+  ARRAY['bio-compute', 'bio-semiconductors', 'neural-compute-architecture', 'wetware-interface'],
   true
 );
 
--- Quest Global Malaysia (Penang) - IC_DESIGN
-SELECT agent_upsert_facility(
-  'Quest Global Malaysia',
-  'quest-global-malaysia',
-  'Quest Global Services',
-  'FOREIGN_MNC',
-  'IC_DESIGN',
-  'Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang',
-  'Penang',
-  'Bayan Lepas Free Industrial Zone',
-  100.2880,
-  5.2960,
-  'Global semiconductor engineering services hub providing silicon verification, EDA layout, and embedded firmware.',
-  'https://www.quest-global.com',
-  2015,
-  250,
-  ARRAY['IC_DESIGN', 'silicon-verification', 'eda-layout', 'post-silicon-validation', 'firmware-engineering'],
-  false
-);
-
--- Dynacraft Industries (Penang) - MATERIALS_CHEMICALS
-SELECT agent_upsert_facility(
-  'Dynacraft Industries',
-  'dynacraft-industries',
-  'Dynacraft Industries Sdn. Bhd.',
-  'LOCAL_MNC',
-  'MATERIALS_CHEMICALS',
-  'Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang',
-  'Penang',
-  'Bayan Lepas Free Industrial Zone',
-  100.2825,
-  5.2905,
-  'One of Asia''s premier manufacturers of microelectronic leadframes, IC substrates, and precision plated packaging materials.',
-  'https://www.dynacraft.com.my',
-  1974,
-  1400,
-  ARRAY['microelectronic-leadframes', 'ic-substrates', 'precision-plating', 'stamped-leadframes', 'packaging-materials'],
-  true
-);
-
--- NSW Automation (Selangor) - ATE_EQUIPMENT
+-- NSW Automation
 SELECT agent_upsert_facility(
   'NSW Automation',
-  'nsw-automation',
+  'nsw-automation-puchong',
   'NSW Automation Sdn. Bhd.',
   'LOCAL_MNC',
   'ATE_EQUIPMENT',
-  'Taman Perindustrian Puchong, 47100 Puchong, Selangor',
+  'Jalan TPP 5, Taman Perindustrian Puchong, 47100 Puchong, Selangor',
   'Selangor',
   'Puchong Industrial Zone',
   101.6160,
   3.0240,
-  'Global leader in precision sub-nano fluid micro-dispensing equipment for micro-LED, MEMS, and 3D semiconductor packaging.',
+  'Precision sub-nano fluid micro-dispensing equipment for 3D packaging and micro-LED.',
   'https://nswautomation.com',
   2004,
   160,
-  ARRAY['micro-dispensing-equipment', 'fluid-dispensing', '3d-packaging-equipment', 'mems-packaging-automation'],
+  ARRAY['micro-dispensing-equipment', '3d-packaging-equipment', 'fluid-dispensing'],
   true
 );
 
--- MAI Storage Memory (Penang) - OSAT_ATP
+-- Dynacraft Industries
 SELECT agent_upsert_facility(
-  'MAI Storage Memory',
-  'mai-storage-memory',
-  'MAI Storage Technology',
-  'LOCAL_SME_STARTUP',
-  'OSAT_ATP',
-  'Batu Kawan Industrial Park, 14100 Simpang Ampat, Penang',
+  'Dynacraft Industries',
+  'dynacraft-industries-penang',
+  'Dynacraft Industries Sdn. Bhd.',
+  'LOCAL_MNC',
+  'MATERIALS_CHEMICALS',
+  'Phase 2, Bayan Lepas Free Industrial Zone, 11900 Bayan Lepas, Penang',
   'Penang',
-  'Batu Kawan Industrial Park',
-  100.4355,
-  5.2625,
-  'Industrial memory module packaging, micro-SaaS storage controller testing, and flash memory assembly.',
-  'https://www.maistorage.com',
-  2020,
-  90,
-  ARRAY['memory-packaging', 'ssd-controller-test', 'flash-memory-assembly', 'embedded-storage'],
-  false
+  'Bayan Lepas Free Industrial Zone',
+  100.2825,
+  5.2905,
+  'Microelectronic leadframes, IC substrates, and precision packaging materials manufacturer.',
+  'https://www.dynacraft.com.my',
+  1974,
+  1400,
+  ARRAY['microelectronic-leadframes', 'ic-substrates', 'precision-plating'],
+  true
 );
 
--- Jabil Circuit Penang (Batu Kawan) - OSAT_ATP
+-- Jabil Circuit (Batu Kawan)
 SELECT agent_upsert_facility(
-  'Jabil Circuit Penang (Batu Kawan)',
-  'jabil-circuit-penang',
+  'Jabil Circuit (Batu Kawan)',
+  'jabil-circuit-batu-kawan',
   'Jabil Inc.',
   'FOREIGN_MNC',
   'OSAT_ATP',
@@ -252,30 +292,50 @@ SELECT agent_upsert_facility(
   'Batu Kawan Industrial Park',
   100.4375,
   5.2645,
-  'Jabil''s advanced electronic manufacturing services (EMS) and semiconductor packaging automation mega-site.',
+  'Jabil Batu Kawan advanced electronic manufacturing services and packaging automation campus.',
   'https://www.jabil.com',
-  1995,
-  8000,
-  ARRAY['advanced-packaging', 'smt-assembly', 'optical-module-assembly', 'system-integration'],
+  2018,
+  5000,
+  ARRAY['advanced-packaging', 'smt-assembly', 'optical-module-assembly'],
   true
 );
 
--- United Microelectronics Corp (UMC Malaysia) - WAFER_FAB
+-- Jabil Circuit (Bayan Lepas)
 SELECT agent_upsert_facility(
-  'United Microelectronics Corp (UMC Malaysia)',
-  'umc-malaysia',
-  'United Microelectronics Corporation',
+  'Jabil Circuit (Bayan Lepas)',
+  'jabil-circuit-bayan-lepas',
+  'Jabil Inc.',
   'FOREIGN_MNC',
-  'WAFER_FAB',
-  'Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang',
+  'OSAT_ATP',
+  'Bayan Lepas Free Industrial Zone Phase 3, 11900 Bayan Lepas, Penang',
   'Penang',
   'Bayan Lepas Free Industrial Zone',
-  100.2850,
-  5.2930,
-  'UMC''s Southeast Asia customer engineering support and foundry silicon coordination center.',
-  'https://www.umc.com',
-  2010,
-  120,
-  ARRAY['foundry-support', 'silicon-engineering', 'wafer-tapeout-coordination', 'process-node-consulting'],
+  100.2855,
+  5.2925,
+  'Jabil Bayan Lepas semiconductor module packaging and assembly facility.',
+  'https://www.jabil.com',
+  1995,
+  3000,
+  ARRAY['advanced-packaging', 'system-integration', 'module-assembly'],
   true
+);
+
+-- Quest Global
+SELECT agent_upsert_facility(
+  'Quest Global',
+  'quest-global-penang',
+  'Quest Global Services',
+  'FOREIGN_MNC',
+  'IC_DESIGN',
+  'Bayan Lepas Free Industrial Zone, 11900 Bayan Lepas, Penang',
+  'Penang',
+  'Bayan Lepas Free Industrial Zone',
+  100.2880,
+  5.2960,
+  'Semiconductor engineering services, EDA layout, and silicon verification center.',
+  'https://www.quest-global.com',
+  2015,
+  250,
+  ARRAY['IC_DESIGN', 'silicon-verification', 'eda-layout'],
+  false
 );
