@@ -217,7 +217,7 @@ def agent_1_fetch_news_search_api() -> list[dict]:
 
 def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") -> SemiconductorEntityAudit | None:
     """
-    Uses Gemini 2.5 API with Google Search grounding to verify company details against the 3 Phases & 5 Headline Targets.
+    Uses Gemini API to verify company details against the 3 Phases & 5 Headline Targets.
     Includes strict 60-second backoff window and 4 retry attempts.
     """
     if not ai_client:
@@ -254,8 +254,7 @@ def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") ->
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=SemiconductorEntityAudit,
-                    temperature=0.1,
-                    tools=[{"google_search": {}}]
+                    temperature=0.1
                 ),
             )
             parsed_data = SemiconductorEntityAudit.model_validate_json(response.text)
@@ -296,13 +295,13 @@ def agent_3_geocode_address(address: str, state: str) -> tuple[float, float]:
 
 def run_pipeline():
     print("=========================================================")
-    print("🚀 STARTING NSS PIPELINE (STRICT 9 RPM PACING & 60s RETRY)")
+    print("🚀 STARTING NSS PIPELINE (DIRECT LLM AUDIT)")
     print("=========================================================\n")
 
     news_items = agent_1_fetch_news_search_api()
     success_count = 0
 
-    print("\n🏭 [Agent 2: Entity Auditor] Auditing & Grounding Extracted News via Gemini 2.5...")
+    print("\n🏭 [Agent 2: Entity Auditor] Auditing Extracted News via Gemini 2.5...")
     for idx, item in enumerate(news_items, 1):
         print(f"\n[{idx}/{len(news_items)}] Processing Article: {item['title'][:60]}...")
         audit_result = agent_2_audit_entity_with_search(item["title"], item.get("snippet", ""))
