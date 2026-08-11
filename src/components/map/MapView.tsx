@@ -357,6 +357,40 @@ export default function MapView({
     }
   }, [filteredFacilities, geoJsonData, isLoaded]);
 
+  // Smoothly trigger map.resize() whenever container dimensions change (e.g. sidebar collapse/expand)
+  useEffect(() => {
+    if (!mapContainer.current || !isLoaded) return;
+
+    let animFrame: number;
+    let startTime: number | null = null;
+
+    const handleResize = () => {
+      if (map.current) {
+        map.current.resize();
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      handleResize();
+      startTime = null;
+      const loop = (timestamp: number) => {
+        if (!startTime) startTime = timestamp;
+        if (timestamp - startTime < 350) {
+          handleResize();
+          animFrame = requestAnimationFrame(loop);
+        }
+      };
+      animFrame = requestAnimationFrame(loop);
+    });
+
+    resizeObserver.observe(mapContainer.current);
+
+    return () => {
+      resizeObserver.disconnect();
+      if (animFrame) cancelAnimationFrame(animFrame);
+    };
+  }, [isLoaded]);
+
   // Smoothly fly map view to target facility coordinates when triggered from LeftSidebar
   useEffect(() => {
     if (!map.current || !flyToFacility || !isLoaded) return;
