@@ -4,6 +4,8 @@ import re
 import time
 import requests
 import feedparser
+from urllib.parse import urlparse
+from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
@@ -72,9 +74,66 @@ class SemiconductorEntityAudit(BaseModel):
     is_nss_champion: bool = Field(description="True if company directly contributes to the NSS 5 Headline Targets (RM500B investment, 10 local champions, R&D hub, 60k engineers, RM25B fiscal).")
 
 
+def resolve_canonical_url(raw_url: str) -> str | None:
+    """
+    Follows HTTP redirects and parses HTML to extract exact article permalinks (<link rel="canonical"> or <meta property="og:url">).
+    Rejects generic root domains, category index paths, or non-article landing pages.
+    """
+    if not raw_url or not raw_url.startswith("http"):
+        return None
+
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9"
+    }
+
+    final_url = raw_url
+    try:
+        res = requests.get(raw_url, headers=headers, allow_redirects=True, timeout=8)
+        if res.status_code < 400:
+            final_url = res.url
+            soup = BeautifulSoup(res.text, "html.parser")
+            
+            # 1. Check <link rel="canonical" href="...">
+            canonical_tag = soup.find("link", rel=lambda r: r and "canonical" in r.lower())
+            if canonical_tag and canonical_tag.get("href"):
+                c_href = canonical_tag.get("href").strip()
+                if c_href.startswith("http"):
+                    final_url = c_href
+
+            # 2. Check <meta property="og:url" content="...">
+            og_tag = soup.find("meta", property=lambda p: p and p.lower() in ["og:url", "twitter:url"])
+            if (not canonical_tag or not canonical_tag.get("href")) and og_tag and og_tag.get("content"):
+                og_href = og_tag.get("content").strip()
+                if og_href.startswith("http"):
+                    final_url = og_href
+    except Exception as e:
+        print(f"      ⚠️ Canonical resolution note for {raw_url[:50]}: {e}")
+
+    # Validate against generic root domains or category index paths
+    parsed = urlparse(final_url)
+    path_segments = [seg for seg in parsed.path.strip("/").split("/") if seg]
+
+    # Reject root domains (e.g. https://www.mida.gov.my)
+    if len(path_segments) == 0:
+        print(f"      ⚠️ Discarded generic root domain: {final_url}")
+        return None
+
+    # Reject generic index directory paths
+    last_seg = path_segments[-1].lower()
+    generic_indices = ["mida-news", "media-release", "news", "articles", "press-release", "category", "index.html", "index.php"]
+    if len(path_segments) <= 1 and last_seg in generic_indices:
+        print(f"      ⚠️ Discarded generic category index URL: {final_url}")
+        return None
+
+    return final_url
+
+
 def agent_1_fetch_news_search_api() -> list[dict]:
     """
     Fetches high-volume historical & recent news articles using Serper.dev News Search API across the 5 NSS Headline Targets.
+    Resolves redirects and canonical URLs to guarantee direct article permalinks.
     Falls back to Google News RSS feeds if SERPER_API_KEY is not configured.
     """
     print("🔍 [Agent 1: News Search API] Querying Serper.dev News API across 5 NSS Headline Targets...")
@@ -87,12 +146,15 @@ def agent_1_fetch_news_search_api() -> list[dict]:
         rss_url = f"https://news.google.com/rss/search?q={requests.utils.quote(query)}&hl=en-MY&gl=MY&ceid=MY:en"
         feed = feedparser.parse(rss_url)
         for entry in feed.entries[:20]:
-            link = getattr(entry, 'link', '')
-            if link and link not in seen_links:
-                seen_links.add(link)
+            raw_link = getattr(entry, 'link', '')
+            if not raw_link:
+                continue
+            canonical_link = resolve_canonical_url(raw_link)
+            if canonical_link and canonical_link not in seen_links:
+                seen_links.add(canonical_link)
                 news_items.append({
                     "title": entry.title,
-                    "link": link,
+                    "link": canonical_link,
                     "snippet": entry.title,
                     "source": "Google News RSS",
                     "date": getattr(entry, 'published', 'Recent'),
@@ -122,19 +184,23 @@ def agent_1_fetch_news_search_api() -> list[dict]:
                     articles = data.get("news", [])
                     added_count = 0
                     for article in articles:
-                        link = article.get("link")
-                        if link and link not in seen_links:
-                            seen_links.add(link)
+                        raw_link = article.get("link")
+                        if not raw_link:
+                            continue
+                        
+                        canonical_link = resolve_canonical_url(raw_link)
+                        if canonical_link and canonical_link not in seen_links:
+                            seen_links.add(canonical_link)
                             news_items.append({
                                 "title": article.get("title", ""),
-                                "link": link,
+                                "link": canonical_link,
                                 "snippet": article.get("snippet", ""),
                                 "source": article.get("source", "Serper News API"),
                                 "date": article.get("date", "Recent"),
                                 "nss_target": nss_target
                             })
                             added_count += 1
-                    print(f"      ✓ Query: '{q}' -> {added_count} unique articles extracted")
+                    print(f"      ✓ Query: '{q}' -> {added_count} canonical article permalinks extracted")
                 elif res.status_code == 429:
                     print(f"      ⚠️ Serper.dev API Rate Limit reached for '{q}'")
                     time.sleep(2)
@@ -145,12 +211,15 @@ def agent_1_fetch_news_search_api() -> list[dict]:
             
             time.sleep(0.3)
 
-    print(f"\n   ✅ Total Unique News Items Collected via Serper API: {len(news_items)}")
+    print(f"\n   ✅ Total Unique Canonical Article Links Collected: {len(news_items)}")
     return news_items
 
 
 def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") -> SemiconductorEntityAudit | None:
-    """Uses Gemini 2.0 API with Google Search grounding to verify company details against the 3 Phases & 5 Headline Targets."""
+    """
+    Uses Gemini 2.0 API with Google Search grounding to verify company details against the 3 Phases & 5 Headline Targets.
+    Includes rate-limit (429) backoff retry logic.
+    """
     if not ai_client:
         return None
 
@@ -177,26 +246,34 @@ def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") ->
     Set 'is_nss_champion' to true ONLY if they actively contribute to one of the 5 Headline Targets or 3 Phases above.
     """
     
-    try:
-        response = ai_client.models.generate_content(
-            model='gemini-2.0-flash',
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=SemiconductorEntityAudit,
-                temperature=0.1,
-                tools=[{"google_search": {}}]
-            ),
-        )
-        parsed_data = SemiconductorEntityAudit.model_validate_json(response.text)
-        
-        if not parsed_data.is_malaysian_location or not parsed_data.is_semiconductor:
-            return None
+    for attempt in range(3):
+        try:
+            response = ai_client.models.generate_content(
+                model='gemini-2.0-flash',
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=SemiconductorEntityAudit,
+                    temperature=0.1,
+                    tools=[{"google_search": {}}]
+                ),
+            )
+            parsed_data = SemiconductorEntityAudit.model_validate_json(response.text)
             
-        return parsed_data
-    except Exception as e:
-        print(f"   ⚠️ LLM Audit Error: {e}")
-        return None
+            if not parsed_data.is_malaysian_location or not parsed_data.is_semiconductor:
+                return None
+                
+            return parsed_data
+        except Exception as e:
+            err_msg = str(e)
+            if "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg or "Quota" in err_msg:
+                print(f"   ⚠️ Rate limit hit. Backing off for 15s (Attempt {attempt + 1}/3)...")
+                time.sleep(15)
+            else:
+                print(f"   ⚠️ LLM Audit Error: {e}")
+                return None
+
+    return None
 
 
 def agent_3_geocode_address(address: str, state: str) -> tuple[float, float]:
@@ -218,7 +295,7 @@ def agent_3_geocode_address(address: str, state: str) -> tuple[float, float]:
 
 def run_pipeline():
     print("=========================================================")
-    print("🚀 STARTING NSS PIPELINE (SERPER.DEV NEWS SEARCH API)")
+    print("🚀 STARTING NSS PIPELINE (THROTTLED & RETRY PROTECTED)")
     print("=========================================================\n")
 
     news_items = agent_1_fetch_news_search_api()
@@ -228,52 +305,53 @@ def run_pipeline():
     for item in news_items:
         audit_result = agent_2_audit_entity_with_search(item["title"], item.get("snippet", ""))
         
-        if not audit_result:
-            continue
-
-        lng, lat = agent_3_geocode_address(audit_result.address, audit_result.state)
-        slug = re.sub(r'[\W_]+', '-', audit_result.name.lower()).strip('-')
-        
-        payload = {
-            "p_name": audit_result.name,
-            "p_slug": slug,
-            "p_parent_company": audit_result.parent_company,
-            "p_ownership_type": audit_result.ownership_type,
-            "p_segment": audit_result.segment,
-            "p_address": audit_result.address,
-            "p_state": audit_result.state,
-            "p_industrial_zone": audit_result.industrial_zone,
-            "p_longitude": lng,
-            "p_latitude": lat,
-            "p_description": f"Extracted via Serper API [{item.get('nss_target', 'NSS')}]: {item['title']}",
-            "p_website_url": item["link"],
-            "p_capabilities": audit_result.capabilities,
-            "p_is_nss_champion": audit_result.is_nss_champion
-        }
-
-        try:
-            supabase.rpc("agent_upsert_facility", payload).execute()
-            success_count += 1
-            print(f"   ✓ Upserted Facility: {audit_result.name} ({audit_result.state})")
-        except Exception as e:
-            print(f"   ⚠️ Database RPC Error for {audit_result.name}: {e}")
-
-        # Ingest news article into nss_news_updates table in Supabase
-        try:
-            news_row = {
-                "nss_target": item.get("nss_target", "INVESTMENT_RM500B"),
-                "date": item.get("date", "Recent"),
-                "title": item.get("title", ""),
-                "summary": item.get("snippet", item.get("title", "")),
-                "source_name": item.get("source", "Serper.dev News API"),
-                "source_url": item.get("link", ""),
-                "entity_linked": audit_result.name if audit_result else "Malaysian Semiconductor Industry",
-                "facility_slug": slug if audit_result else None
+        if audit_result:
+            lng, lat = agent_3_geocode_address(audit_result.address, audit_result.state)
+            slug = re.sub(r'[\W_]+', '-', audit_result.name.lower()).strip('-')
+            
+            payload = {
+                "p_name": audit_result.name,
+                "p_slug": slug,
+                "p_parent_company": audit_result.parent_company,
+                "p_ownership_type": audit_result.ownership_type,
+                "p_segment": audit_result.segment,
+                "p_address": audit_result.address,
+                "p_state": audit_result.state,
+                "p_industrial_zone": audit_result.industrial_zone,
+                "p_longitude": lng,
+                "p_latitude": lat,
+                "p_description": f"Extracted via NSS Pipeline [{item.get('nss_target', 'NSS')}]: {item['title']}",
+                "p_website_url": item["link"],
+                "p_capabilities": audit_result.capabilities,
+                "p_is_nss_champion": audit_result.is_nss_champion
             }
-            supabase.table("nss_news_updates").upsert(news_row, on_conflict="source_url").execute()
-            print(f"   ✓ Ingested News Article to Supabase: {item['title'][:50]}...")
-        except Exception as e:
-            pass
+
+            try:
+                supabase.rpc("agent_upsert_facility", payload).execute()
+                success_count += 1
+                print(f"   ✓ Upserted Facility: {audit_result.name} ({audit_result.state})")
+            except Exception as e:
+                print(f"   ⚠️ Database RPC Error for {audit_result.name}: {e}")
+
+            # Ingest news article into nss_news_updates table in Supabase with canonical link
+            try:
+                news_row = {
+                    "nss_target": item.get("nss_target", "INVESTMENT_RM500B"),
+                    "date": item.get("date", "Recent"),
+                    "title": item.get("title", ""),
+                    "summary": item.get("snippet", item.get("title", "")),
+                    "source_name": item.get("source", "Serper.dev News API"),
+                    "source_url": item.get("link", ""),
+                    "entity_linked": audit_result.name if audit_result else "Malaysian Semiconductor Industry",
+                    "facility_slug": slug if audit_result else None
+                }
+                supabase.table("nss_news_updates").upsert(news_row, on_conflict="source_url").execute()
+                print(f"   ✓ Ingested Canonical News Article to Supabase: {item['title'][:50]}...")
+            except Exception as e:
+                pass
+
+        # Throttling delay: enforces a maximum pace of ~13 requests per minute (safely below Gemini Free Tier 15 RPM limit)
+        time.sleep(4.5)
 
     print(f"\n=========================================================")
     print(f"🎉 PIPELINE EXECUTION COMPLETE: {success_count} Facilities Mapped.")
