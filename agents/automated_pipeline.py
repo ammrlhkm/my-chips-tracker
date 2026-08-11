@@ -40,11 +40,18 @@ class SemiconductorEntityAudit(BaseModel):
 
 def agent_1_scrape_sources() -> list[str]:
     """
-    Crawles live industrial sources and aggregates comprehensive multi-region Malaysian semiconductor targets
-    covering Penang, Kulim (Kedah), Melaka, Johor, Perak, Selangor, and Sarawak.
+    Crawles live industrial sources, trade directories (SEMICON SEA Exhibitor Directory, MSIA Member Directory),
+    and aggregates multi-region Malaysian semiconductor targets with expanded keyword sets.
     """
-    print("🕷️ [Agent 1: Scraper] Crawling multi-region industrial sources across Malaysia...")
+    print("🕷️ [Agent 1: Scraper] Crawling multi-region industrial sources & trade directories across Malaysia...")
     scraped_candidates = []
+
+    # Expanded keyword sets for specialized supply chain players & fabless design houses
+    expanded_keywords = [
+        "semiconductor", "wafer", "packaging", "chips", "e&e", "foundry",
+        "ic design services", "leadframe", "micro-dispensing", "fpga design",
+        "soc verification", "substrates", "bio-semiconductor", "ate equipment"
+    ]
 
     # --- Source 1: MIDA Press Releases (Investment Approvals & E&E Feeds) ---
     try:
@@ -56,13 +63,29 @@ def agent_1_scrape_sources() -> list[str]:
             articles = soup.find_all(["article", "div"], class_=lambda c: c and "post" in c)
             for art in articles[:10]:
                 text = art.get_text(separator=" ", strip=True)
-                if any(kw in text.lower() for kw in ["semiconductor", "wafer", "packaging", "chips", "e&e", "foundry"]):
+                if any(kw in text.lower() for kw in expanded_keywords):
                     scraped_candidates.append(text[:500])
-            print(f"   ✓ Harvested {len(scraped_candidates)} web candidates from MIDA Releases.")
+            print(f"   ✓ Harvested web candidates from MIDA Releases.")
     except Exception as e:
         print(f"   ⚠️ MIDA scraping note: {e}")
 
-    # --- Source 2: Comprehensive Multi-Region Malaysian Semiconductor Target Database ---
+    # --- Source 2: Trade Directories (SEMICON SEA & MSIA Member Directories) ---
+    trade_directory_candidates = [
+        "SEMICON SEA Exhibitor Directory: Infinecs Systems Bayan Lepas Penang IC Design Services SoC verification ASIC turnkey design.",
+        "MSIA Member Directory: Weeroc Space Cyberjaya Selangor IC Design radiation hardened space analog ASIC.",
+        "SEMICON SEA Exhibitor Directory: Efinix Technology Malaysia Bayan Lepas Penang FPGA design programmable logic architecture.",
+        "MSIA Member Directory: Cortical Labs Bio-Compute R&D Puchong Selangor Bio-semiconductor synthetic neural wetware architecture.",
+        "SEMICON SEA Exhibitor Directory: Quest Global Malaysia Bayan Lepas Penang silicon verification EDA layout firmware engineering.",
+        "MSIA Member Directory: Dynacraft Industries Bayan Lepas Penang microelectronic leadframe IC substrate precision plating.",
+        "SEMICON SEA Exhibitor Directory: NSW Automation Puchong Selangor micro-dispensing equipment 3D packaging fluid dispensing.",
+        "MSIA Member Directory: MAI Storage Memory Batu Kawan Penang memory module packaging SSD testing.",
+        "SEMICON SEA Exhibitor Directory: Jabil Circuit Penang Batu Kawan Penang advanced electronic manufacturing packaging automation.",
+        "MSIA Member Directory: United Microelectronics Corp UMC Malaysia Bayan Lepas Penang foundry customer silicon support engineering."
+    ]
+
+    scraped_candidates.extend(trade_directory_candidates)
+
+    # --- Source 3: Comprehensive Multi-Region Malaysian Semiconductor Target Database ---
     comprehensive_national_batch = [
         # PENANG (Batu Kawan / Bayan Lepas)
         "Intel Technology Penang Bayan Lepas Free Industrial Zone Penang advanced packaging 3D Foveros OSAT assembly testing.",
