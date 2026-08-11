@@ -35,31 +35,60 @@ export interface SemiconductorFacility {
   nss_milestones?: NSSMilestone[];
 }
 
-export type NSSPillar =
-  | 'TALENT_DEVELOPMENT'
-  | 'FRONT_END_FABS'
-  | 'ADVANCED_PACKAGING'
-  | 'LOCAL_DESIGN_CHAMPIONS'
-  | 'EQUIPMENT_SUPPLY_CHAIN';
+export type NSSPhase = 'PHASE_1' | 'PHASE_2' | 'PHASE_3';
 
-export type NSSStatus =
-  | 'PLANNED'
-  | 'IN_PROGRESS'
-  | 'ACHIEVED'
-  | 'BEHIND_SCHEDULE';
+export type NSSTargetCategory =
+  | 'INVESTMENT_RM500B'
+  | 'LOCAL_CHAMPIONS_10'
+  | 'GLOBAL_RD_HUB'
+  | 'TALENT_60K_ENGINEERS'
+  | 'FISCAL_INCENTIVE_RM25B';
 
 export interface NSSMilestone {
   id: string;
   facility_id?: string;
   facility_slug?: string;
   initiative_name: string;
-  pillar: NSSPillar;
+  pillar: string;
   target_objective: string;
   current_progress: string;
-  status: NSSStatus;
+  status: string;
   source_document: string;
   source_url?: string;
   last_updated?: string;
+}
+
+export interface NSSGoalUpdate {
+  id: string;
+  date: string;
+  title: string;
+  summary: string;
+  source_name: string;
+  source_url: string;
+  facility_slug?: string;
+  entity_linked?: string;
+}
+
+export interface NSSHeadlineTarget {
+  id: string;
+  target_number: number;
+  title: string;
+  category: NSSTargetCategory;
+  phase: NSSPhase;
+  phase_name: string;
+  description: string;
+  metric_goal: string;
+  current_achievement: string;
+  progress_percent: number;
+  updates: NSSGoalUpdate[];
+}
+
+// Backward compatibility alias
+export interface NSSGoalPillar extends NSSHeadlineTarget {
+  goal_number: number;
+  pillar: string;
+  target_description: string;
+  lead_agency_or_hub: string;
 }
 
 export interface FacilityGeoJSONProperties extends Omit<SemiconductorFacility, 'longitude' | 'latitude'> {}
