@@ -3,8 +3,9 @@
 
 import { useState } from 'react';
 import MapView from '@/components/map/MapView';
-import { IndustrySegment } from '@/lib/types';
-import { Filter, Layers, Info } from 'lucide-react';
+import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
+import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
+import { Filter } from 'lucide-react';
 
 const SEGMENT_CONFIG: { id: IndustrySegment; label: string; color: string }[] = [
   { id: 'IC_DESIGN', label: 'IC Design', color: 'bg-purple-600' },
@@ -24,6 +25,8 @@ export default function Home() {
     'MATERIALS_CHEMICALS',
     'R_AND_D_ACADEMIA',
   ]);
+
+  const [selectedFacility, setSelectedFacility] = useState<SemiconductorFacility | null>(null);
 
   const toggleSegment = (segment: IndustrySegment) => {
     setActiveSegments((prev) =>
@@ -82,9 +85,18 @@ export default function Home() {
 
         {/* Map View */}
         <section className="flex-1 relative h-full">
-          <MapView activeSegments={activeSegments} />
+          <MapView
+            activeSegments={activeSegments}
+            onFacilitySelect={(facility) => setSelectedFacility(facility)}
+          />
         </section>
       </div>
+
+      {/* Facility Detail Slide-Over Drawer */}
+      <FacilityDetailDrawer
+        facility={selectedFacility}
+        onClose={() => setSelectedFacility(null)}
+      />
     </main>
   );
 }

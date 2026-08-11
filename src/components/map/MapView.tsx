@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import { IndustrySegment } from '@/lib/types';
+import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 
 // Segment color mapping according to AGENTS.md
 const SEGMENT_COLORS: Record<IndustrySegment, string> = {
@@ -19,11 +19,18 @@ const SEGMENT_COLORS: Record<IndustrySegment, string> = {
 
 interface MapViewProps {
   activeSegments?: IndustrySegment[];
+  onFacilitySelect?: (facility: SemiconductorFacility) => void;
 }
 
-export default function MapView({ activeSegments }: MapViewProps) {
+export default function MapView({ activeSegments, onFacilitySelect }: MapViewProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
+  const onFacilitySelectRef = useRef(onFacilitySelect);
+
+  useEffect(() => {
+    onFacilitySelectRef.current = onFacilitySelect;
+  }, [onFacilitySelect]);
+
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasToken, setHasToken] = useState<boolean | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
@@ -102,20 +109,54 @@ export default function MapView({ activeSegments }: MapViewProps) {
           },
         });
 
-        // 3. Interactive Popup on Click
+        // 3. Interactive Popup & Drawer trigger on Click
         map.current.on('click', 'facilities-layer', (e: mapboxgl.MapLayerMouseEvent) => {
           if (!e.features || !e.features[0]) return;
 
           const feature = e.features[0];
           const coordinates = (feature.geometry as GeoJSON.Point).coordinates.slice() as [number, number];
-          const props = feature.properties;
+          const props = feature.properties as Record<string, unknown>;
 
           if (!props) return;
+
+          // Safely parse capabilities array if stringified
+          let capabilities: string[] = [];
+          if (props.capabilities) {
+            if (Array.isArray(props.capabilities)) {
+              capabilities = props.capabilities as string[];
+            } else if (typeof props.capabilities === 'string') {
+              try {
+                capabilities = JSON.parse(props.capabilities);
+              } catch {
+                capabilities = [props.capabilities];
+              }
+            }
+          }
+
+          const facility: SemiconductorFacility = {
+            id: String(props.id || feature.id || ''),
+            name: String(props.name || ''),
+            slug: String(props.slug || ''),
+            parent_company: props.parent_company ? String(props.parent_company) : undefined,
+            ownership_type: (props.ownership_type || props.company_ownership || 'LOCAL_MNC') as SemiconductorFacility['ownership_type'],
+            segment: (props.segment || props.industry_segment || 'OSAT_ATP') as IndustrySegment,
+            address: String(props.address || ''),
+            state: String(props.state || ''),
+            industrial_zone: props.industrial_zone ? String(props.industrial_zone) : undefined,
+            longitude: coordinates[0],
+            latitude: coordinates[1],
+            description: props.description ? String(props.description) : undefined,
+            website_url: props.website_url ? String(props.website_url) : undefined,
+            year_established: props.year_established ? Number(props.year_established) : undefined,
+            estimated_workforce: props.estimated_workforce ? Number(props.estimated_workforce) : undefined,
+            capabilities,
+            is_nss_champion: Boolean(props.is_nss_champion),
+          };
 
           const popupContent = `
             <div style="font-family: sans-serif; padding: 4px; color: #1e293b;">
               <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: ${SEGMENT_COLORS[props.segment as IndustrySegment] || '#6b7280'}; margin-bottom: 2px;">
-                ${props.segment?.replace('_', ' ') || ''}
+                ${(props.segment as string)?.replace(/_/g, ' ') || ''}
               </div>
               <h3 style="font-size: 14px; font-weight: 700; margin: 0 0 4px 0;">${props.name || ''}</h3>
               <p style="font-size: 12px; color: #64748b; margin: 0 0 6px 0;">${props.industrial_zone || props.state || ''}</p>
@@ -127,6 +168,11 @@ export default function MapView({ activeSegments }: MapViewProps) {
             .setLngLat(coordinates)
             .setHTML(popupContent)
             .addTo(map.current!);
+
+          // Trigger detail drawer callback if provided
+          if (onFacilitySelectRef.current) {
+            onFacilitySelectRef.current(facility);
+          }
         });
 
         // Cursor changes on hover
