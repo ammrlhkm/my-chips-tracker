@@ -249,7 +249,7 @@ def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") ->
     for attempt in range(4):
         try:
             response = ai_client.models.generate_content(
-                model='gemini-2.5-flash',
+                model='gemini-3.6-flash',
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -301,7 +301,7 @@ def run_pipeline():
     news_items = agent_1_fetch_news_search_api()
     success_count = 0
 
-    print("\n🏭 [Agent 2: Entity Auditor] Auditing Extracted News via Gemini 2.5...")
+    print("\n🏭 [Agent 2: Entity Auditor] Auditing Extracted News via Gemini 3.6...")
     for idx, item in enumerate(news_items, 1):
         print(f"\n[{idx}/{len(news_items)}] Processing Article: {item['title'][:60]}...")
         audit_result = agent_2_audit_entity_with_search(item["title"], item.get("snippet", ""))
