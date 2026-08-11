@@ -217,8 +217,8 @@ def agent_1_fetch_news_search_api() -> list[dict]:
 
 def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") -> SemiconductorEntityAudit | None:
     """
-    Uses Gemini 2.0 API with Google Search grounding to verify company details against the 3 Phases & 5 Headline Targets.
-    Includes rate-limit (429) backoff retry logic.
+    Uses Gemini 2.5 API with Google Search grounding to verify company details against the 3 Phases & 5 Headline Targets.
+    Includes strict 60-second backoff window and 4 retry attempts.
     """
     if not ai_client:
         return None
@@ -246,10 +246,10 @@ def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") ->
     Set 'is_nss_champion' to true ONLY if they actively contribute to one of the 5 Headline Targets or 3 Phases above.
     """
     
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             response = ai_client.models.generate_content(
-                model='gemini-2.0-flash',
+                model='gemini-2.5-flash',
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
@@ -266,13 +266,14 @@ def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") ->
             return parsed_data
         except Exception as e:
             err_msg = str(e)
-            if "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg or "Quota" in err_msg:
-                print(f"   ⚠️ Rate limit hit. Backing off for 15s (Attempt {attempt + 1}/3)...")
-                time.sleep(15)
+            if "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg or "Quota" in err_msg or "rate limit" in err_msg.lower():
+                print(f"   ⚠️ Rate limit hit. Waiting 60 seconds for quota bucket to reset (Attempt {attempt + 1}/4)...")
+                time.sleep(60)
             else:
                 print(f"   ⚠️ LLM Audit Error: {e}")
                 return None
 
+    print("🚨 CRITICAL: Daily Gemini API Quota (RPD) likely exhausted. Please wait until midnight PT or upgrade to Pay-As-You-Go.")
     return None
 
 
@@ -295,14 +296,15 @@ def agent_3_geocode_address(address: str, state: str) -> tuple[float, float]:
 
 def run_pipeline():
     print("=========================================================")
-    print("🚀 STARTING NSS PIPELINE (THROTTLED & RETRY PROTECTED)")
+    print("🚀 STARTING NSS PIPELINE (STRICT 9 RPM PACING & 60s RETRY)")
     print("=========================================================\n")
 
     news_items = agent_1_fetch_news_search_api()
     success_count = 0
 
-    print("\n🏭 [Agent 2: Entity Auditor] Auditing & Grounding Extracted News via Gemini 2.0...")
-    for item in news_items:
+    print("\n🏭 [Agent 2: Entity Auditor] Auditing & Grounding Extracted News via Gemini 2.5...")
+    for idx, item in enumerate(news_items, 1):
+        print(f"\n[{idx}/{len(news_items)}] Processing Article: {item['title'][:60]}...")
         audit_result = agent_2_audit_entity_with_search(item["title"], item.get("snippet", ""))
         
         if audit_result:
@@ -350,8 +352,8 @@ def run_pipeline():
             except Exception as e:
                 pass
 
-        # Throttling delay: enforces a maximum pace of ~13 requests per minute (safely below Gemini Free Tier 15 RPM limit)
-        time.sleep(4.5)
+        # Strict Pacing Delay: 6.5s delay at the very end of EVERY iteration guarantees max ~9 RPM (below 10 RPM ceiling)
+        time.sleep(6.5)
 
     print(f"\n=========================================================")
     print(f"🎉 PIPELINE EXECUTION COMPLETE: {success_count} Facilities Mapped.")
