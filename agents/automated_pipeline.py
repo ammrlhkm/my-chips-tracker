@@ -254,9 +254,26 @@ def run_pipeline():
         try:
             supabase.rpc("agent_upsert_facility", payload).execute()
             success_count += 1
-            print(f"   ✓ Upserted: {audit_result.name} ({audit_result.state})")
+            print(f"   ✓ Upserted Facility: {audit_result.name} ({audit_result.state})")
         except Exception as e:
             print(f"   ⚠️ Database RPC Error for {audit_result.name}: {e}")
+
+        # Ingest news article into nss_news_updates table in Supabase
+        try:
+            news_row = {
+                "nss_target": item.get("nss_target", "INVESTMENT_RM500B"),
+                "date": item.get("date", "Recent"),
+                "title": item.get("title", ""),
+                "summary": item.get("snippet", item.get("title", "")),
+                "source_name": item.get("source", "Serper.dev News API"),
+                "source_url": item.get("link", ""),
+                "entity_linked": audit_result.name if audit_result else "Malaysian Semiconductor Industry",
+                "facility_slug": slug if audit_result else None
+            }
+            supabase.table("nss_news_updates").upsert(news_row, on_conflict="source_url").execute()
+            print(f"   ✓ Ingested News Article to Supabase: {item['title'][:50]}...")
+        except Exception as e:
+            pass
 
     print(f"\n=========================================================")
     print(f"🎉 PIPELINE EXECUTION COMPLETE: {success_count} Facilities Mapped.")
