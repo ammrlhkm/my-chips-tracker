@@ -13,7 +13,7 @@ that captures the conventions, commands and lessons for one area of the codebase
 | --- | --- |
 | `facility-data` | Adding, correcting, de-duplicating facilities; slugs, enums, coordinates |
 | `map-frontend` | Next.js UI, Mapbox canvas, components, `src/lib` helpers |
-| `ingestion-pipeline` | `agents/automated_pipeline.py` (Claude audit, Serper, Nominatim) and its cron |
+| `ingestion-pipeline` | `agents/automated_pipeline.py` + `agents/nss_pipeline/` (MIDA source, gazetteer, Ollama/Claude audit) and its cron |
 | `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
 | `supabase-schema` | Tables, ENUMs, RPCs, RLS, migrations and seeds |
 
@@ -38,7 +38,7 @@ or say explicitly why no skill needed changing.
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Map:** Mapbox GL JS (`mapbox-gl`), client-only, under `src/components/map/`
 - **Database:** Supabase Postgres + PostGIS
-- **Ingestion:** Python + Claude API (`anthropic`), weekly via GitHub Actions
+- **Ingestion:** Python, weekly via GitHub Actions. **Free by default** (MIDA releases + rule-based matching); optional LLM audit via local Ollama (free) or Claude API (paid)
 - **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
 
 ```
@@ -50,7 +50,7 @@ src/components/map/            MapView (all Mapbox code), MapLegend
 src/components/ui/             AppHeader, FilterSidebar, FacilityDetailDrawer, NSSFrameworkModal
 src/lib/                       types, segments (colours), facilities (normalise), filters, csv, data (server)
 src/data/nss-targets.ts        curated NSS baseline
-agents/automated_pipeline.py   Claude-powered ingestion; agents/scripts/ = one-off scripts
+agents/automated_pipeline.py   ingestion entry point; agents/nss_pipeline/ = sources, gazetteer, auditors; agents/scripts/ = one-off scripts
 supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL
 ```
 
@@ -80,7 +80,8 @@ supabase/migrations/           reference schema; supabase/seeds/ = historical se
 - API routes in `src/app/api/` return a valid GeoJSON FeatureCollection / JSON payload, or `{ "error": string }` with a proper HTTP status (503 not configured, 502 upstream DB error, 500 unexpected).
 - Server-only modules import `server-only`. Public reads use the anon key. Never fall back to the service-role key in `src/`.
 - Never commit `.env.local` or any secret.
-- No Gemini / Google GenAI. The LLM provider is Claude via the `anthropic` SDK.
+- No Gemini / Google GenAI. LLM providers are Ollama (free, local) or Claude via the optional `anthropic` SDK.
+- The project must keep working with **zero paid API keys**. Paid services (Claude API, Serper) are optional add-ons, never requirements.
 
 ## Commands
 
@@ -90,7 +91,7 @@ npm run lint           # eslint
 npm run typecheck      # tsc --noEmit
 npm run build          # production build
 pip install -r agents/requirements.txt
-python agents/automated_pipeline.py --dry-run --limit 5
+python agents/automated_pipeline.py --dry-run --limit 5   # free: MIDA + rules, no keys
 ```
 
 Verify every change with `npm run lint && npm run typecheck && npm run build`

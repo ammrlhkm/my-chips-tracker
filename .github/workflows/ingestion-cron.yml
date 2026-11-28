@@ -30,19 +30,33 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-          cache-dependency-path: agents/requirements.txt
+          cache-dependency-path: agents/requirements*.txt
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r agents/requirements.txt
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -r agents/requirements-claude.txt; else pip install -r agents/requirements.txt; fi
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
+      # Remembers URLs already judged irrelevant so each run looks further back.
+      - name: Restore seen-URL cache
+        uses: actions/cache@v4
+        with:
+          path: agents/.cache
+          key: nss-seen-urls-${{ github.run_id }}
+          restore-keys: nss-seen-urls-
+
+      # Free by default: MIDA releases + rule-based matching. Adding the optional
+      # ANTHROPIC_API_KEY / SERPER_API_KEY secrets enables the paid extras.
       - name: Run ingestion pipeline
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          AUDIT_PROVIDER: ${{ vars.AUDIT_PROVIDER || 'auto' }}
+          NEWS_SOURCES: ${{ vars.NEWS_SOURCES || 'mida' }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           NOMINATIM_USER_AGENT: ${{ vars.NOMINATIM_USER_AGENT }}
           DRY_RUN: ${{ inputs.dry_run }}
@@ -52,3 +66,11 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
           python agents/automated_pipeline.py "${args[@]}"
+
+      - name: Upload new-facility candidates for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-facility-candidates
+          path: agents/output/new_facility_candidates.json
+          if-no-files-found: ignore

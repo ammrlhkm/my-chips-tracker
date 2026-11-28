@@ -47,3 +47,8 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ingestion pipeline local state
+/agents/.cache/
+/agents/output/
+__pycache__/

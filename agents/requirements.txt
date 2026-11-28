@@ -1,8 +1,7 @@
-# Python dependencies for agents/automated_pipeline.py and agents/scripts/*.py
-anthropic>=2.0,<3
+# Python dependencies for agents/automated_pipeline.py and agents/scripts/*.py.
+# Everything here is free/open source. No paid API is needed for the default run.
 supabase>=2.0,<3
 requests>=2.31
 beautifulsoup4>=4.12
-feedparser>=6.0
 pydantic>=2.7,<3
 python-dotenv>=1.0

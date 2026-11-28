@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: '3.11'
           cache: pip
-          cache-dependency-path: agents/requirements.txt
+          cache-dependency-path: agents/requirements*.txt
       - run: pip install -r agents/requirements.txt
       - run: python -m compileall -q agents
       - name: No Gemini artifacts

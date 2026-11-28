@@ -1,0 +1,3 @@
+# Optional: only needed for AUDIT_PROVIDER=claude (paid Claude API).
+-r requirements.txt
+anthropic>=2.0,<3

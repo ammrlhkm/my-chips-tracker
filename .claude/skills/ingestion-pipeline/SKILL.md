@@ -1,34 +1,48 @@
 ---
 name: ingestion-pipeline
-description: Run, debug or modify the Claude-powered news ingestion pipeline (agents/automated_pipeline.py) and its weekly GitHub Actions cron. Use for anything about Serper/RSS news search, the Claude audit step, Nominatim geocoding or nss_news_updates ingestion.
+description: Run, debug or modify the NSS news ingestion pipeline (agents/automated_pipeline.py + agents/nss_pipeline/) and its weekly GitHub Actions cron. Use for anything about the MIDA/Serper news sources, gazetteer matching, NSS-target classification, the Ollama/Claude audit step, Nominatim geocoding or nss_news_updates ingestion.
 ---
 
 # Ingestion pipeline
 
-`agents/automated_pipeline.py`. Weekly via `.github/workflows/ingestion-cron.yml` (Sun 00:00 UTC, manual dispatch with `dry_run` / `limit`).
+Entry point `agents/automated_pipeline.py`; modules in `agents/nss_pipeline/`. Weekly via `.github/workflows/ingestion-cron.yml` (Sun 00:00 UTC, manual dispatch with `dry_run` / `limit`).
+
+**Hard requirement: it must run with zero paid API keys.** Paid services are optional add-ons.
+
+## Modules
+| File | Role |
+| --- | --- |
+| `nss_pipeline/sources.py` | `list_mida_releases` (scrapes `div.container.news` blocks on mida.gov.my/media-release/), `fetch_mida_body` (`div.financity-single-article-content`), optional `search_serper`, `canonical_url` |
+| `nss_pipeline/gazetteer.py` | `Gazetteer` (links text to existing facilities by name, parent, leading word and acronym aliases; disambiguates multi-site companies by state/zone in the text), `is_semiconductor_related`, `classify_nss_target` (keyword scoring, title ×3, default investment) |
+| `nss_pipeline/auditors.py` | `OllamaAuditor` (`/api/chat`, `format`=pydantic JSON schema, temp 0), `ClaudeAuditor` (lazy `anthropic` import, `messages.parse`), `select_auditor` |
+| `nss_pipeline/schema.py` | `SemiconductorEntityAudit`, `AUDIT_SYSTEM_PROMPT`, `NewsItem` |
 
 ## Flow
-1. Load known `nss_news_updates.source_url` and facility slugs from Supabase.
-2. `fetch_news`: Serper.dev News over `NSS_QUERY_MATRIX` (5 NSS targets), or Google News RSS if `SERPER_API_KEY` is missing. Resolves canonical URLs and skips known ones.
-3. `audit_article`: Claude `messages.parse` into the pydantic `SemiconductorEntityAudit` (segment/ownership are `Literal` enums). The NSS framework is in a cached system prompt. Non-Malaysian / non-semiconductor results are dropped.
-4. `Geocoder`: Nominatim (`countrycodes=my`, 1 req/s), address then industrial zone. Results must be inside the Malaysia bbox. **No fallback coordinate.** If geocoding fails, the facility is skipped.
-5. New facilities go through `agent_upsert_facility`. **Existing slugs are not overwritten** (protects curated rows). The news row is upserted on `source_url`.
+1. Load existing facilities (gazetteer) and `nss_news_updates.source_url`, plus `agents/.cache/seen_urls.json` (URLs already judged irrelevant).
+2. Collect up to `--limit` (default 30) new articles. MIDA titles are prefiltered (keywords or gazetteer) **before** fetching bodies, and failing titles go into the seen cache.
+3. Classify `GENERAL` items into one of the 5 NSS targets. Drop items that are neither semiconductor-related nor matched.
+4. If an LLM auditor is active: an audit naming an existing facility (checked via the gazetteer) just links to it. New entities go to `agents/output/new_facility_candidates.json` (`--new-facilities review`, the default), get geocoded and upserted (`insert`), or are ignored (`skip`).
+5. Upsert the news row (`facility_slug` set only when the site is unambiguous).
 
 ## Run
 ```bash
-pip install -r agents/requirements.txt
-python agents/automated_pipeline.py --dry-run --limit 5 -v   # no DB writes
-python agents/automated_pipeline.py                         # real run
+pip install -r agents/requirements.txt          # free deps (Claude: requirements-claude.txt)
+python agents/automated_pipeline.py --dry-run --limit 10 -v      # free, no writes
+python agents/automated_pipeline.py --provider ollama --dry-run  # needs `ollama serve` + `ollama pull qwen2.5:7b`
 ```
-Env (`.env.local` at repo root or GH secrets): `ANTHROPIC_API_KEY` (required), `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (required unless dry run), `SERPER_API_KEY` (optional), `CLAUDE_MODEL` (default `claude-haiku-5-5`), `NOMINATIM_USER_AGENT`.
-Exit codes: 0 ok, 1 DB errors occurred, 2 missing config.
+Flags: `--provider auto|rules|ollama|claude`, `--sources mida,serper`, `--new-facilities review|insert|skip`, `--limit N`, `--dry-run` (no DB or cache writes), `-v`.
+Env: Supabase URL + service-role key (not needed for a dry run), `AUDIT_PROVIDER`, `NEWS_SOURCES`, `OLLAMA_HOST`, `OLLAMA_MODEL`, optional `ANTHROPIC_API_KEY`/`CLAUDE_MODEL`, `SERPER_API_KEY`, `NOMINATIM_USER_AGENT`.
+`auto` order: Ollama if reachable and the model is pulled, then Claude if a key exists, otherwise rules. On GitHub Actions, Ollama isn't reachable, so the cron runs rules unless the `ANTHROPIC_API_KEY` secret is set. The seen cache persists via `actions/cache`, and candidates upload as an artifact.
 
 ## Rules
-- LLM provider is **Claude only** (`anthropic` SDK). Never reintroduce Gemini / `google-genai`.
-- Rely on SDK retries (`max_retries`). No hand-rolled sleep loops except Nominatim's rate limit.
-- Never write the article URL into `website_url`.
-- Prompt or schema changes must stay in sync with the ENUMs in `src/lib/types.ts` and the DB.
-- Articles the audit rejects aren't stored, so later runs re-audit them (cheap on Haiku).
+- Never reintroduce Gemini / `google-genai` or Google News RSS (RSS terms restrict it to personal, non-commercial use, and its links are opaque redirects).
+- Never overwrite existing facility rows from pipeline output. Never write an article URL into `website_url`.
+- Never place a facility at a fallback coordinate. If geocoding fails, skip it.
+- Keep ENUM `Literal`s in `schema.py` in sync with `src/lib/types.ts` and the DB.
+- The web app only shows news whose URL contains `/media-release/` (see the `nss-tracker` skill), so MIDA items appear right away and Serper items don't.
+- If MIDA changes its HTML, update the selectors in `sources.py`. The symptom is "MIDA listing -> 0 releases".
+- A dry run against an unreachable Supabase continues with an empty gazetteer, so nothing links. That's expected in sandboxes.
 
 ## Changelog
-- 2026-11-29: Migrated from Gemini (`gemini-3.6-flash`) to Claude structured outputs. Removed the free-tier pacing hacks. Added `--dry-run`/`--limit`, skipping of known URLs, Malaysia bbox geocoding without a fallback pin, and protection for existing slugs. Deleted the fabricating `data_agent.py` + `agent-cron.yml`.
+- 2026-11-29: Migrated from Gemini to Claude structured outputs, removed the free-tier pacing hacks, added `--dry-run`/`--limit`, known-URL skipping, a Malaysia bbox for geocoding with no fallback pin, and protection for existing slugs. Deleted the fabricating `data_agent.py` + `agent-cron.yml`.
+- 2026-11-29: Made it free by default. Added the MIDA source, a no-LLM gazetteer + NSS classifier, a local Ollama provider, and a seen-URL cache. LLM-proposed facilities now go to a review file by default. Claude/Serper are optional, and `anthropic` moved to `requirements-claude.txt`. Removed Google News RSS. Split the code into the `nss_pipeline/` package.

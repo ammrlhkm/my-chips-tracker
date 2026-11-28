@@ -6,7 +6,7 @@ An interactive map of Malaysia's semiconductor value chain, inspired by the EU C
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
 ![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-3-000000?logo=mapbox)
 ![Supabase](https://img.shields.io/badge/Supabase-PostGIS-3FCF8E?logo=supabase)
-![Claude](https://img.shields.io/badge/Ingestion-Claude_API-D97757)
+![Free](https://img.shields.io/badge/Ingestion-free_by_default-2ea44f)
 
 > Independent research project. Not affiliated with MITI, MIDA, CREST or the NSS secretariat.
 
@@ -20,7 +20,7 @@ An interactive map of Malaysia's semiconductor value chain, inspired by the EU C
 - **NSS targets:** the 5 headline targets with progress figures and verified press releases. Live items are merged from Supabase.
 - **CSV export** of the filtered set, with spreadsheet formula injection neutralised.
 - **Keyboard:** `/` to search, `Esc` to close. The layout is responsive, with an off-canvas sidebar on mobile.
-- **Weekly AI ingestion:** a Claude-audited news pipeline keeps the feed and new facilities current.
+- **Weekly ingestion, free by default:** MIDA press releases are linked to mapped facilities by a rule-based matcher. An optional local LLM (Ollama) or the Claude API can propose new facilities for review.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ An interactive map of Malaysia's semiconductor value chain, inspired by the EU C
                                 │ service role
 ┌───────────────────────────────┴───────────────────────────────────────┐
 │ agents/automated_pipeline.py (GitHub Actions, weekly)                  │
-│ Serper/RSS news → Claude structured audit → Nominatim → upsert         │
+│ MIDA releases (+Serper) → gazetteer/rules (+Ollama|Claude) → upsert    │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -75,20 +75,37 @@ npm run lint && npm run typecheck && npm run build
 
 ## Ingestion pipeline
 
+Runs **without any paid API key**. The defaults are free:
+
+| Step | Free default | Optional upgrade |
+| --- | --- | --- |
+| News source | MIDA media releases (first-party) | `NEWS_SOURCES=mida,serper` + `SERPER_API_KEY` |
+| Relevance + linking | Keyword filter + gazetteer of existing facilities | |
+| AI audit (proposes new facilities) | None (`rules`) | Ollama on your own GPU (free) or the Claude API (paid) |
+| Geocoding | OpenStreetMap Nominatim | |
+
 ```bash
 pip install -r agents/requirements.txt
-python agents/automated_pipeline.py --dry-run --limit 5 -v   # no writes
-python agents/automated_pipeline.py                         # real run
+python agents/automated_pipeline.py --dry-run --limit 10 -v   # free, no writes
+python agents/automated_pipeline.py                         # free, writes news rows
+
+# Optional free local LLM (8 GB GPU is enough for a 7B model):
+ollama serve &            # or run the Ollama app
+ollama pull qwen2.5:7b
+python agents/automated_pipeline.py --provider ollama --dry-run --limit 5
 ```
+
+LLM-proposed facilities that aren't already mapped go to `agents/output/new_facility_candidates.json` for review. Nothing new is added to the map unless you pass `--new-facilities insert`. URLs judged irrelevant are cached in `agents/.cache/`, so each run looks further back.
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | yes | Claude audit step |
-| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | yes, except with `--dry-run` | Writes through `agent_upsert_facility` |
-| `SERPER_API_KEY` | no | Falls back to Google News RSS |
-| `CLAUDE_MODEL` | no | Default `claude-haiku-5-5` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | yes, except with `--dry-run` | Free Supabase tier is enough |
+| `AUDIT_PROVIDER` | no | `auto` (default): Ollama if running, else Claude if a key is set, else `rules` |
+| `OLLAMA_HOST`, `OLLAMA_MODEL` | no | Defaults `http://localhost:11434`, `qwen2.5:7b` |
+| `ANTHROPIC_API_KEY` | no | Paid; install `agents/requirements-claude.txt` |
+| `SERPER_API_KEY` | no | Paid after the free trial quota |
 
-The GitHub Actions workflow `.github/workflows/ingestion-cron.yml` runs every Sunday and can also be triggered manually with dry-run and limit inputs. It needs the repository secrets `ANTHROPIC_API_KEY`, `SERPER_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+The weekly GitHub Actions workflow (`.github/workflows/ingestion-cron.yml`) needs only the Supabase secrets. The GitHub runner can't reach your local Ollama, so the cron uses rules mode unless you add `ANTHROPIC_API_KEY`. Review candidates are uploaded as a workflow artifact.
 
 ## Working with AI agents
 
