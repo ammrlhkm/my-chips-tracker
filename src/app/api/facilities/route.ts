@@ -16,14 +16,26 @@ export async function GET() {
       return NextResponse.json({ type: 'FeatureCollection', features: [] });
     }
 
-    // 2. Map directly to GeoJSON Features
+    // 2. Map directly to GeoJSON Features with dynamic Google Maps navigation URLs
     const features = facilities.map((facility: any) => {
       const { geojson, ...properties } = facility;
 
+      const lng = geojson?.coordinates ? geojson.coordinates[0] : properties.longitude;
+      const lat = geojson?.coordinates ? geojson.coordinates[1] : properties.latitude;
+
+      const google_maps_url = properties.google_maps_url || (
+        lat && lng && lat !== 0 && lng !== 0
+          ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((properties.address || properties.name) + ', Malaysia')}`
+      );
+
       return {
         type: 'Feature',
-        geometry: geojson, // Already formatted as {"type":"Point","coordinates":[lng, lat]}
-        properties,
+        geometry: geojson, // {"type":"Point","coordinates":[lng, lat]}
+        properties: {
+          ...properties,
+          google_maps_url,
+        },
       };
     });
 

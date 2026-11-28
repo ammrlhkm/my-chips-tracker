@@ -2,12 +2,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import EditorialHeader from '@/components/ui/EditorialHeader';
 import MapView from '@/components/map/MapView';
 import LeftSidebar from '@/components/ui/LeftSidebar';
 import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
-import StatsBar from '@/components/ui/StatsBar';
 import NSSProgressBanner from '@/components/ui/NSSProgressBanner';
-import MalaysiaFlag from '@/components/ui/MalaysiaFlag';
 import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 
 export default function Home() {
@@ -15,6 +14,7 @@ export default function Home() {
   const [filteredFacilities, setFilteredFacilities] = useState<SemiconductorFacility[]>([]);
   const [selectedFacility, setSelectedFacility] = useState<SemiconductorFacility | null>(null);
   const [flyToFacility, setFlyToFacility] = useState<SemiconductorFacility | null>(null);
+  const [showFrameworkModal, setShowFrameworkModal] = useState(false);
 
   // Fetch facilities dataset from API endpoint (/api/facilities)
   useEffect(() => {
@@ -54,6 +54,11 @@ export default function Home() {
                 latitude: coords[1] ?? Number(props.latitude) ?? 0,
                 description: props.description ? String(props.description) : undefined,
                 website_url: props.website_url ? String(props.website_url) : undefined,
+                google_maps_url: props.google_maps_url ? String(props.google_maps_url) : (
+                  coords[1] && coords[0]
+                    ? `https://www.google.com/maps/search/?api=1&query=${coords[1]},${coords[0]}`
+                    : undefined
+                ),
                 year_established: props.year_established ? Number(props.year_established) : undefined,
                 estimated_workforce: props.estimated_workforce ? Number(props.estimated_workforce) : undefined,
                 capabilities,
@@ -68,30 +73,72 @@ export default function Home() {
       .catch((err) => console.error('Failed to fetch facilities:', err));
   }, []);
 
+  // CSV Exporter
+  const handleExportCSV = () => {
+    if (filteredFacilities.length === 0) return;
+
+    const headers = [
+      'ID',
+      'Name',
+      'Slug',
+      'Parent Company',
+      'Segment',
+      'Ownership Type',
+      'State',
+      'Industrial Zone',
+      'Address',
+      'Latitude',
+      'Longitude',
+      'Year Established',
+      'Estimated Workforce',
+      'NSS Champion',
+      'Capabilities',
+      'Website URL'
+    ];
+
+    const rows = filteredFacilities.map((f) => [
+      `"${f.id || ''}"`,
+      `"${(f.name || '').replace(/"/g, '""')}"`,
+      `"${f.slug || ''}"`,
+      `"${(f.parent_company || '').replace(/"/g, '""')}"`,
+      `"${f.segment || ''}"`,
+      `"${f.ownership_type || ''}"`,
+      `"${f.state || ''}"`,
+      `"${(f.industrial_zone || '').replace(/"/g, '""')}"`,
+      `"${(f.address || '').replace(/"/g, '""')}"`,
+      f.latitude || '',
+      f.longitude || '',
+      f.year_established || '',
+      f.estimated_workforce || '',
+      f.is_nss_champion ? 'TRUE' : 'FALSE',
+      `"${(Array.isArray(f.capabilities) ? f.capabilities.join('; ') : '').replace(/"/g, '""')}"`,
+      `"${f.website_url || ''}"`
+    ]);
+
+    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `malaysia_semiconductor_facilities_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
-    <main className="flex flex-col h-screen bg-slate-950 text-slate-100 p-3 sm:p-4 gap-3 sm:gap-4 overflow-hidden">
-      {/* Platform Header */}
-      <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4 p-3.5 bg-slate-900/90 border border-slate-800 rounded-xl shadow-lg shrink-0 backdrop-blur-md">
-        <div>
-          <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-2.5">
-            <MalaysiaFlag className="w-7 h-4.5 rounded-xs" />
-            <span>Malaysian Semiconductor Ecosystem Tracker</span>
-          </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Spatial intelligence platform mapping Malaysia&apos;s semiconductor value chain aligned with National Semiconductor Strategy (NSS) targets.
-          </p>
-        </div>
-      </header>
+    <div className="flex flex-col h-screen bg-slate-50 text-slate-900 font-sans overflow-hidden">
+      {/* 1. Flat Editorial Header Bar with Page Title and Inline Metrics Divider Row */}
+      <EditorialHeader
+        facilities={filteredFacilities}
+        onOpenFrameworkModal={() => setShowFrameworkModal(true)}
+        onExportCSV={handleExportCSV}
+      />
 
-      {/* Top Progress & Policy Gauge Banner */}
-      <NSSProgressBanner />
-
-      {/* Real-time Aggregate KPI & Export StatsBar */}
-      <StatsBar facilities={filteredFacilities} />
-
-      {/* Workspace: Collapsible Left Sidebar + Interactive Map Canvas */}
-      <div className="flex flex-1 gap-3 sm:gap-4 overflow-hidden relative">
-        {/* Collapsible Left Sidebar with Search, Granular Multi-Filters, and Company List */}
+      {/* Main Map Workspace: Collapsible Left Sidebar + Interactive Map Canvas */}
+      <main className="flex flex-1 p-3 sm:p-4 gap-3 sm:gap-4 overflow-hidden relative">
+        {/* Collapsible Left Directory Sidebar */}
         <LeftSidebar
           facilities={facilities}
           selectedFacility={selectedFacility}
@@ -100,8 +147,8 @@ export default function Home() {
           onFlyToFacility={(facility) => setFlyToFacility(facility)}
         />
 
-        {/* Map View Workspace */}
-        <section className="flex-1 relative h-full rounded-xl overflow-hidden">
+        {/* Map View Canvas Container */}
+        <section className="flex-1 relative h-full rounded-md overflow-hidden bg-white border border-slate-200 shadow-2xs">
           <MapView
             filteredFacilities={filteredFacilities}
             selectedFacility={selectedFacility}
@@ -109,13 +156,21 @@ export default function Home() {
             flyToFacility={flyToFacility}
           />
         </section>
-      </div>
+      </main>
+
+      {/* NSS Framework & Policy Targets Modal Dialog */}
+      {showFrameworkModal && (
+        <NSSProgressBanner
+          isOpen={showFrameworkModal}
+          onClose={() => setShowFrameworkModal(false)}
+        />
+      )}
 
       {/* Facility Detail Slide-Over Drawer */}
       <FacilityDetailDrawer
         facility={selectedFacility}
         onClose={() => setSelectedFacility(null)}
       />
-    </main>
+    </div>
   );
 }

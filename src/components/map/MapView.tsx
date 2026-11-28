@@ -6,7 +6,7 @@ import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { IndustrySegment, SemiconductorFacility } from '@/lib/types';
 
-// Segment color mapping according to AGENTS.md
+// Color-code map markers strictly by industry segment according to AGENTS.md
 const SEGMENT_COLORS: Record<IndustrySegment, string> = {
   IC_DESIGN: '#9333ea',          // Purple
   WAFER_FAB: '#2563eb',          // Blue
@@ -68,12 +68,12 @@ export default function MapView({
     if (map.current || !mapContainer.current) return;
 
     try {
-      // Centered on Peninsular & East Malaysia with locked 2D top-down orientation (no tilt, no rotation)
+      // Professional light monochrome vector map style
       const instance = new mapboxgl.Map({
         container: mapContainer.current,
-        style: 'mapbox://styles/mapbox/dark-v11',
-        center: [101.5, 4.2],
-        zoom: 6.2,
+        style: 'mapbox://styles/mapbox/light-v11',
+        center: [109.5, 4.1],
+        zoom: 5.3,
         pitch: 0,
         bearing: 0,
         dragRotate: false,
@@ -82,6 +82,9 @@ export default function MapView({
         maxPitch: 0,
         minPitch: 0,
       });
+
+      // Fit initial map bounds directly to Malaysia bounding box
+      instance.fitBounds([[99.6, 0.8], [119.3, 7.5]], { padding: 40, duration: 0 });
 
       // Disable touch & gesture rotation handlers
       instance.touchZoomRotate.disableRotation();
@@ -112,30 +115,42 @@ export default function MapView({
           clusterRadius: 45,
         });
 
-        // 2. Add Cluster Circles layer
+        // 2a. Add Cluster Density Halo Ring Layer (Subtle density halo rings for regional clusters)
+        map.current.addLayer({
+          id: 'clusters-halo',
+          type: 'circle',
+          source: 'semiconductor-facilities',
+          filter: ['has', 'point_count'],
+          paint: {
+            'circle-color': 'rgba(30, 58, 138, 0.2)',
+            'circle-radius': [
+              'step',
+              ['get', 'point_count'],
+              26, 4,
+              34, 8,
+              42,
+            ],
+            'circle-stroke-width': 0,
+          },
+        });
+
+        // 2b. Add Cluster Circles layer (Semi-transparent corporate blue fills with 1.5px white borders)
         map.current.addLayer({
           id: 'clusters',
           type: 'circle',
           source: 'semiconductor-facilities',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': [
-              'step',
-              ['get', 'point_count'],
-              '#2563eb', 4,   // Blue for small clusters
-              '#9333ea', 8,   // Purple for medium clusters
-              '#e11d48',      // Rose for large clusters
-            ],
+            'circle-color': 'rgba(30, 58, 138, 0.85)',
             'circle-radius': [
               'step',
               ['get', 'point_count'],
-              18, 4,
-              24, 8,
-              30,
+              16, 4,
+              22, 8,
+              28,
             ],
-            'circle-stroke-width': 2.5,
-            'circle-stroke-color': '#ffffff',
-            'circle-opacity': 0.9,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': '#FFFFFF',
           },
         });
 
@@ -151,11 +166,11 @@ export default function MapView({
             'text-size': 13,
           },
           paint: {
-            'text-color': '#ffffff',
+            'text-color': '#FFFFFF',
           },
         });
 
-        // 4. Add Individual Facility Circle Layer (Dynamic Zoom Scaling)
+        // 4. Add Individual Facility Circle Layer (Dynamic Zoom Scaling, Crisp Flat Circles with Subtle Strokes)
         map.current.addLayer({
           id: 'facilities-layer',
           type: 'circle',
@@ -172,19 +187,19 @@ export default function MapView({
               'MATERIALS_CHEMICALS', SEGMENT_COLORS.MATERIALS_CHEMICALS,
               'R_AND_D_ACADEMIA', SEGMENT_COLORS.R_AND_D_ACADEMIA,
               'DATA_CENTER_AI', SEGMENT_COLORS.DATA_CENTER_AI,
-              '#6b7280',
+              '#64748b',
             ],
             // Dynamic scaling based on zoom level
             'circle-radius': [
               'interpolate', ['linear'], ['zoom'],
               5, 6,
-              8, 9,
-              12, 13,
-              15, 17,
+              8, 8.5,
+              12, 12,
+              15, 16,
             ],
             'circle-stroke-width': 2,
-            'circle-stroke-color': '#ffffff',
-            'circle-opacity': 0.9,
+            'circle-stroke-color': '#FFFFFF',
+            'circle-opacity': 0.95,
           },
         });
 
@@ -215,7 +230,7 @@ export default function MapView({
           if (map.current) map.current.getCanvas().style.cursor = '';
         });
 
-        // Hover Tooltip: mouseenter on facility point
+        // Hover Tooltip: mouseenter on facility point (Enterprise Light Editorial Card)
         map.current.on('mouseenter', 'facilities-layer', (e: mapboxgl.MapLayerMouseEvent) => {
           if (!map.current || !e.features || !e.features[0]) return;
           map.current.getCanvas().style.cursor = 'pointer';
@@ -231,7 +246,7 @@ export default function MapView({
           const segment = (props.segment || 'OSAT_ATP') as IndustrySegment;
           const zoneOrState = String(props.industrial_zone || props.state || '');
           const isNSS = Boolean(props.is_nss_champion);
-          const segmentColor = SEGMENT_COLORS[segment] || '#6b7280';
+          const segmentColor = SEGMENT_COLORS[segment] || '#64748b';
           const segmentLabel = segment.replace(/_/g, ' ');
 
           // Remove any existing hover popup
@@ -240,14 +255,14 @@ export default function MapView({
           }
 
           const tooltipHtml = `
-            <div style="font-family: system-ui, -apple-system, sans-serif; padding: 6px 10px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.6); max-width: 240px;">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px;">
-                <span style="font-size: 9px; font-weight: 800; text-transform: uppercase; color: ${segmentColor}; tracking: 0.5px;">${segmentLabel}</span>
-                ${isNSS ? '<span style="font-size: 8px; font-weight: 700; background: #059669; color: #ffffff; padding: 1px 5px; border-radius: 4px;">NSS</span>' : ''}
+            <div style="font-family: system-ui, -apple-system, sans-serif; padding: 8px 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); max-width: 250px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;">
+                <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: ${segmentColor}; letter-spacing: 0.5px;">${segmentLabel}</span>
+                ${isNSS ? '<span style="font-size: 9px; font-weight: 600; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 1px 5px; border-radius: 3px;">NSS</span>' : ''}
               </div>
-              <div style="font-size: 13px; font-weight: 700; color: #f8fafc; line-height: 1.2;">${name}</div>
-              ${parentCompany && parentCompany !== name ? `<div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">${parentCompany}</div>` : ''}
-              <div style="font-size: 10px; color: #64748b; margin-top: 4px; display: flex; align-items: center; gap: 3px;">
+              <div style="font-size: 13px; font-weight: 600; color: #0f172a; line-height: 1.2;">${name}</div>
+              ${parentCompany && parentCompany !== name ? `<div style="font-size: 11px; color: #475569; margin-top: 2px;">${parentCompany}</div>` : ''}
+              <div style="font-size: 11px; color: #64748b; margin-top: 6px; display: flex; align-items: center; gap: 4px; border-top: 1px solid #f1f5f9; padding-top: 4px;">
                 <span>📍</span>
                 <span>${zoneOrState}</span>
               </div>
@@ -311,6 +326,7 @@ export default function MapView({
             latitude: coordinates[1],
             description: props.description ? String(props.description) : undefined,
             website_url: props.website_url ? String(props.website_url) : undefined,
+            google_maps_url: props.google_maps_url ? String(props.google_maps_url) : `https://www.google.com/maps/search/?api=1&query=${coordinates[1]},${coordinates[0]}`,
             year_established: props.year_established ? Number(props.year_established) : undefined,
             estimated_workforce: props.estimated_workforce ? Number(props.estimated_workforce) : undefined,
             capabilities,
@@ -391,7 +407,7 @@ export default function MapView({
     };
   }, [isLoaded]);
 
-  // Smoothly fly map view to target facility coordinates when triggered from LeftSidebar
+  // Fly to selected facility if flyToFacility is provided
   useEffect(() => {
     if (!map.current || !flyToFacility || !isLoaded) return;
     if (flyToFacility.longitude && flyToFacility.latitude) {
@@ -405,32 +421,50 @@ export default function MapView({
     }
   }, [flyToFacility, isLoaded]);
 
+  const handleResetView = () => {
+    if (map.current) {
+      map.current.fitBounds([[99.6, 0.8], [119.3, 7.5]], { padding: 40, duration: 1000 });
+    }
+  };
+
   return (
-    <div className="relative w-full h-full min-h-[600px] rounded-xl overflow-hidden border border-slate-800 shadow-2xl">
+    <div className="relative w-full h-full min-h-[600px] rounded-md overflow-hidden border border-slate-200 shadow-2xs bg-white font-sans">
       <div ref={mapContainer} className="w-full h-full" />
 
+      {/* Top-Right Control Bar Integration: Reset Map View Button */}
+      {isLoaded && (
+        <button
+          onClick={handleResetView}
+          className="absolute top-2.5 right-12 z-10 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-300 rounded-md px-2.5 py-1.5 shadow-2xs font-medium text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+          title="Reset map view to whole Malaysia"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-amber-600"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></svg>
+          <span>Fit View</span>
+        </button>
+      )}
+
       {hasToken === false && (
-        <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
-          <div className="max-w-md bg-slate-900 border border-amber-500/30 rounded-lg p-6 shadow-xl">
-            <h3 className="text-lg font-semibold text-amber-400 mb-2">Mapbox Token Required</h3>
-            <p className="text-sm text-slate-300">
-              Please define <code className="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-mono text-xs">NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN</code> in your <code className="bg-slate-800 text-amber-300 px-1.5 py-0.5 rounded font-mono text-xs">.env.local</code> file to enable interactive map view.
+        <div className="absolute inset-0 bg-white/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
+          <div className="max-w-md bg-white border border-amber-300 rounded-md p-6 shadow-md">
+            <h3 className="text-lg font-semibold text-amber-800 mb-2">Mapbox Token Required</h3>
+            <p className="text-sm text-slate-600">
+              Please define <code className="bg-slate-100 text-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN</code> in your <code className="bg-slate-100 text-amber-900 px-1.5 py-0.5 rounded font-mono text-xs">.env.local</code> file to enable interactive map view.
             </p>
           </div>
         </div>
       )}
 
       {mapError && (
-        <div className="absolute inset-0 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
-          <div className="max-w-md bg-slate-900 border border-rose-500/30 rounded-lg p-6 shadow-xl">
-            <h3 className="text-lg font-semibold text-rose-400 mb-2">Map Loading Error</h3>
-            <p className="text-sm text-slate-300">{mapError}</p>
+        <div className="absolute inset-0 bg-white/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-10">
+          <div className="max-w-md bg-white border border-rose-300 rounded-md p-6 shadow-md">
+            <h3 className="text-lg font-semibold text-rose-800 mb-2">Map Loading Error</h3>
+            <p className="text-sm text-slate-600">{mapError}</p>
           </div>
         </div>
       )}
 
       {hasToken !== false && !mapError && !isLoaded && (
-        <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center text-slate-400 font-mono text-sm pointer-events-none">
+        <div className="absolute inset-0 bg-slate-50/80 backdrop-blur-xs flex items-center justify-center text-slate-500 text-sm font-medium pointer-events-none">
           Loading Ecosystem Map...
         </div>
       )}

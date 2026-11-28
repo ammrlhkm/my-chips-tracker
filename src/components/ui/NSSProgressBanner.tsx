@@ -5,23 +5,24 @@ import { useState, useEffect } from 'react';
 import { NSSHeadlineTarget } from '@/lib/types';
 import {
   Award,
-  Users,
-  Building,
   ExternalLink,
-  Zap,
   X,
   Calendar,
   ChevronRight,
-  TrendingUp,
-  Layers,
-  Sparkles,
-  ShieldCheck
 } from 'lucide-react';
 
-export default function NSSProgressBanner() {
+interface NSSProgressBannerProps {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export default function NSSProgressBanner({ isOpen, onClose }: NSSProgressBannerProps) {
   const [targets, setTargets] = useState<NSSHeadlineTarget[]>([]);
-  const [showModal, setShowModal] = useState(false);
+  const [internalShowModal, setInternalShowModal] = useState(false);
   const [selectedTargetId, setSelectedTargetId] = useState<string>('target-1');
+
+  const showModal = isOpen !== undefined ? isOpen : internalShowModal;
+  const handleClose = onClose || (() => setInternalShowModal(false));
 
   useEffect(() => {
     fetch('/api/nss-milestones')
@@ -41,128 +42,62 @@ export default function NSSProgressBanner() {
 
   return (
     <>
-      {/* Top Headline Strategy Progress Banner */}
-      <div className="w-full bg-slate-900/90 border border-slate-800 rounded-xl p-3 shadow-xl text-slate-100 flex flex-wrap items-center justify-between gap-3 backdrop-blur-md">
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
-          {/* Target 1: Investments */}
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-              <TrendingUp size={16} />
-            </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                NSS Target 1: Investment
-              </div>
-              <div className="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                <span>RM319.5 Billion</span>
-                <span className="text-slate-500 font-normal">/ RM500B Goal</span>
-                <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-800/50">64%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Target 4: Talent Engine */}
-          <div className="flex items-center gap-2.5 border-l border-slate-800 pl-4">
-            <div className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-              <Users size={16} />
-            </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                NSS Target 4: Talent
-              </div>
-              <div className="text-xs font-bold text-indigo-300 flex items-center gap-1.5">
-                <span>25,000</span>
-                <span className="text-slate-500 font-normal">/ 60,000 Engineers</span>
-                <span className="text-[10px] text-indigo-400 font-semibold bg-indigo-950 px-1.5 py-0.2 rounded border border-indigo-800/50">42%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Target 5: Fiscal Framework */}
-          <div className="flex items-center gap-2.5 border-l border-slate-800 pl-4 hidden md:flex">
-            <div className="p-1.5 rounded-lg bg-purple-500/20 text-purple-400 border border-purple-500/30">
-              <Zap size={16} />
-            </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-                NSS Target 5: Fiscal Support
-              </div>
-              <div className="text-xs font-bold text-purple-300">
-                RM14.2B Committed <span className="text-slate-400 font-normal">/ RM25B Support</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Modal Toggle Action */}
-        <button
-          onClick={() => setShowModal(true)}
-          className="flex items-center gap-2 px-3.5 py-1.5 bg-gradient-to-r from-purple-900/90 to-indigo-900/90 hover:from-purple-800 hover:to-indigo-800 text-white font-semibold text-xs rounded-lg border border-purple-700/50 shadow-md transition-all cursor-pointer"
-        >
-          <Award size={14} className="text-purple-300" />
-          <span>Official NSS Framework (3 Phases & 5 Targets)</span>
-          <span className="bg-purple-950 text-purple-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
-            {targets.length || 5} Headline Targets
-          </span>
-        </button>
-      </div>
-
       {/* Official NSS Framework Modal Dialog */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-5xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col h-[88vh] overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-5xl bg-white border border-slate-200 rounded-lg shadow-2xl flex flex-col h-[88vh] overflow-hidden text-slate-900 font-sans">
             {/* Modal Header with 3 Phases Overview */}
-            <div className="p-5 border-b border-slate-800 flex flex-col gap-3 bg-slate-950/70 shrink-0">
+            <div className="p-5 border-b border-slate-200 flex flex-col gap-3 bg-white shrink-0">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Award className="text-emerald-400" size={22} />
-                  <h3 className="text-lg font-bold text-white">
-                    National Semiconductor Strategy (NSS) — Official MITI & CREST Framework
+                  <Award className="text-amber-600" size={20} />
+                  <h3 className="text-lg font-semibold text-slate-900 tracking-tight">
+                    National Semiconductor Strategy (NSS) — Framework &amp; Headline Targets
                   </h3>
                 </div>
 
                 <button
-                  onClick={() => setShowModal(false)}
-                  className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                  onClick={handleClose}
+                  className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              {/* 3 Strategic Phases Bar */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
-                <div className="bg-blue-950/50 border border-blue-800/40 p-2.5 rounded-xl text-xs space-y-0.5">
-                  <div className="font-bold text-blue-300 flex items-center gap-1.5">
-                    <span className="bg-blue-900 text-blue-200 px-1.5 py-0.2 rounded text-[10px]">Phase 1</span>
+              {/* 3 Strategic Phases: Clean flat slate background headers */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div className="bg-slate-100 p-3 rounded-md text-xs space-y-1">
+                  <div className="font-semibold text-slate-900 flex items-center gap-2">
+                    <span className="font-mono text-[10px] text-amber-700 font-bold uppercase">Phase 1</span>
                     <span>Building Foundations</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-snug">Modernising OSAT, advanced packaging & trailing edge/power fabs.</p>
+                  <p className="text-[11px] text-slate-600 leading-snug">Modernising OSAT, advanced packaging &amp; trailing edge power fabs.</p>
                 </div>
 
-                <div className="bg-indigo-950/50 border border-indigo-800/40 p-2.5 rounded-xl text-xs space-y-0.5">
-                  <div className="font-bold text-indigo-300 flex items-center gap-1.5">
-                    <span className="bg-indigo-900 text-indigo-200 px-1.5 py-0.2 rounded text-[10px]">Phase 2</span>
+                <div className="bg-slate-100 p-3 rounded-md text-xs space-y-1">
+                  <div className="font-semibold text-slate-900 flex items-center gap-2">
+                    <span className="font-mono text-[10px] text-amber-700 font-bold uppercase">Phase 2</span>
                     <span>Moving to the Frontier</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-snug">Cutting edge logic/memory chips & fabless integration.</p>
+                  <p className="text-[11px] text-slate-600 leading-snug">Cutting edge logic/memory chips &amp; fabless integration.</p>
                 </div>
 
-                <div className="bg-purple-950/50 border border-purple-800/40 p-2.5 rounded-xl text-xs space-y-0.5">
-                  <div className="font-bold text-purple-300 flex items-center gap-1.5">
-                    <span className="bg-purple-900 text-purple-200 px-1.5 py-0.2 rounded text-[10px]">Phase 3</span>
+                <div className="bg-slate-100 p-3 rounded-md text-xs space-y-1">
+                  <div className="font-semibold text-slate-900 flex items-center gap-2">
+                    <span className="font-mono text-[10px] text-amber-700 font-bold uppercase">Phase 3</span>
                     <span>Innovating at the Frontier</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-snug">World-class Malaysian design, ATE equipment & global R&D hub.</p>
+                  <p className="text-[11px] text-slate-600 leading-snug">World-class Malaysian design, ATE equipment &amp; R&amp;D hubs.</p>
                 </div>
               </div>
             </div>
 
-            {/* Modal Body: Left Sidebar (5 Headline Targets) + Right Content (Target Progress & Updates) */}
+            {/* Modal Body: Clean Flat 2-Column Layout */}
             <div className="flex flex-1 overflow-hidden">
-              {/* Left Sidebar: 5 Headline Targets Selection */}
-              <div className="w-72 sm:w-80 bg-slate-950/80 border-r border-slate-800 p-3 overflow-y-auto shrink-0 flex flex-col gap-2">
-                <div className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider px-2 py-1">
-                  5 Headline Policy Targets ({targets.length})
+              {/* Target List (Left): Flat list items with active left-border indicator */}
+              <div className="w-72 sm:w-80 bg-white border-r border-slate-200 overflow-y-auto shrink-0 flex flex-col divide-y divide-slate-100">
+                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-3 bg-slate-50 border-b border-slate-200">
+                  5 Headline Policy Targets
                 </div>
 
                 {targets.map((t, idx) => {
@@ -172,122 +107,116 @@ export default function NSSProgressBanner() {
                     <button
                       key={t.id || idx}
                       onClick={() => setSelectedTargetId(t.id)}
-                      className={`w-full text-left p-3 rounded-xl border text-xs transition-all flex flex-col gap-1.5 cursor-pointer ${
+                      className={`w-full text-left p-4 text-xs transition-colors flex flex-col gap-1 cursor-pointer ${
                         isSelected
-                          ? 'bg-slate-800 border-purple-600/80 shadow-md ring-1 ring-purple-500/40'
-                          : 'bg-slate-900/50 border-slate-800/80 hover:bg-slate-800/60 hover:border-slate-700'
+                          ? 'border-l-4 border-l-amber-600 bg-amber-50/50 text-slate-900'
+                          : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wide">
+                        <span className="text-[10px] font-semibold text-amber-700 uppercase tracking-wide">
                           Target #{t.target_number || idx + 1}
                         </span>
-                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950 px-1.5 py-0.2 rounded border border-emerald-800/50">
+                        <span className="text-xs font-medium text-slate-600 font-mono">
                           {t.progress_percent || 50}%
                         </span>
                       </div>
 
-                      <div className="font-bold text-white text-xs leading-snug line-clamp-2">
+                      <div className="font-semibold text-slate-900 text-xs leading-snug">
                         {t.title}
                       </div>
 
-                      <div className="text-[10px] text-slate-400 flex items-center justify-between pt-0.5">
-                        <span className="text-slate-300 font-medium">{t.metric_goal}</span>
-                        <ChevronRight size={12} className={isSelected ? 'text-purple-400' : 'text-slate-600'} />
+                      <div className="text-xs text-slate-500 flex items-center justify-between pt-1 font-normal">
+                        <span className="truncate">{t.metric_goal}</span>
+                        <ChevronRight size={13} className={isSelected ? 'text-amber-600' : 'text-slate-400'} />
                       </div>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Right Content Area: Active Target Progress Gauge & Verified News Feed */}
+              {/* Right Content Area: Single-Color Progress Bar & Flat Editorial News Feed */}
               {selectedTarget && (
-                <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-900">
-                  {/* Target Overview Card */}
-                  <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 shadow-lg">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold uppercase text-purple-400 tracking-wider">
+                <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+                  {/* Target Overview Header */}
+                  <div className="space-y-4 pb-4 border-b border-slate-200">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <span className="font-semibold text-amber-700 uppercase tracking-wider">
                         Official Target #{selectedTarget.target_number}
                       </span>
-                      <span className="text-xs font-semibold text-blue-400 bg-blue-950/80 border border-blue-800 px-2.5 py-0.5 rounded-full">
+                      <span className="text-slate-500 font-normal">
                         {selectedTarget.phase_name || selectedTarget.phase}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-extrabold text-white leading-snug">
+                    <h3 className="text-xl font-semibold text-slate-900 leading-snug tracking-tight">
                       {selectedTarget.title}
                     </h3>
 
-                    {/* Progress Bar Gauge */}
-                    <div className="space-y-1.5 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-300">National Achievement Status:</span>
-                        <span className="font-bold text-emerald-400">{selectedTarget.current_achievement}</span>
+                    {/* Progress Bar: Clean single-color amber-600 progress bar */}
+                    <div className="space-y-2 pt-1">
+                      <div className="flex items-center justify-between text-xs text-slate-700 font-medium">
+                        <span>National Achievement Status: {selectedTarget.current_achievement}</span>
+                        <span className="font-mono text-amber-700 font-semibold">{selectedTarget.progress_percent || 50}% Achieved</span>
                       </div>
 
-                      <div className="w-full bg-slate-950 h-2.5 rounded-full overflow-hidden border border-slate-800">
+                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-200">
                         <div
-                          className="bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400 h-full rounded-full transition-all duration-500"
+                          className="bg-amber-600 h-full rounded-full transition-all duration-500"
                           style={{ width: `${selectedTarget.progress_percent || 50}%` }}
                         />
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-300 leading-relaxed font-normal bg-slate-900/40 p-3 rounded-xl border border-slate-800/80">
-                      <strong className="text-slate-200">Policy Objective:</strong> {selectedTarget.description}
+                    <p className="text-xs text-slate-600 leading-relaxed font-normal pt-1">
+                      <strong className="text-slate-800 font-semibold">Policy Mandate:</strong> {selectedTarget.description}
                     </p>
                   </div>
 
-                  {/* Chronological News & Verified Articles Feed */}
-                  <div className="space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                      <Calendar size={14} className="text-purple-400" />
-                      <span>Verified News & Industry Releases ({selectedTarget.updates?.length || 0})</span>
+                  {/* Chronological News: Flat Editorial Article List with Hairline Dividers */}
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                      <Calendar size={14} className="text-amber-600" />
+                      <span>Verified Press Releases &amp; Milestones ({selectedTarget.updates?.length || 0})</span>
                     </h4>
 
-                    <div className="space-y-3.5 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-slate-800">
+                    <div className="divide-y divide-slate-200 border-t border-slate-200">
                       {(selectedTarget.updates || []).map((item) => (
-                        <div
-                          key={item.id}
-                          className="relative pl-8 bg-slate-950/60 p-4 rounded-xl border border-slate-800 hover:border-slate-700 transition-all space-y-2"
-                        >
-                          <div className="absolute left-2.5 top-5 w-2.5 h-2.5 rounded-full bg-purple-500 ring-4 ring-slate-950" />
-
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="text-[11px] font-bold text-indigo-400 font-mono bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800/50">
+                        <article key={item.id} className="py-4 space-y-2 text-slate-900">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span className="font-semibold text-amber-700">
                               {item.date}
                             </span>
-
                             {item.entity_linked && (
-                              <span className="text-[10px] font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+                              <span className="text-slate-500 font-normal">
                                 {item.entity_linked}
                               </span>
                             )}
                           </div>
 
-                          <h5 className="text-sm font-bold text-white leading-tight">
+                          <h5 className="text-sm font-semibold text-slate-900 leading-snug">
                             {item.title}
                           </h5>
 
-                          <p className="text-xs text-slate-300 leading-relaxed">
+                          <p className="text-xs text-slate-600 leading-relaxed font-normal">
                             {item.summary}
                           </p>
 
-                          <div className="text-[11px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-900 font-mono">
+                          <div className="text-xs text-slate-500 flex items-center justify-between pt-1 font-normal">
                             <span>Source: {item.source_name}</span>
                             {item.source_url && (
                               <a
                                 href={item.source_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 text-purple-400 hover:text-purple-300 font-sans font-semibold text-xs transition-colors"
+                                className="flex items-center gap-1 text-amber-600 hover:underline font-medium transition-colors"
                               >
                                 <span>Verify Article</span>
                                 <ExternalLink size={12} />
                               </a>
                             )}
                           </div>
-                        </div>
+                        </article>
                       ))}
                     </div>
                   </div>

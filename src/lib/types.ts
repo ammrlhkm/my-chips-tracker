@@ -28,6 +28,7 @@ export interface SemiconductorFacility {
   latitude: number;
   description?: string;
   website_url?: string;
+  google_maps_url?: string;
   year_established?: number;
   estimated_workforce?: number;
   capabilities: string[];

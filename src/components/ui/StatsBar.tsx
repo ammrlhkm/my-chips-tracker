@@ -2,14 +2,14 @@
 'use client';
 
 import { SemiconductorFacility, IndustrySegment } from '@/lib/types';
-import { Download, Award, Globe2, Building, Cpu, Layers } from 'lucide-react';
+import { Download, Award, Building, Cpu } from 'lucide-react';
 
 interface StatsBarProps {
   facilities: SemiconductorFacility[];
   activeSegments?: IndustrySegment[];
 }
 
-export default function StatsBar({ facilities, activeSegments }: StatsBarProps) {
+export default function StatsBar({ facilities }: StatsBarProps) {
   const totalCount = facilities.length;
 
   // NSS Champion Count
@@ -19,7 +19,6 @@ export default function StatsBar({ facilities, activeSegments }: StatsBarProps) 
   const localCount = facilities.filter(
     (f) => f.ownership_type === 'LOCAL_MNC' || f.ownership_type === 'LOCAL_SME_STARTUP'
   ).length;
-  const foreignCount = facilities.filter((f) => f.ownership_type === 'FOREIGN_MNC').length;
 
   const localPercent = totalCount > 0 ? Math.round((localCount / totalCount) * 100) : 0;
   const foreignPercent = totalCount > 0 ? 100 - localPercent : 0;
@@ -79,52 +78,52 @@ export default function StatsBar({ facilities, activeSegments }: StatsBarProps) 
   };
 
   return (
-    <div className="w-full bg-slate-900/80 backdrop-blur-md border border-slate-800/80 rounded-xl p-3.5 shadow-xl text-slate-100 flex flex-wrap items-center justify-between gap-4 transition-all">
-      {/* Aggregate Metric Cards */}
+    <div className="w-full bg-white border border-slate-200 rounded-lg p-3.5 shadow-2xs text-slate-900 flex flex-wrap items-center justify-between gap-4 transition-all">
+      {/* Aggregate Executive Indicator Boxes */}
       <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs">
         {/* Total Nodes */}
-        <div className="flex items-center gap-2.5 bg-slate-950/60 px-3 py-2 rounded-lg border border-slate-800/80">
-          <div className="p-1.5 rounded-md bg-purple-500/20 text-purple-400">
+        <div className="flex items-center gap-2.5 bg-slate-50 px-3.5 py-2 rounded-md border border-slate-200">
+          <div className="p-1.5 rounded-md bg-amber-100 text-amber-700 border border-amber-200">
             <Cpu size={16} />
           </div>
           <div>
-            <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+            <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
               Active Facilities
             </div>
-            <div className="text-base font-bold text-white tracking-tight">
-              {totalCount} <span className="text-[11px] font-normal text-slate-400">Nodes</span>
+            <div className="text-base font-extrabold text-slate-900 tracking-tight">
+              {totalCount} <span className="text-[11px] font-normal text-slate-500">Nodes</span>
             </div>
           </div>
         </div>
 
         {/* NSS Champions */}
-        <div className="flex items-center gap-2.5 bg-slate-950/60 px-3 py-2 rounded-lg border border-slate-800/80">
-          <div className="p-1.5 rounded-md bg-emerald-500/20 text-emerald-400">
+        <div className="flex items-center gap-2.5 bg-slate-50 px-3.5 py-2 rounded-md border border-slate-200">
+          <div className="p-1.5 rounded-md bg-emerald-100 text-emerald-700 border border-emerald-200">
             <Award size={16} />
           </div>
           <div>
-            <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+            <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
               NSS Champions
             </div>
-            <div className="text-base font-bold text-emerald-400 tracking-tight">
-              {nssChampionCount} <span className="text-[11px] font-normal text-slate-400">Entities</span>
+            <div className="text-base font-extrabold text-emerald-700 tracking-tight">
+              {nssChampionCount} <span className="text-[11px] font-normal text-slate-500">Entities</span>
             </div>
           </div>
         </div>
 
         {/* Ownership Mix (Local vs Foreign MNC) */}
-        <div className="flex items-center gap-2.5 bg-slate-950/60 px-3 py-2 rounded-lg border border-slate-800/80">
-          <div className="p-1.5 rounded-md bg-blue-500/20 text-blue-400">
+        <div className="flex items-center gap-2.5 bg-slate-50 px-3.5 py-2 rounded-md border border-slate-200">
+          <div className="p-1.5 rounded-md bg-blue-100 text-blue-700 border border-blue-200">
             <Building size={16} />
           </div>
           <div>
-            <div className="text-[10px] uppercase font-semibold text-slate-400 tracking-wider">
+            <div className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
               Ownership Mix
             </div>
-            <div className="text-xs font-semibold text-slate-200 flex items-center gap-2 mt-0.5">
-              <span className="text-sky-400">{localPercent}% Local</span>
-              <span className="text-slate-600">/</span>
-              <span className="text-indigo-400">{foreignPercent}% Foreign</span>
+            <div className="text-xs font-bold text-slate-900 flex items-center gap-2 mt-0.5">
+              <span className="text-sky-700">{localPercent}% Local</span>
+              <span className="text-slate-400">/</span>
+              <span className="text-indigo-700">{foreignPercent}% Foreign</span>
             </div>
           </div>
         </div>
@@ -134,10 +133,10 @@ export default function StatsBar({ facilities, activeSegments }: StatsBarProps) 
       <button
         onClick={handleExportCSV}
         disabled={totalCount === 0}
-        className="flex items-center gap-2 py-2 px-3.5 bg-slate-800 hover:bg-slate-700 active:bg-slate-800 disabled:opacity-50 text-slate-200 hover:text-white font-medium text-xs rounded-lg border border-slate-700 shadow-sm transition-all focus:outline-hidden"
+        className="flex items-center gap-2 py-2 px-3.5 bg-amber-600 hover:bg-amber-700 active:bg-amber-800 disabled:opacity-50 text-white font-medium text-xs rounded-md shadow-2xs transition-all focus:outline-hidden cursor-pointer"
         title="Download filtered dataset as CSV file"
       >
-        <Download size={14} className="text-purple-400" />
+        <Download size={14} className="text-white" />
         <span>Export CSV</span>
       </button>
     </div>

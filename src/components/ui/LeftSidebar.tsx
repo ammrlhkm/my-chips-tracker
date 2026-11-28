@@ -13,7 +13,6 @@ import {
   Cpu,
   Layers,
   Globe,
-  Sparkles,
   X,
   Check
 } from 'lucide-react';
@@ -148,110 +147,111 @@ export default function LeftSidebar({
       {/* Collapse Toggle Button */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="absolute -right-3 top-6 z-30 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-full p-1 shadow-lg transition-transform"
+        className="absolute -right-3 top-6 z-30 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-md p-1 shadow-2xs transition-transform"
         title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
       >
         {isCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
       </button>
 
-      {/* Sidebar Content Container */}
-      <div className="w-full h-full bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      {/* Flush Clean Editorial Sidebar Container */}
+      <div className="w-full h-full bg-white border-r border-slate-200 flex flex-col overflow-hidden text-slate-900 font-sans">
         {isCollapsed ? (
           /* Collapsed Icons Column */
-          <div className="flex flex-col items-center py-4 gap-4 text-slate-400">
+          <div className="flex flex-col items-center py-4 gap-4 text-slate-500">
             <button
               onClick={() => setIsCollapsed(false)}
-              className="p-2 hover:text-white hover:bg-slate-800 rounded-lg"
-              title="Search & Filters"
+              className="p-2 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors"
+              title="Search & Directory"
             >
               <Search size={18} />
             </button>
             <button
               onClick={() => setIsCollapsed(false)}
-              className="p-2 hover:text-white hover:bg-slate-800 rounded-lg relative"
+              className="p-2 hover:text-slate-900 hover:bg-slate-100 rounded-md relative transition-colors"
               title="Company Directory"
             >
               <Building2 size={18} />
               {isFiltered && (
-                <span className="absolute top-1 right-1 w-2 h-2 bg-purple-500 rounded-full" />
+                <span className="absolute top-1 right-1 w-2 h-2 bg-amber-600 rounded-full" />
               )}
             </button>
           </div>
         ) : (
           /* Expanded Sidebar View */
           <>
-            {/* Header & Tabs */}
-            <div className="p-4 border-b border-slate-800 flex flex-col gap-3 shrink-0">
+            {/* Header & Search Bar */}
+            <div className="p-4 border-b border-slate-200 flex flex-col gap-3 shrink-0 bg-white">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 font-bold text-sm text-white">
-                  <Cpu className="text-purple-400" size={18} />
-                  <span>Ecosystem Directory</span>
+                <div className="flex items-center gap-2 font-semibold text-sm text-slate-900">
+                  <Cpu className="text-amber-600" size={18} />
+                  <span>Facility Directory</span>
                 </div>
-                <span className="text-[10px] font-mono bg-purple-950 text-purple-300 border border-purple-800/50 px-2 py-0.5 rounded-full">
-                  {filteredFacilities.length} / {facilities.length}
+                <span className="text-xs text-slate-500 font-normal">
+                  {filteredFacilities.length} of {facilities.length} Listed
                 </span>
               </div>
 
-              {/* Search Bar */}
+              {/* Rectangular Search Bar with Crisp Border */}
               <div className="relative">
-                <Search size={15} className="absolute left-3 top-2.5 text-slate-400" />
+                <Search size={16} className="absolute left-3 top-3 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Search company, city, capability..."
+                  placeholder="Search facility, city, capability..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-8 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
+                  className="w-full bg-white border border-slate-300 rounded-md pl-9 pr-8 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-amber-600 focus:border-amber-600 transition-colors shadow-2xs"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-2.5 top-2.5 text-slate-500 hover:text-slate-300"
+                    className="absolute right-2.5 top-3 text-slate-400 hover:text-slate-600 cursor-pointer"
                   >
-                    <X size={13} />
+                    <X size={14} />
                   </button>
                 )}
               </div>
 
-              {/* Navigation Tabs */}
-              <div className="flex bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-medium">
+              {/* Flat Editorial Navigation Tabs */}
+              <div className="flex border-b border-slate-200 mt-1 font-sans">
                 <button
                   onClick={() => setActiveTab('facilities')}
-                  className={`flex-1 py-1 flex items-center justify-center gap-1.5 rounded-md transition-all ${
+                  className={`flex items-center gap-1.5 pb-2 px-3 text-sm font-medium transition-colors cursor-pointer ${
                     activeTab === 'facilities'
-                      ? 'bg-slate-800 text-white shadow-sm font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'border-b-2 border-amber-600 text-amber-700 font-semibold'
+                      : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  <Building2 size={13} />
-                  <span>Companies ({filteredFacilities.length})</span>
+                  <Building2 size={15} />
+                  <span>Facilities ({filteredFacilities.length})</span>
                 </button>
+
                 <button
                   onClick={() => setActiveTab('filters')}
-                  className={`flex-1 py-1 flex items-center justify-center gap-1.5 rounded-md transition-all relative ${
+                  className={`flex items-center gap-1.5 pb-2 px-3 text-sm font-medium transition-colors cursor-pointer relative ${
                     activeTab === 'filters'
-                      ? 'bg-slate-800 text-white shadow-sm font-semibold'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'border-b-2 border-amber-600 text-amber-700 font-semibold'
+                      : 'text-slate-500 hover:text-slate-800'
                   }`}
                 >
-                  <Filter size={13} />
+                  <Filter size={15} />
                   <span>Filters</span>
                   {isFiltered && (
-                    <span className="w-1.5 h-1.5 bg-purple-400 rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-amber-600 rounded-full inline-block ml-0.5" />
                   )}
                 </button>
               </div>
             </div>
 
-            {/* Tab 1: Scrollable Company Directory List */}
+            {/* Tab 1: Flat List Company Directory with Hairline Dividers */}
             {activeTab === 'facilities' && (
-              <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2 divide-y divide-slate-800/40">
+              <div className="flex-1 overflow-y-auto divide-y divide-slate-100 bg-white">
                 {filteredFacilities.length === 0 ? (
-                  <div className="py-12 text-center text-slate-500 text-xs flex flex-col items-center gap-2">
-                    <Filter size={24} className="text-slate-600" />
+                  <div className="py-12 px-4 text-center text-slate-500 text-xs flex flex-col items-center gap-2">
+                    <Filter size={22} className="text-slate-400" />
                     <p>No facilities match your active search & filters.</p>
                     <button
                       onClick={resetAllFilters}
-                      className="mt-2 text-purple-400 hover:text-purple-300 underline font-medium"
+                      className="mt-2 text-amber-600 hover:text-amber-700 underline font-medium"
                     >
                       Reset All Filters
                     </button>
@@ -268,40 +268,38 @@ export default function LeftSidebar({
                           onFacilitySelect(item);
                           if (onFlyToFacility) onFlyToFacility(item);
                         }}
-                        className={`p-2.5 rounded-lg border transition-all cursor-pointer flex flex-col gap-1.5 ${
+                        className={`py-3 px-4 transition-colors cursor-pointer border-b border-slate-100 ${
                           isSelected
-                            ? 'bg-purple-950/40 border-purple-600/80 shadow-md ring-1 ring-purple-500/50'
-                            : 'bg-slate-950/40 border-slate-800/80 hover:bg-slate-800/60 hover:border-slate-700'
+                            ? 'bg-amber-50/50 text-slate-900 border-l-2 border-l-amber-600'
+                            : 'hover:bg-slate-50 text-slate-900'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-xs font-bold text-slate-100 line-clamp-1">
+                          <h4 className="text-xs font-semibold text-slate-900 leading-snug">
                             {item.name}
                           </h4>
                           {item.is_nss_champion && (
-                            <span className="shrink-0 bg-emerald-950 text-emerald-300 border border-emerald-800/60 text-[9px] font-semibold px-1.5 py-0.5 rounded">
-                              NSS
+                            <span className="shrink-0 text-xs text-amber-700 font-medium">
+                              NSS Champion
                             </span>
                           )}
                         </div>
 
                         {item.parent_company && item.parent_company !== item.name && (
-                          <div className="text-[11px] text-slate-400 flex items-center gap-1 line-clamp-1">
-                            <Globe size={11} className="shrink-0 text-slate-500" />
-                            <span>{item.parent_company}</span>
+                          <div className="text-xs text-slate-500 mt-0.5 truncate">
+                            Parent: {item.parent_company}
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
+                        <div className="flex items-center justify-between text-xs text-slate-500 mt-1.5 font-normal">
                           <div className="flex items-center gap-1.5">
-                            <span className={`w-2 h-2 rounded-full ${segmentConfig?.color || 'bg-slate-500'}`} />
-                            <span className="font-medium text-slate-300">
+                            <span className={`w-1.5 h-1.5 rounded-full ${segmentConfig?.color || 'bg-slate-400'}`} />
+                            <span className="text-xs text-slate-600 font-normal">
                               {segmentConfig?.label || item.segment}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-1 text-slate-400">
-                            <MapPin size={10} className="text-slate-500" />
+                          <div className="text-xs text-slate-500 font-normal">
                             <span>{item.state}</span>
                           </div>
                         </div>
@@ -312,16 +310,15 @@ export default function LeftSidebar({
               </div>
             )}
 
-            {/* Tab 2: Granular Filters Control Panel */}
+            {/* Tab 2: Granular Filters Panel */}
             {activeTab === 'filters' && (
-              <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-5">
-                {/* Reset Filters Bar */}
+              <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-5 bg-white">
                 {isFiltered && (
-                  <div className="flex items-center justify-between bg-purple-950/40 border border-purple-800/40 rounded-lg p-2 text-xs">
-                    <span className="text-purple-300 font-medium">Filters Applied</span>
+                  <div className="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-md p-2 text-xs">
+                    <span className="text-amber-800 font-medium">Filters Applied</span>
                     <button
                       onClick={resetAllFilters}
-                      className="text-purple-400 hover:text-purple-200 underline font-semibold text-[11px]"
+                      className="text-amber-700 hover:text-amber-900 underline font-semibold text-[11px]"
                     >
                       Reset All
                     </button>
@@ -330,8 +327,8 @@ export default function LeftSidebar({
 
                 {/* 1. Value Chain Segments */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                    <Layers size={13} className="text-purple-400" />
+                  <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                    <Layers size={13} className="text-amber-600" />
                     Value Chain Segment
                   </span>
                   <div className="flex flex-col gap-1.5">
@@ -341,18 +338,18 @@ export default function LeftSidebar({
                         <button
                           key={seg.id}
                           onClick={() => toggleSegment(seg.id)}
-                          className={`flex items-center justify-between p-2 rounded-lg border text-xs transition-all ${
+                          className={`flex items-center justify-between p-2 rounded-md border text-xs transition-colors ${
                             checked
-                              ? 'bg-slate-800 border-slate-700 text-white'
-                              : 'bg-slate-950/40 border-slate-900 text-slate-500 hover:text-slate-300'
+                              ? 'bg-slate-900 border-slate-900 text-white'
+                              : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <span className={`w-2.5 h-2.5 rounded-full ${seg.color} ${!checked && 'opacity-30'}`} />
+                            <span className={`w-2.5 h-2.5 rounded-full ${seg.color} ${!checked && 'opacity-40'}`} />
                             <span>{seg.label}</span>
                           </div>
-                          <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                            checked ? 'bg-purple-600 border-purple-500 text-white' : 'border-slate-800 bg-slate-950'
+                          <div className={`w-4 h-4 rounded-xs border flex items-center justify-center ${
+                            checked ? 'bg-amber-600 border-amber-500 text-white' : 'border-slate-300 bg-white'
                           }`}>
                             {checked && <Check size={10} />}
                           </div>
@@ -363,9 +360,9 @@ export default function LeftSidebar({
                 </div>
 
                 {/* 2. Malaysian State / Region */}
-                <div className="flex flex-col gap-2 border-t border-slate-800/80 pt-4">
-                  <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                    <MapPin size={13} className="text-blue-400" />
+                <div className="flex flex-col gap-2 border-t border-slate-200 pt-4">
+                  <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                    <MapPin size={13} className="text-blue-600" />
                     State / Region
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -375,14 +372,14 @@ export default function LeftSidebar({
                         <button
                           key={stateName}
                           onClick={() => toggleState(stateName)}
-                          className={`flex items-center justify-between p-1.5 px-2 rounded-lg border text-[11px] transition-all ${
+                          className={`flex items-center justify-between p-1.5 px-2 rounded-md border text-xs transition-colors ${
                             checked
-                              ? 'bg-slate-800 border-slate-700 text-slate-200'
-                              : 'bg-slate-950/40 border-slate-900 text-slate-600 hover:text-slate-400'
+                              ? 'bg-slate-900 border-slate-900 text-white'
+                              : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                           }`}
                         >
                           <span className="truncate">{stateName}</span>
-                          {checked && <Check size={10} className="text-purple-400 shrink-0" />}
+                          {checked && <Check size={10} className="text-amber-400 shrink-0" />}
                         </button>
                       );
                     })}
@@ -390,9 +387,9 @@ export default function LeftSidebar({
                 </div>
 
                 {/* 3. Company Ownership Category */}
-                <div className="flex flex-col gap-2 border-t border-slate-800/80 pt-4">
-                  <span className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-                    <Building2 size={13} className="text-emerald-400" />
+                <div className="flex flex-col gap-2 border-t border-slate-200 pt-4">
+                  <span className="text-xs font-semibold text-slate-800 flex items-center gap-1.5">
+                    <Building2 size={13} className="text-emerald-600" />
                     Company Ownership
                   </span>
                   <div className="flex flex-col gap-1.5">
@@ -402,15 +399,15 @@ export default function LeftSidebar({
                         <button
                           key={opt.id}
                           onClick={() => toggleOwnership(opt.id)}
-                          className={`flex items-center justify-between p-2 rounded-lg border text-xs transition-all ${
+                          className={`flex items-center justify-between p-2 rounded-md border text-xs transition-colors ${
                             checked
-                              ? 'bg-slate-800 border-slate-700 text-white'
-                              : 'bg-slate-950/40 border-slate-900 text-slate-500 hover:text-slate-300'
+                              ? 'bg-slate-900 border-slate-900 text-white'
+                              : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                           }`}
                         >
                           <span>{opt.label}</span>
-                          <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                            checked ? 'bg-emerald-600 border-emerald-500 text-white' : 'border-slate-800 bg-slate-950'
+                          <div className={`w-4 h-4 rounded-xs border flex items-center justify-center ${
+                            checked ? 'bg-emerald-600 border-emerald-500 text-white' : 'border-slate-300 bg-white'
                           }`}>
                             {checked && <Check size={10} />}
                           </div>
