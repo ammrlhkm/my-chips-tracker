@@ -25,8 +25,10 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - Preferred: a small, idempotent script in `agents/scripts/` that calls the `agent_upsert_facility` RPC with the **service-role key** from `.env.local` (the RPC is not executable by anon). Name it `fix_<slug>.py` / `seed_<topic>.py` and add a line to `agents/scripts/README.md`.
 - The RPC upserts on `slug` and **overwrites** segment/address/location. Read the existing row first when correcting.
 - Deletions: by `slug`, never by name pattern. `update_accurate_coordinates.js` wipes the whole table. Do not run it casually.
+- Rebuild the snapshot from history: `agents/scripts/replay/replay.sh && venv/bin/python agents/scripts/replay/build_snapshot.py`. This replays every script listed in `agents/scripts/README.md` against a fake Supabase. If you add a new fix/seed script, append it to `replay.sh` in order, or the next rebuild loses the fix.
 - After writing, check the result: `GET /api/facilities` (or the RPC) shows the row with the expected coordinates.
 
 ## Changelog
 - 2026-11-29: Skill created during the Claude rewrite; one-off scripts moved to `agents/scripts/`, SQL to `supabase/seeds/`.
 - 2026-11-29: The source of truth is now `data/facilities.json` (local backend). Edit it directly or via a script, then check `/api/facilities`. Supabase-only instructions above apply when `DATA_BACKEND=supabase`.
+- 2026-11-29: Documented the replay rebuild and the rule that new scripts must be appended to `replay.sh`.
