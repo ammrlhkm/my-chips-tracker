@@ -1,0 +1,31 @@
+---
+name: facility-data
+description: Add, correct, relocate or de-duplicate semiconductor facilities in the Supabase `semiconductor_facilities` table. Use when the user names a company/site that is missing, mis-placed, duplicated or mis-classified on the map.
+---
+
+# Facility data
+
+## Record shape
+Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
+`name, slug (unique, kebab-case), parent_company, ownership_type, segment, address, state, industrial_zone, location (lng/lat), description, website_url, google_maps_url, year_established, estimated_workforce, capabilities text[], is_nss_champion`.
+
+- `segment` ∈ `IC_DESIGN | WAFER_FAB | OSAT_ATP | ATE_EQUIPMENT | MATERIALS_CHEMICALS | R_AND_D_ACADEMIA | DATA_CENTER_AI`
+- `ownership_type` ∈ `LOCAL_MNC | LOCAL_SME_STARTUP | FOREIGN_MNC`
+- `state`: use the canonical names already in the data (`Penang`, `Kedah`, `Selangor`, `Kuala Lumpur`, `Johor`, `Melaka`, `Negeri Sembilan`, `Perak`, `Sarawak`, `Sabah`, `Kelantan`). The sidebar's state list is derived from the data, so a typo creates a new filter entry.
+
+## Rules
+- **One row per physical site.** Multi-site companies get distinct slugs (`intel-penang-bayan-lepas`, `intel-kulim`), not one row per company.
+- **Malaysia only.** Coordinates must fall inside lng 99.6–119.3, lat 0.8–7.5 (`isInMalaysia` in `src/lib/segments.ts`). Rows with `0,0` or missing coordinates are dropped by `normalizeFacilityRow`.
+- Coordinates at building level where possible. Verify against Google Maps / OSM. Never use a "state centre" placeholder.
+- `website_url` is the company's site, never a news article or a Google search URL.
+- `is_nss_champion` only with a citable reason (NSS target contribution).
+- Don't invent `estimated_workforce` / `year_established`. Leave them null.
+
+## How to write
+- Preferred: a small, idempotent script in `agents/scripts/` that calls the `agent_upsert_facility` RPC with the **service-role key** from `.env.local` (the RPC is not executable by anon). Name it `fix_<slug>.py` / `seed_<topic>.py` and add a line to `agents/scripts/README.md`.
+- The RPC upserts on `slug` and **overwrites** segment/address/location. Read the existing row first when correcting.
+- Deletions: by `slug`, never by name pattern. `update_accurate_coordinates.js` wipes the whole table. Do not run it casually.
+- After writing, check the result: `GET /api/facilities` (or the RPC) shows the row with the expected coordinates.
+
+## Changelog
+- 2026-11-29: Skill created during the Claude rewrite; one-off scripts moved to `agents/scripts/`, SQL to `supabase/seeds/`.

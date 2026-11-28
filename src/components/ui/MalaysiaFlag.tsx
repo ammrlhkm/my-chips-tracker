@@ -1,13 +1,18 @@
 // src/components/ui/MalaysiaFlag.tsx
-'use client';
+import { cn } from '@/lib/cn';
 
-export default function MalaysiaFlag({ className = "w-6 h-4" }: { className?: string }) {
+interface MalaysiaFlagProps {
+  className?: string;
+}
+
+export default function MalaysiaFlag({ className = 'w-6 h-4' }: MalaysiaFlagProps) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 28 14"
-      className={`inline-block rounded-xs shadow-2xs border border-slate-200 shrink-0 ${className}`}
-      aria-label="Malaysia Flag"
+      className={cn('inline-block shrink-0 rounded-xs border border-slate-200 shadow-2xs', className)}
+      role="img"
+      aria-label="Flag of Malaysia"
     >
       {/* 14 Alternating Red and White Stripes */}
       <rect width="28" height="14" fill="#CC0000" />

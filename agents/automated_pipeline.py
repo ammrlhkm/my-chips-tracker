@@ -1,362 +1,614 @@
-# agents/automated_pipeline.py
+#!/usr/bin/env python3
+"""NSS news ingestion pipeline.
+
+Flow:
+  1. Search news (Serper.dev across NSS_QUERY_MATRIX, Google News RSS fallback).
+  2. Resolve each result to its canonical article URL; skip URLs already stored
+     in `nss_news_updates`.
+  3. Audit the article with Claude into a validated pydantic schema.
+  4. Geocode the facility with OpenStreetMap Nominatim (Malaysia only).
+  5. Insert NEW facilities via the `agent_upsert_facility` RPC (existing slugs
+     are never overwritten by LLM output) and record the article in
+     `nss_news_updates` (on_conflict=source_url).
+
+Usage:
+  python agents/automated_pipeline.py [--dry-run] [--limit N]
+
+Environment (loaded from <repo>/.env.local when present):
+  ANTHROPIC_API_KEY          required
+  CLAUDE_MODEL               optional, default claude-haiku-5-5
+  NEXT_PUBLIC_SUPABASE_URL   required unless --dry-run
+  SUPABASE_SERVICE_ROLE_KEY  required unless --dry-run
+  SERPER_API_KEY             optional (falls back to Google News RSS)
+  NOMINATIM_USER_AGENT       optional, identifies this client to Nominatim
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
 import os
 import re
+import sys
 import time
-import requests
-import feedparser
+from pathlib import Path
+from typing import Literal
 from urllib.parse import urlparse
+
+import anthropic
+import feedparser
+import requests
 from bs4 import BeautifulSoup
-from pydantic import BaseModel, Field
-from google import genai
-from google.genai import types
-from supabase import create_client, Client
 from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+from supabase import Client, create_client
 
-load_dotenv('.env.local')
+REPO_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(REPO_ROOT / ".env.local")
 
-# --- ENVIRONMENT & CLIENT INITIALIZATION ---
-SUPABASE_URL = os.environ.get("NEXT_PUBLIC_SUPABASE_URL")
-SUPABASE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY")
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-SERPER_API_KEY = os.environ.get("SERPER_API_KEY")
+log = logging.getLogger("nss_pipeline")
 
-if not SUPABASE_URL or not SUPABASE_KEY:
-    raise ValueError("Missing Supabase configuration in environment variables.")
+# --- CONFIGURATION ---------------------------------------------------------
 
-if not SERPER_API_KEY:
-    print("⚠️ WARNING: 'SERPER_API_KEY' is missing in environment variables. Serper.dev API news search will fall back to Google News RSS feeds.")
+DEFAULT_CLAUDE_MODEL = "claude-haiku-5-5"
+CLAUDE_MAX_RETRIES = 4  # SDK retries 408/409/429/5xx/connection errors with backoff
+DEFAULT_NOMINATIM_USER_AGENT = "my-chips-tracker-ingestion/2.0"
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
+NOMINATIM_MIN_INTERVAL_S = 1.0  # Nominatim usage policy: max 1 request/second
+SERPER_URL = "https://google.serper.dev/news"
+HTTP_TIMEOUT_S = 10
 
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
-ai_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
+# Malaysia bounding box (Peninsular + Sabah/Sarawak).
+MY_LNG_MIN, MY_LNG_MAX = 99.6, 119.3
+MY_LAT_MIN, MY_LAT_MAX = 0.8, 7.5
 
-# --- QUERY MATRIX COVERING 5 NSS TARGETS ---
-NSS_QUERY_MATRIX = {
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+
+GENERIC_INDEX_SEGMENTS = {
+    "mida-news", "media-release", "news", "articles", "press-release",
+    "category", "index.html", "index.php",
+}
+
+NSS_QUERY_MATRIX: dict[str, list[str]] = {
     "INVESTMENT_RM500B": [
         "Malaysia wafer fab investment",
         "Kulim Hi-Tech Park chip expansion",
-        "Bayan Lepas semiconductor investment"
+        "Bayan Lepas semiconductor investment",
     ],
     "LOCAL_CHAMPIONS_10": [
         "Malaysia IC design company",
         "Selangor IC Design Park Puchong",
         "Oppstar Technology Malaysia",
-        "SkyeChip semiconductor"
+        "SkyeChip semiconductor",
     ],
     "GLOBAL_RD_HUB": [
         "Malaysia semiconductor R&D hub",
         "CREST semiconductor research",
-        "MIMOS semiconductor development"
+        "MIMOS semiconductor development",
     ],
     "TALENT_60K_ENGINEERS": [
         "Malaysia semiconductor talent training",
         "Academy in Industry MIMOS chips",
-        "Penang Skills Development Centre chips"
+        "Penang Skills Development Centre chips",
     ],
     "FISCAL_INCENTIVE_RM25B": [
         "Malaysia semiconductor fiscal incentives",
         "MITI semiconductor grant Malaysia",
-        "MIDA semiconductor tax incentive"
-    ]
+        "MIDA semiconductor tax incentive",
+    ],
 }
 
-# --- PYDANTIC SCHEMAS ---
+# Static instructions: kept byte-identical across requests so the prefix can be
+# served from the prompt cache.
+AUDIT_SYSTEM_PROMPT = """\
+You are an industrial auditor for Malaysia's National Semiconductor Strategy (NSS), \
+managed by MITI and CREST. You receive one news headline and snippet at a time and \
+extract the single Malaysian semiconductor facility or company site the article is \
+primarily about.
+
+## NSS framework
+
+Three strategic phases:
+1. Phase 1 (Building Foundations): modernising OSAT, advanced packaging, and \
+trailing-edge / power chips.
+2. Phase 2 (Moving to the Frontier): cutting-edge logic and memory chips, and \
+integrating local fabless companies with global fabs.
+3. Phase 3 (Innovating at the Frontier): world-class Malaysian design, equipment \
+firms, and advanced manufacturing.
+
+Five headline targets:
+1. Investments: RM500 billion (domestic and foreign direct investment).
+2. Company growth: 10 local champions (RM1B-RM4.7B revenue) and 100 related companies.
+3. R&D: develop Malaysia as a global semiconductor R&D hub.
+4. Talent: train and upskill 60,000 high-skilled engineers.
+5. Fiscal: RM25 billion in targeted government incentives.
+
+## Field guidance
+
+- is_semiconductor: true only if the entity is directly part of the semiconductor \
+value chain (design, fabrication, packaging/test, equipment, materials, R&D, or \
+AI/data-centre infrastructure built around chips). General electronics retail, \
+banks, or ministries themselves are not facilities.
+- is_malaysian_location: true only if the facility's physical site is inside Malaysia.
+- name: the official name of the Malaysian facility or company site, e.g. \
+"Infineon Technologies Kulim Fab 3". Do not invent a name; if the article does not \
+name a concrete entity, set is_semiconductor to false.
+- parent_company: the parent group, or the company itself if it has no parent.
+- ownership_type: LOCAL_MNC (Malaysian-headquartered multinational), \
+LOCAL_SME_STARTUP (Malaysian SME or startup), FOREIGN_MNC (foreign-headquartered).
+- segment: IC_DESIGN, WAFER_FAB, OSAT_ATP (assembly, packaging and test), \
+ATE_EQUIPMENT (test and manufacturing equipment), MATERIALS_CHEMICALS, \
+R_AND_D_ACADEMIA (research institutes, universities, training centres), \
+DATA_CENTER_AI.
+- address: the most specific street or industrial-park address you can support from \
+the article or well-established public knowledge. Prefer a geocodable form such as \
+"Kulim Hi-Tech Park, 09000 Kulim". Do not fabricate street numbers.
+- state: a Malaysian state or federal territory (Penang, Kedah, Selangor, Johor, \
+Melaka, Perak, Negeri Sembilan, Sarawak, Sabah, Kuala Lumpur, ...).
+- industrial_zone: the industrial park or free industrial zone, or an empty string \
+if unknown.
+- capabilities: short lowercase kebab-case technical tags, e.g. "flip-chip", \
+"200mm-sic", "asic-design".
+- is_nss_champion: true only if the entity actively contributes to one of the five \
+headline targets or three phases above, based on the article.
+"""
+
+Segment = Literal[
+    "IC_DESIGN",
+    "WAFER_FAB",
+    "OSAT_ATP",
+    "ATE_EQUIPMENT",
+    "MATERIALS_CHEMICALS",
+    "R_AND_D_ACADEMIA",
+    "DATA_CENTER_AI",
+]
+Ownership = Literal["LOCAL_MNC", "LOCAL_SME_STARTUP", "FOREIGN_MNC"]
+
+
 class SemiconductorEntityAudit(BaseModel):
-    is_semiconductor: bool = Field(description="True if entity is directly part of the semiconductor value chain.")
-    is_malaysian_location: bool = Field(description="True ONLY if physical address is inside Malaysia.")
+    is_semiconductor: bool = Field(description="Entity is directly part of the semiconductor value chain.")
+    is_malaysian_location: bool = Field(description="Facility's physical site is inside Malaysia.")
     name: str = Field(description="Official name of the facility/company site in Malaysia.")
     parent_company: str = Field(description="Parent entity or group name.")
-    ownership_type: str = Field(description="MUST be one of: 'LOCAL_MNC', 'LOCAL_SME_STARTUP', 'FOREIGN_MNC'")
-    segment: str = Field(description="MUST be one of: 'IC_DESIGN', 'WAFER_FAB', 'OSAT_ATP', 'ATE_EQUIPMENT', 'MATERIALS_CHEMICALS', 'R_AND_D_ACADEMIA', 'DATA_CENTER_AI'")
-    address: str = Field(description="Exact building level address or industrial zone description in Malaysia.")
-    state: str = Field(description="Malaysian state (e.g., Penang, Selangor, Kedah, Melaka, Johor, Perak).")
-    industrial_zone: str = Field(description="Industrial park or Free Industrial Zone name.")
-    capabilities: list[str] = Field(description="Array of technical capability tags.")
-    is_nss_champion: bool = Field(description="True if company directly contributes to the NSS 5 Headline Targets (RM500B investment, 10 local champions, R&D hub, 60k engineers, RM25B fiscal).")
+    ownership_type: Ownership
+    segment: Segment
+    address: str = Field(description="Geocodable street or industrial-park address in Malaysia.")
+    state: str = Field(description="Malaysian state or federal territory.")
+    industrial_zone: str = Field(description="Industrial park / free industrial zone, or empty string.")
+    capabilities: list[str] = Field(description="Technical capability tags.")
+    is_nss_champion: bool = Field(description="Contributes to an NSS headline target or phase.")
+
+
+class NewsItem(BaseModel):
+    title: str
+    link: str
+    snippet: str
+    source: str
+    date: str
+    nss_target: str
+
+
+# --- HELPERS ---------------------------------------------------------------
+
+
+def require_env(name: str) -> str:
+    value = os.environ.get(name)
+    if not value:
+        log.error("Missing required environment variable %s", name)
+        sys.exit(2)
+    return value
+
+
+def slugify(name: str) -> str:
+    return re.sub(r"[\W_]+", "-", name.lower()).strip("-")
+
+
+def in_malaysia(lng: float, lat: float) -> bool:
+    return MY_LNG_MIN <= lng <= MY_LNG_MAX and MY_LAT_MIN <= lat <= MY_LAT_MAX
+
+
+def is_article_url(url: str) -> bool:
+    """Reject root domains and generic category/index pages."""
+    segments = [s for s in urlparse(url).path.strip("/").split("/") if s]
+    if not segments:
+        return False
+    if len(segments) == 1 and segments[0].lower() in GENERIC_INDEX_SEGMENTS:
+        return False
+    return True
 
 
 def resolve_canonical_url(raw_url: str) -> str | None:
-    """
-    Follows HTTP redirects and parses HTML to extract exact article permalinks (<link rel="canonical"> or <meta property="og:url">).
-    Rejects generic root domains, category index paths, or non-article landing pages.
-    """
+    """Follow redirects and prefer <link rel=canonical> / og:url as the permalink."""
     if not raw_url or not raw_url.startswith("http"):
         return None
 
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9"
-    }
-
     final_url = raw_url
     try:
-        res = requests.get(raw_url, headers=headers, allow_redirects=True, timeout=8)
+        res = requests.get(raw_url, headers=BROWSER_HEADERS, allow_redirects=True, timeout=HTTP_TIMEOUT_S)
         if res.status_code < 400:
             final_url = res.url
             soup = BeautifulSoup(res.text, "html.parser")
-            
-            # 1. Check <link rel="canonical" href="...">
-            canonical_tag = soup.find("link", rel=lambda r: r and "canonical" in r.lower())
-            if canonical_tag and canonical_tag.get("href"):
-                c_href = canonical_tag.get("href").strip()
-                if c_href.startswith("http"):
-                    final_url = c_href
+            canonical = soup.find("link", rel=lambda r: r and "canonical" in r)
+            og = soup.find("meta", property=lambda p: p and p.lower() in ("og:url", "twitter:url"))
+            href = (canonical.get("href") if canonical else None) or (og.get("content") if og else None)
+            if href and href.strip().startswith("http"):
+                final_url = href.strip()
+    except requests.RequestException as exc:
+        log.debug("Canonical resolution failed for %s: %s", raw_url[:80], exc)
 
-            # 2. Check <meta property="og:url" content="...">
-            og_tag = soup.find("meta", property=lambda p: p and p.lower() in ["og:url", "twitter:url"])
-            if (not canonical_tag or not canonical_tag.get("href")) and og_tag and og_tag.get("content"):
-                og_href = og_tag.get("content").strip()
-                if og_href.startswith("http"):
-                    final_url = og_href
-    except Exception as e:
-        print(f"      ⚠️ Canonical resolution note for {raw_url[:50]}: {e}")
-
-    # Validate against generic root domains or category index paths
-    parsed = urlparse(final_url)
-    path_segments = [seg for seg in parsed.path.strip("/").split("/") if seg]
-
-    # Reject root domains (e.g. https://www.mida.gov.my)
-    if len(path_segments) == 0:
-        print(f"      ⚠️ Discarded generic root domain: {final_url}")
+    if not is_article_url(final_url):
+        log.info("Discarded non-article URL: %s", final_url)
         return None
-
-    # Reject generic index directory paths
-    last_seg = path_segments[-1].lower()
-    generic_indices = ["mida-news", "media-release", "news", "articles", "press-release", "category", "index.html", "index.php"]
-    if len(path_segments) <= 1 and last_seg in generic_indices:
-        print(f"      ⚠️ Discarded generic category index URL: {final_url}")
-        return None
-
     return final_url
 
 
-def agent_1_fetch_news_search_api() -> list[dict]:
-    """
-    Fetches high-volume historical & recent news articles using Serper.dev News Search API across the 5 NSS Headline Targets.
-    Resolves redirects and canonical URLs to guarantee direct article permalinks.
-    Falls back to Google News RSS feeds if SERPER_API_KEY is not configured.
-    """
-    print("🔍 [Agent 1: News Search API] Querying Serper.dev News API across 5 NSS Headline Targets...")
-    seen_links = set()
-    news_items = []
+# --- STEP 1: NEWS SEARCH ---------------------------------------------------
 
-    if not SERPER_API_KEY:
-        print("   ⚠️ SERPER_API_KEY not present. Using Google News RSS fallback...")
-        query = "Malaysia AND (semiconductor OR \"wafer fab\" OR \"IC design\" OR \"OSAT\" OR \"National Semiconductor Strategy\")"
-        rss_url = f"https://news.google.com/rss/search?q={requests.utils.quote(query)}&hl=en-MY&gl=MY&ceid=MY:en"
-        feed = feedparser.parse(rss_url)
-        for entry in feed.entries[:20]:
-            raw_link = getattr(entry, 'link', '')
-            if not raw_link:
-                continue
-            canonical_link = resolve_canonical_url(raw_link)
-            if canonical_link and canonical_link not in seen_links:
-                seen_links.add(canonical_link)
-                news_items.append({
-                    "title": entry.title,
-                    "link": canonical_link,
-                    "snippet": entry.title,
-                    "source": "Google News RSS",
-                    "date": getattr(entry, 'published', 'Recent'),
-                    "nss_target": "GENERAL"
-                })
-        return news_items
 
-    serper_url = "https://google.serper.dev/news"
-    headers = {
-        "X-API-KEY": SERPER_API_KEY,
-        "Content-Type": "application/json"
-    }
-
+def search_serper(api_key: str) -> list[NewsItem]:
+    headers = {"X-API-KEY": api_key, "Content-Type": "application/json"}
+    items: list[NewsItem] = []
     for nss_target, queries in NSS_QUERY_MATRIX.items():
-        print(f"\n   📍 Target Matrix [{nss_target}] -> {len(queries)} Queries")
-        for q in queries:
-            payload = {
-                "q": q,
-                "gl": "my",
-                "hl": "en",
-                "num": 30
-            }
+        for query in queries:
+            payload = {"q": query, "gl": "my", "hl": "en", "num": 30}
             try:
-                res = requests.post(serper_url, json=payload, headers=headers, timeout=10)
-                if res.status_code == 200:
-                    data = res.json()
-                    articles = data.get("news", [])
-                    added_count = 0
-                    for article in articles:
-                        raw_link = article.get("link")
-                        if not raw_link:
-                            continue
-                        
-                        canonical_link = resolve_canonical_url(raw_link)
-                        if canonical_link and canonical_link not in seen_links:
-                            seen_links.add(canonical_link)
-                            news_items.append({
-                                "title": article.get("title", ""),
-                                "link": canonical_link,
-                                "snippet": article.get("snippet", ""),
-                                "source": article.get("source", "Serper News API"),
-                                "date": article.get("date", "Recent"),
-                                "nss_target": nss_target
-                            })
-                            added_count += 1
-                    print(f"      ✓ Query: '{q}' -> {added_count} canonical article permalinks extracted")
-                elif res.status_code == 429:
-                    print(f"      ⚠️ Serper.dev API Rate Limit reached for '{q}'")
-                    time.sleep(2)
-                else:
-                    print(f"      ⚠️ Serper API Error {res.status_code} for '{q}': {res.text[:100]}")
-            except Exception as e:
-                print(f"      ⚠️ Request error for query '{q}': {e}")
-            
-            time.sleep(0.3)
-
-    print(f"\n   ✅ Total Unique Canonical Article Links Collected: {len(news_items)}")
-    return news_items
+                res = requests.post(SERPER_URL, json=payload, headers=headers, timeout=HTTP_TIMEOUT_S)
+                res.raise_for_status()
+            except requests.RequestException as exc:
+                log.warning("Serper query %r failed: %s", query, exc)
+                continue
+            articles = res.json().get("news", [])
+            log.info("Serper [%s] %r -> %d results", nss_target, query, len(articles))
+            for article in articles:
+                if not article.get("link"):
+                    continue
+                items.append(
+                    NewsItem(
+                        title=article.get("title", ""),
+                        link=article["link"],
+                        snippet=article.get("snippet", ""),
+                        source=article.get("source") or "Serper News API",
+                        date=article.get("date") or "Recent",
+                        nss_target=nss_target,
+                    )
+                )
+    return items
 
 
-def agent_2_audit_entity_with_search(company_context: str, snippet: str = "") -> SemiconductorEntityAudit | None:
-    """
-    Uses Gemini API to verify company details against the 3 Phases & 5 Headline Targets.
-    Includes strict 60-second backoff window and 4 retry attempts.
-    """
-    if not ai_client:
+def search_google_news_rss() -> list[NewsItem]:
+    query = 'Malaysia AND (semiconductor OR "wafer fab" OR "IC design" OR "OSAT" OR "National Semiconductor Strategy")'
+    rss_url = f"https://news.google.com/rss/search?q={requests.utils.quote(query)}&hl=en-MY&gl=MY&ceid=MY:en"
+    feed = feedparser.parse(rss_url)
+    items = [
+        NewsItem(
+            title=entry.title,
+            link=entry.link,
+            snippet=entry.title,
+            source="Google News RSS",
+            date=getattr(entry, "published", "Recent"),
+            nss_target="GENERAL",
+        )
+        for entry in feed.entries[:20]
+        if getattr(entry, "link", "")
+    ]
+    log.info("Google News RSS -> %d results", len(items))
+    return items
+
+
+def fetch_news(serper_key: str | None, known_urls: set[str], limit: int | None) -> list[NewsItem]:
+    """Search, canonicalise, and drop URLs already stored. Stops at `limit` new items."""
+    if serper_key:
+        raw = search_serper(serper_key)
+    else:
+        log.warning("SERPER_API_KEY not set; falling back to Google News RSS.")
+        raw = search_google_news_rss()
+
+    seen: set[str] = set()
+    fresh: list[NewsItem] = []
+    skipped_known = 0
+    for item in raw:
+        if limit is not None and len(fresh) >= limit:
+            break
+        if item.link in known_urls:
+            skipped_known += 1
+            continue
+        if item.link in seen:
+            continue
+        canonical = resolve_canonical_url(item.link)
+        if not canonical or canonical in seen:
+            continue
+        seen.add(item.link)
+        seen.add(canonical)
+        if canonical in known_urls:
+            skipped_known += 1
+            continue
+        fresh.append(item.model_copy(update={"link": canonical}))
+
+    log.info("Collected %d new articles (%d already in nss_news_updates).", len(fresh), skipped_known)
+    return fresh
+
+
+# --- STEP 2: CLAUDE AUDIT --------------------------------------------------
+
+
+def audit_article(client: anthropic.Anthropic, model: str, item: NewsItem) -> SemiconductorEntityAudit | None:
+    """Return the audited entity, or None if irrelevant / refused / API failure."""
+    user_content = f"Headline: {item.title}\nSnippet: {item.snippet or item.title}\nSource: {item.source}"
+    try:
+        response = client.messages.parse(
+            model=model,
+            max_tokens=4096,
+            system=[{"type": "text", "text": AUDIT_SYSTEM_PROMPT, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": user_content}],
+            output_config={"effort": "low"},
+            output_format=SemiconductorEntityAudit,
+        )
+    except anthropic.AuthenticationError:
+        raise
+    except anthropic.BadRequestError as exc:
+        log.error("Claude rejected request for %r: %s", item.title[:60], exc)
+        return None
+    except anthropic.APIStatusError as exc:
+        log.error("Claude API error %s for %r (after retries): %s", exc.status_code, item.title[:60], exc)
+        return None
+    except anthropic.APIConnectionError as exc:
+        log.error("Claude connection error for %r (after retries): %s", item.title[:60], exc)
         return None
 
-    full_context = f"Headline: {company_context}. Snippet: {snippet}" if snippet else company_context
+    if response.stop_reason == "refusal":
+        log.warning("Claude declined to audit %r", item.title[:60])
+        return None
+    if response.stop_reason == "max_tokens" or response.parsed_output is None:
+        log.warning("No parsable audit for %r (stop_reason=%s)", item.title[:60], response.stop_reason)
+        return None
 
-    prompt = f"""
-    You are an industrial auditor for Malaysia's National Semiconductor Strategy (NSS) managed by MITI & CREST.
-    Analyze this entity context: "{full_context}"
-    
-    Evaluate the entity strictly against the official NSS Framework:
-    3 Strategic Phases:
-    1. Phase 1 (Building Foundations): Modernising OSAT, advanced packaging, and trailing edge/power chips.
-    2. Phase 2 (Moving to the Frontier): Cutting edge logic/memory chips and integrating local fabless companies with global fabs.
-    3. Phase 3 (Innovating at the Frontier): World-class Malaysian design, equipment firms, and advanced manufacturing.
-    
-    5 Headline Targets:
-    1. Investments: RM500 billion (DDI & FDI).
-    2. Company Growth: Establish 10 local champions (RM1B-RM4.7B revenue) and 100 related companies.
-    3. R&D: Develop Malaysia as a global R&D hub.
-    4. Talent: Train and upskill 60,000 high-skilled engineers.
-    5. Fiscal: RM25 billion in targeted government incentives.
+    usage = response.usage
+    log.debug(
+        "Claude usage: in=%s cache_read=%s cache_write=%s out=%s",
+        usage.input_tokens, usage.cache_read_input_tokens, usage.cache_creation_input_tokens, usage.output_tokens,
+    )
 
-    Extract the company details into the schema.
-    Set 'is_nss_champion' to true ONLY if they actively contribute to one of the 5 Headline Targets or 3 Phases above.
-    """
-    
-    for attempt in range(4):
+    audit = response.parsed_output
+    if not (audit.is_semiconductor and audit.is_malaysian_location):
+        log.info("Not a Malaysian semiconductor facility; skipping.")
+        return None
+    return audit
+
+
+# --- STEP 3: GEOCODING -----------------------------------------------------
+
+
+class Geocoder:
+    """Nominatim client restricted to Malaysia, throttled to 1 request/second."""
+
+    def __init__(self, user_agent: str) -> None:
+        self._session = requests.Session()
+        self._session.headers["User-Agent"] = user_agent
+        self._last_request = 0.0
+
+    def _query(self, q: str) -> tuple[float, float] | None:
+        wait = NOMINATIM_MIN_INTERVAL_S - (time.monotonic() - self._last_request)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_request = time.monotonic()
+        params = {"q": q, "format": "json", "limit": 1, "countrycodes": "my"}
         try:
-            response = ai_client.models.generate_content(
-                model='gemini-3.6-flash',
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=SemiconductorEntityAudit,
-                    temperature=0.1
-                ),
-            )
-            parsed_data = SemiconductorEntityAudit.model_validate_json(response.text)
-            
-            if not parsed_data.is_malaysian_location or not parsed_data.is_semiconductor:
-                return None
-                
-            return parsed_data
-        except Exception as e:
-            err_msg = str(e)
-            if "429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg or "Quota" in err_msg or "rate limit" in err_msg.lower():
-                print(f"   ⚠️ Rate limit hit. Waiting 60 seconds for quota bucket to reset (Attempt {attempt + 1}/4)...")
-                time.sleep(60)
-            else:
-                print(f"   ⚠️ LLM Audit Error: {e}")
-                return None
+            res = self._session.get(NOMINATIM_URL, params=params, timeout=HTTP_TIMEOUT_S)
+            res.raise_for_status()
+            results = res.json()
+        except (requests.RequestException, ValueError) as exc:
+            log.warning("Nominatim request failed for %r: %s", q, exc)
+            return None
+        if not results:
+            return None
+        lng, lat = float(results[0]["lon"]), float(results[0]["lat"])
+        if not in_malaysia(lng, lat):
+            log.warning("Nominatim result for %r outside Malaysia bbox: (%s, %s)", q, lng, lat)
+            return None
+        return lng, lat
 
-    print("🚨 CRITICAL: Daily Gemini API Quota (RPD) likely exhausted. Please wait until midnight PT or upgrade to Pay-As-You-Go.")
-    return None
+    def geocode(self, audit: SemiconductorEntityAudit) -> tuple[float, float] | None:
+        """Try the full address first, then the industrial zone. Never returns a fake fallback."""
+        candidates = [f"{audit.address}, {audit.state}, Malaysia"]
+        if audit.industrial_zone:
+            candidates.append(f"{audit.industrial_zone}, {audit.state}, Malaysia")
+        for q in candidates:
+            coords = self._query(q)
+            if coords:
+                return coords
+        return None
 
 
-def agent_3_geocode_address(address: str, state: str) -> tuple[float, float]:
-    """Dynamically geocodes physical addresses using OpenStreetMap Nominatim API."""
-    query = f"{address}, {state}, Malaysia"
-    url = f"https://nominatim.openstreetmap.org/search?q={requests.utils.quote(query)}&format=json&limit=1"
-    headers = {"User-Agent": "NSS-Data-Pipeline/1.0 (Contact: admin@mychipstracker.my)"}
-    
+# --- STEP 4: PERSISTENCE ---------------------------------------------------
+
+
+def load_known_source_urls(db: Client) -> set[str]:
+    urls: set[str] = set()
+    page_size, start = 1000, 0
+    while True:
+        res = db.table("nss_news_updates").select("source_url").range(start, start + page_size - 1).execute()
+        rows = res.data or []
+        urls.update(r["source_url"] for r in rows if r.get("source_url"))
+        if len(rows) < page_size:
+            return urls
+        start += page_size
+
+
+def load_known_facility_slugs(db: Client) -> set[str]:
+    slugs: set[str] = set()
+    page_size, start = 1000, 0
+    while True:
+        res = db.table("semiconductor_facilities").select("slug").range(start, start + page_size - 1).execute()
+        rows = res.data or []
+        slugs.update(r["slug"] for r in rows if r.get("slug"))
+        if len(rows) < page_size:
+            return slugs
+        start += page_size
+
+
+def build_facility_payload(audit: SemiconductorEntityAudit, item: NewsItem, lng: float, lat: float) -> dict:
+    return {
+        "p_name": audit.name,
+        "p_slug": slugify(audit.name),
+        "p_parent_company": audit.parent_company or None,
+        "p_ownership_type": audit.ownership_type,
+        "p_segment": audit.segment,
+        "p_address": audit.address,
+        "p_state": audit.state,
+        "p_industrial_zone": audit.industrial_zone or None,
+        "p_longitude": lng,
+        "p_latitude": lat,
+        "p_description": f"Extracted via NSS Pipeline [{item.nss_target}]: {item.title}",
+        "p_website_url": None,  # the article URL lives in nss_news_updates, not as the company website
+        "p_capabilities": audit.capabilities,
+        "p_is_nss_champion": audit.is_nss_champion,
+    }
+
+
+def build_news_row(item: NewsItem, entity_name: str, facility_slug: str | None) -> dict:
+    return {
+        "nss_target": item.nss_target,
+        "date": item.date,
+        "title": item.title,
+        "summary": item.snippet or item.title,
+        "source_name": item.source,
+        "source_url": item.link,
+        "entity_linked": entity_name,
+        "facility_slug": facility_slug,
+    }
+
+
+def upsert_facility(db: Client | None, payload: dict, dry_run: bool) -> bool:
+    if dry_run or db is None:
+        log.info("[dry-run] agent_upsert_facility %s", json.dumps(payload, ensure_ascii=False))
+        return True
     try:
-        time.sleep(1) # Respect OpenStreetMap Nominatim rate limits
-        response = requests.get(url, headers=headers, timeout=6).json()
-        if response and len(response) > 0:
-            return float(response[0]["lon"]), float(response[0]["lat"])
-    except Exception as e:
-        print(f"   ⚠️ Nominatim dynamic geocode note for {query}: {e}")
-    
-    return 100.2860, 5.2940 # Fallback: Penang Island center
+        db.rpc("agent_upsert_facility", payload).execute()
+    except Exception as exc:  # supabase-py raises postgrest.APIError and httpx errors
+        log.error("agent_upsert_facility failed for %s: %s", payload["p_slug"], exc)
+        return False
+    log.info("Upserted facility %s (%s)", payload["p_name"], payload["p_state"])
+    return True
 
 
-def run_pipeline():
-    print("=========================================================")
-    print("🚀 STARTING NSS PIPELINE (DIRECT LLM AUDIT)")
-    print("=========================================================\n")
+def upsert_news(db: Client | None, row: dict, dry_run: bool) -> bool:
+    if dry_run or db is None:
+        log.info("[dry-run] nss_news_updates %s", json.dumps(row, ensure_ascii=False))
+        return True
+    try:
+        db.table("nss_news_updates").upsert(row, on_conflict="source_url").execute()
+    except Exception as exc:
+        log.error("nss_news_updates upsert failed for %s: %s", row["source_url"], exc)
+        return False
+    return True
 
-    news_items = agent_1_fetch_news_search_api()
-    success_count = 0
 
-    print("\n🏭 [Agent 2: Entity Auditor] Auditing Extracted News via Gemini 3.6...")
-    for idx, item in enumerate(news_items, 1):
-        print(f"\n[{idx}/{len(news_items)}] Processing Article: {item['title'][:60]}...")
-        audit_result = agent_2_audit_entity_with_search(item["title"], item.get("snippet", ""))
-        
-        if audit_result:
-            lng, lat = agent_3_geocode_address(audit_result.address, audit_result.state)
-            slug = re.sub(r'[\W_]+', '-', audit_result.name.lower()).strip('-')
-            
-            payload = {
-                "p_name": audit_result.name,
-                "p_slug": slug,
-                "p_parent_company": audit_result.parent_company,
-                "p_ownership_type": audit_result.ownership_type,
-                "p_segment": audit_result.segment,
-                "p_address": audit_result.address,
-                "p_state": audit_result.state,
-                "p_industrial_zone": audit_result.industrial_zone,
-                "p_longitude": lng,
-                "p_latitude": lat,
-                "p_description": f"Extracted via NSS Pipeline [{item.get('nss_target', 'NSS')}]: {item['title']}",
-                "p_website_url": item["link"],
-                "p_capabilities": audit_result.capabilities,
-                "p_is_nss_champion": audit_result.is_nss_champion
-            }
+# --- ORCHESTRATION ---------------------------------------------------------
 
-            try:
-                supabase.rpc("agent_upsert_facility", payload).execute()
-                success_count += 1
-                print(f"   ✓ Upserted Facility: {audit_result.name} ({audit_result.state})")
-            except Exception as e:
-                print(f"   ⚠️ Database RPC Error for {audit_result.name}: {e}")
 
-            # Ingest news article into nss_news_updates table in Supabase with canonical link
-            try:
-                news_row = {
-                    "nss_target": item.get("nss_target", "INVESTMENT_RM500B"),
-                    "date": item.get("date", "Recent"),
-                    "title": item.get("title", ""),
-                    "summary": item.get("snippet", item.get("title", "")),
-                    "source_name": item.get("source", "Serper.dev News API"),
-                    "source_url": item.get("link", ""),
-                    "entity_linked": audit_result.name if audit_result else "Malaysian Semiconductor Industry",
-                    "facility_slug": slug if audit_result else None
-                }
-                supabase.table("nss_news_updates").upsert(news_row, on_conflict="source_url").execute()
-                print(f"   ✓ Ingested Canonical News Article to Supabase: {item['title'][:50]}...")
-            except Exception as e:
-                pass
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="NSS news -> Claude audit -> Supabase ingestion pipeline.")
+    parser.add_argument("--dry-run", action="store_true", help="Do not write to the database; print payloads.")
+    parser.add_argument("--limit", type=int, default=None, metavar="N", help="Audit at most N new articles.")
+    parser.add_argument("--verbose", "-v", action="store_true", help="Debug logging (includes token usage).")
+    args = parser.parse_args(argv)
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be >= 1")
+    return args
 
-        # Strict Pacing Delay: 6.5s delay at the very end of EVERY iteration guarantees max ~9 RPM (below 10 RPM ceiling)
-        time.sleep(6.5)
 
-    print(f"\n=========================================================")
-    print(f"🎉 PIPELINE EXECUTION COMPLETE: {success_count} Facilities Mapped.")
-    print("=========================================================")
+def connect_supabase(dry_run: bool) -> Client | None:
+    url = os.environ.get("NEXT_PUBLIC_SUPABASE_URL")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if url and key:
+        return create_client(url, key)
+    if dry_run:
+        log.warning("Supabase credentials missing; dry run will not de-duplicate against existing news.")
+        return None
+    log.error("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required (or use --dry-run).")
+    sys.exit(2)
+
+
+def run_pipeline(args: argparse.Namespace) -> int:
+    require_env("ANTHROPIC_API_KEY")
+    model = os.environ.get("CLAUDE_MODEL") or DEFAULT_CLAUDE_MODEL
+    claude = anthropic.Anthropic(max_retries=CLAUDE_MAX_RETRIES)
+    db = connect_supabase(args.dry_run)
+    geocoder = Geocoder(os.environ.get("NOMINATIM_USER_AGENT") or DEFAULT_NOMINATIM_USER_AGENT)
+
+    log.info("Starting NSS pipeline (model=%s, dry_run=%s, limit=%s)", model, args.dry_run, args.limit)
+    known_urls = load_known_source_urls(db) if db else set()
+    known_slugs = load_known_facility_slugs(db) if db else set()
+    log.info("Loaded %d existing news URLs and %d facility slugs.", len(known_urls), len(known_slugs))
+
+    articles = fetch_news(os.environ.get("SERPER_API_KEY"), known_urls, args.limit)
+
+    stats = {"audited": 0, "relevant": 0, "facilities": 0, "geocode_failed": 0, "news": 0, "db_errors": 0}
+    for idx, item in enumerate(articles, 1):
+        log.info("[%d/%d] %s", idx, len(articles), item.title[:90])
+        stats["audited"] += 1
+        audit = audit_article(claude, model, item)
+        if audit is None:
+            continue
+        stats["relevant"] += 1
+
+        facility_slug: str | None = None
+        slug = slugify(audit.name)
+        if slug in known_slugs:
+            # Never overwrite curated rows with LLM output; just link the article.
+            log.info("Facility %s already exists; linking article without updating it.", slug)
+            if upsert_news(db, build_news_row(item, audit.name, slug), args.dry_run):
+                stats["news"] += 1
+            else:
+                stats["db_errors"] += 1
+            continue
+
+        coords = geocoder.geocode(audit)
+        if coords is None:
+            stats["geocode_failed"] += 1
+            log.warning("Could not geocode %s (%s, %s); facility not upserted.", audit.name, audit.address, audit.state)
+        else:
+            payload = build_facility_payload(audit, item, *coords)
+            if upsert_facility(db, payload, args.dry_run):
+                stats["facilities"] += 1
+                facility_slug = payload["p_slug"]
+                known_slugs.add(facility_slug)
+            else:
+                stats["db_errors"] += 1
+
+        if upsert_news(db, build_news_row(item, audit.name, facility_slug), args.dry_run):
+            stats["news"] += 1
+        else:
+            stats["db_errors"] += 1
+
+    log.info("Pipeline complete: %s", ", ".join(f"{k}={v}" for k, v in stats.items()))
+    return 1 if stats["db_errors"] else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    logging.basicConfig(
+        level=logging.DEBUG if args.verbose else logging.INFO,
+        format="%(asctime)s %(levelname)-7s %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    # Keep third-party HTTP debug noise out of -v output.
+    for noisy in ("httpx", "httpcore", "urllib3", "anthropic", "hpack"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+    try:
+        return run_pipeline(args)
+    except anthropic.AuthenticationError as exc:
+        log.error("Anthropic authentication failed; check ANTHROPIC_API_KEY: %s", exc)
+        return 2
+
 
 if __name__ == "__main__":
-    run_pipeline()
+    sys.exit(main())

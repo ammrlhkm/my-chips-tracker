@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Python pipeline + archived CommonJS one-off scripts are not part of the app.
+    "agents/**",
+    "venv/**",
   ]),
 ]);
 

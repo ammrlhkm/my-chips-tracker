@@ -1,83 +1,95 @@
 # 🇲🇾 Malaysian Semiconductor Ecosystem Tracker
 
-An interactive spatial intelligence platform mapping the value chain of Malaysia's semiconductor ecosystem—inspired by the EU Chips Ecosystem Tracker and aligned with strategic targets under Malaysia's **National Semiconductor Strategy (NSS)** and **New Industrial Master Plan (NIMP) 2030**.
+An interactive map of Malaysia's semiconductor value chain, inspired by the EU Chips Ecosystem Tracker. It covers IC design, wafer fabs, OSAT and advanced packaging, test equipment, materials, R&D and AI data centres, and tracks them against the **National Semiconductor Strategy (NSS)** and **NIMP 2030**.
 
-![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)
-![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-3.0-000000?style=flat&logo=mapbox)
-![Supabase](https://img.shields.io/badge/Supabase-PostGIS-3FCF8E?style=flat&logo=supabase)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Mapbox](https://img.shields.io/badge/Mapbox_GL_JS-3-000000?logo=mapbox)
+![Supabase](https://img.shields.io/badge/Supabase-PostGIS-3FCF8E?logo=supabase)
+![Claude](https://img.shields.io/badge/Ingestion-Claude_API-D97757)
 
----
+> Independent research project. Not affiliated with MITI, MIDA, CREST or the NSS secretariat.
 
-## ⚡ Key Features
+## Features
 
-- **Spatial Value-Chain Mapping:** Color-coded vector mapping for IC Design, Wafer Fabrication, OSAT/Packaging, ATE Equipment, Materials & Chemicals, R&D & Academia, and Data Center AI.
-- **77+ High-Precision Domestic Facilities:** Tracking multi-site facilities down to building/unit level across Penang, Kulim (Kedah), Selangor, Melaka, Negeri Sembilan, Johor, Perak, Sarawak, and Kuala Lumpur.
-- **Strict Malaysian Geofencing Engine:** Automated pipeline filters out non-domestic entities to preserve dataset integrity.
-- **Multi-Site Corporate Tracking:** Supports multiple distinct physical sites per corporate parent (e.g., SkyeChip Penang @ Suntech vs SkyeChip Selangor @ PFCC Tower 4; Intel Bayan Lepas vs Intel Batu Kawan vs Intel Kulim).
-- **Executive Analytics Bar (`StatsBar`):** Real-time KPI summary displaying visible facilities count, Domestic vs. Foreign MNC ownership ratio, and National Semiconductor Strategy (NSS) Champion alignment.
-- **Interactive Facility Detail Drawer (`FacilityDetailDrawer`):** Dark glassmorphism slide-over panel displaying plant capabilities, workforce estimates, address details, and official links.
-- **CSV Data Exporter:** One-click structured export of active map datasets for market analysis and policy research.
-- **PostGIS Engine:** Native PostGIS spatial queries (`ST_SetSRID`, `ST_AsGeoJSON`) via Supabase RPC functions (`agent_upsert_facility`).
+- **Value-chain map:** clustered Mapbox map with markers coloured by segment, a clickable legend, a selection ring and fly-to.
+- **Multi-site tracking:** one row per physical site (e.g. Intel Bayan Lepas, Batu Kawan and Kulim).
+- **Faceted directory:** full-text search across name, zone, address and capabilities. Filter by segment, ownership, state and NSS-champion status, with live counts for each option.
+- **KPI strip:** facilities shown, NSS champions, local ownership share, states and estimated workforce, all updated as you filter.
+- **Facility drawer:** address with a Google Maps link, capabilities, workforce, linked NSS news, and a shareable deep link (`/?facility=<slug>`).
+- **NSS targets:** the 5 headline targets with progress figures and verified press releases. Live items are merged from Supabase.
+- **CSV export** of the filtered set, with spreadsheet formula injection neutralised.
+- **Keyboard:** `/` to search, `Esc` to close. The layout is responsive, with an off-canvas sidebar on mobile.
+- **Weekly AI ingestion:** a Claude-audited news pipeline keeps the feed and new facilities current.
 
----
-
-## 🛠️ Tech Stack & Architecture
-
-- **Frontend:** Next.js 16 (App Router), TypeScript, Tailwind CSS, Lucide Icons.
-- **Mapping:** Mapbox GL JS (`mapbox-gl`).
-- **Database Layer:** Supabase (PostgreSQL with PostGIS extension enabled).
-- **Data Ingestion Swarm:** Python pipeline (`agents/automated_pipeline.py`) using BeautifulSoup directory crawlers, `pydantic` validation, `google-genai` (Gemini API), and PostGIS RPC functions.
-
----
-
-## 🏗️ System Architecture
+## Architecture
 
 ```text
-┌─────────────────────────────────────────────────────────────────┐
-│                    NEXT.JS APP ROUTER (UI)                      │
-│  MapView Canvas  │  StatsBar  │  FilterPanel  │  DetailDrawer   │
-└────────────────────────────────┬────────────────────────────────┘
-                                 │ GeoJSON / REST API
-                                 ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                 NEXT.JS ROUTE HANDLER (/api/facilities)         │
-│               Executes PostGIS RPC Function via Supabase         │
-└────────────────────────────────┬────────────────────────────────┘
-                                 │ SQL Query
-                                 ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                  SUPABASE POSTGRESQL + POSTGIS                  │
-│   semiconductor_facilities Table (GEOGRAPHY POINT 4326)         │
-└─────────────────────────────────────────────────────────────────┘
+┌───────────────────────── Next.js App Router ──────────────────────────┐
+│ page.tsx (server, ISR 5 min) → EcosystemTracker (client state)        │
+│   AppHeader · FilterSidebar · MapView/MapLegend · Drawer · NSS modal  │
+│ /api/facilities → GeoJSON FeatureCollection                            │
+│ /api/nss-milestones → NSS targets (baseline + live news)               │
+└───────────────────────────────┬───────────────────────────────────────┘
+                                │ anon key, RLS read-only
+┌───────────────────────────────▼───────────────────────────────────────┐
+│ Supabase Postgres + PostGIS                                            │
+│ semiconductor_facilities (GEOGRAPHY POINT 4326) · nss_news_updates     │
+│ RPC get_facilities_geojson() · agent_upsert_facility() [service role]  │
+└───────────────────────────────▲───────────────────────────────────────┘
+                                │ service role
+┌───────────────────────────────┴───────────────────────────────────────┐
+│ agents/automated_pipeline.py (GitHub Actions, weekly)                  │
+│ Serper/RSS news → Claude structured audit → Nominatim → upsert         │
+└────────────────────────────────────────────────────────────────────────┘
 ```
 
----
+| Path | What lives there |
+| --- | --- |
+| `src/app/` | Page, layout, API routes |
+| `src/components/map/` | All Mapbox code (`MapView`, `MapLegend`) |
+| `src/components/ui/` | Header, sidebar, drawer, NSS modal |
+| `src/lib/` | Types, segment colours, normalisation, filters, CSV, server data loaders |
+| `src/data/nss-targets.ts` | Curated NSS baseline |
+| `agents/` | Ingestion pipeline (`scripts/` holds one-off data fixes) |
+| `supabase/` | Reference schema migration and historical seeds |
+| `.claude/skills/` | Project skills for AI coding agents (see `CLAUDE.md`) |
 
-## 🚀 Getting Started Locally
+## Getting started
 
-1. **Clone repository & install dependencies:**
-   ```bash
-   git clone https://github.com/ammrlhkm/my-chips-tracker.git
-   cd my-chips-tracker
-   npm install
-   ```
+```bash
+git clone https://github.com/ammrlhkm/my-chips-tracker.git
+cd my-chips-tracker
+npm install
+cp .env.example .env.local   # fill in Mapbox + Supabase keys
+npm run dev                  # http://localhost:3000
+```
 
-2. **Configure environment variables:**
-   Create a `.env.local` file:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://<your-supabase-id>.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.eyJ1...
-   ```
+Database: apply `supabase/migrations/0001_reference_schema.sql` to a fresh Supabase project with PostGIS. It was reconstructed from code, so diff it against an existing database before applying.
 
-3. **Run local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
+Checks:
 
-4. **Verify TypeScript compilation & production build:**
-   ```bash
-   npx tsc --noEmit && npm run build
-   ```
+```bash
+npm run lint && npm run typecheck && npm run build
+```
+
+## Ingestion pipeline
+
+```bash
+pip install -r agents/requirements.txt
+python agents/automated_pipeline.py --dry-run --limit 5 -v   # no writes
+python agents/automated_pipeline.py                         # real run
+```
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | yes | Claude audit step |
+| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | yes, except with `--dry-run` | Writes through `agent_upsert_facility` |
+| `SERPER_API_KEY` | no | Falls back to Google News RSS |
+| `CLAUDE_MODEL` | no | Default `claude-haiku-5-5` |
+
+The GitHub Actions workflow `.github/workflows/ingestion-cron.yml` runs every Sunday and can also be triggered manually with dry-run and limit inputs. It needs the repository secrets `ANTHROPIC_API_KEY`, `SERPER_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+
+## Working with AI agents
+
+`CLAUDE.md` is the agent guide (`AGENTS.md` and `.cursorrules` are symlinks to it). Project skills live in `.claude/skills/`. Agents must update the relevant skill after every task, and a Stop hook (`.claude/hooks/check-skills-updated.sh`) enforces this.

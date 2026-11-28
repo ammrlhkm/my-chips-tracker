@@ -1,18 +1,20 @@
 // src/lib/types.ts
+// Domain types shared by API routes and UI. Enum values mirror the Postgres
+// ENUMs `industry_segment` and `company_ownership`.
 
-export type IndustrySegment = 
-  | 'IC_DESIGN'
-  | 'WAFER_FAB'
-  | 'OSAT_ATP'
-  | 'ATE_EQUIPMENT'
-  | 'MATERIALS_CHEMICALS'
-  | 'R_AND_D_ACADEMIA'
-  | 'DATA_CENTER_AI';
+export const INDUSTRY_SEGMENTS = [
+  'IC_DESIGN',
+  'WAFER_FAB',
+  'OSAT_ATP',
+  'ATE_EQUIPMENT',
+  'MATERIALS_CHEMICALS',
+  'R_AND_D_ACADEMIA',
+  'DATA_CENTER_AI',
+] as const;
+export type IndustrySegment = (typeof INDUSTRY_SEGMENTS)[number];
 
-export type CompanyOwnership = 
-  | 'LOCAL_MNC'
-  | 'LOCAL_SME_STARTUP'
-  | 'FOREIGN_MNC';
+export const COMPANY_OWNERSHIPS = ['LOCAL_MNC', 'LOCAL_SME_STARTUP', 'FOREIGN_MNC'] as const;
+export type CompanyOwnership = (typeof COMPANY_OWNERSHIPS)[number];
 
 export interface SemiconductorFacility {
   id: string;
@@ -28,36 +30,27 @@ export interface SemiconductorFacility {
   latitude: number;
   description?: string;
   website_url?: string;
-  google_maps_url?: string;
+  google_maps_url: string;
   year_established?: number;
   estimated_workforce?: number;
   capabilities: string[];
   is_nss_champion: boolean;
-  nss_milestones?: NSSMilestone[];
 }
+
+/** Properties carried on each GeoJSON feature returned by /api/facilities. */
+export type FacilityFeatureProperties = Omit<SemiconductorFacility, 'longitude' | 'latitude'>;
+export type FacilityFeatureCollection = GeoJSON.FeatureCollection<GeoJSON.Point, FacilityFeatureProperties>;
 
 export type NSSPhase = 'PHASE_1' | 'PHASE_2' | 'PHASE_3';
 
-export type NSSTargetCategory =
-  | 'INVESTMENT_RM500B'
-  | 'LOCAL_CHAMPIONS_10'
-  | 'GLOBAL_RD_HUB'
-  | 'TALENT_60K_ENGINEERS'
-  | 'FISCAL_INCENTIVE_RM25B';
-
-export interface NSSMilestone {
-  id: string;
-  facility_id?: string;
-  facility_slug?: string;
-  initiative_name: string;
-  pillar: string;
-  target_objective: string;
-  current_progress: string;
-  status: string;
-  source_document: string;
-  source_url?: string;
-  last_updated?: string;
-}
+export const NSS_TARGET_CATEGORIES = [
+  'INVESTMENT_RM500B',
+  'LOCAL_CHAMPIONS_10',
+  'GLOBAL_RD_HUB',
+  'TALENT_60K_ENGINEERS',
+  'FISCAL_INCENTIVE_RM25B',
+] as const;
+export type NSSTargetCategory = (typeof NSS_TARGET_CATEGORIES)[number];
 
 export interface NSSGoalUpdate {
   id: string;
@@ -81,15 +74,10 @@ export interface NSSHeadlineTarget {
   metric_goal: string;
   current_achievement: string;
   progress_percent: number;
+  lead_agency: string;
   updates: NSSGoalUpdate[];
 }
 
-// Backward compatibility alias
-export interface NSSGoalPillar extends NSSHeadlineTarget {
-  goal_number: number;
-  pillar: string;
-  target_description: string;
-  lead_agency_or_hub: string;
+export interface ApiError {
+  error: string;
 }
-
-export interface FacilityGeoJSONProperties extends Omit<SemiconductorFacility, 'longitude' | 'latitude'> {}

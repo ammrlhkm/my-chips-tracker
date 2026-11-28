@@ -1,1 +1,97 @@
-AGENTS.md
+# Malaysian Semiconductor Ecosystem Tracker: agent guide
+
+Interactive map of Malaysia's semiconductor value chain, tracked against the
+National Semiconductor Strategy (NSS). `AGENTS.md` and `.cursorrules` are
+symlinks to this file. Edit this file only.
+
+## ⚠️ Mandatory: keep project skills current
+
+Project skills live in **`.claude/skills/`**. Each subfolder has a `SKILL.md`
+that captures the conventions, commands and lessons for one area of the codebase:
+
+| Skill | Covers |
+| --- | --- |
+| `facility-data` | Adding, correcting, de-duplicating facilities; slugs, enums, coordinates |
+| `map-frontend` | Next.js UI, Mapbox canvas, components, `src/lib` helpers |
+| `ingestion-pipeline` | `agents/automated_pipeline.py` (Claude audit, Serper, Nominatim) and its cron |
+| `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
+| `supabase-schema` | Tables, ENUMs, RPCs, RLS, migrations and seeds |
+
+**Every time you finish a task, before you report back:**
+
+1. Re-read the `SKILL.md` of every skill whose area you touched.
+2. Update it so it matches the code as it is now: changed file paths,
+   commands, env vars, schema, conventions, gotchas you hit.
+3. Append a dated line to that skill's `## Changelog` section
+   (`- YYYY-MM-DD: what changed and why`).
+4. If the work falls outside every existing skill, create a new
+   `.claude/skills/<kebab-name>/SKILL.md` (with `name` and `description`
+   frontmatter) and add it to the table above.
+5. Delete guidance that is no longer true. Stale skills are worse than none.
+
+A Stop hook (`.claude/hooks/check-skills-updated.sh`) reminds you if source
+files changed more recently than any skill. Don't silence it. Do the update,
+or say explicitly why no skill needed changing.
+
+## Architecture
+
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
+- **Map:** Mapbox GL JS (`mapbox-gl`), client-only, under `src/components/map/`
+- **Database:** Supabase Postgres + PostGIS
+- **Ingestion:** Python + Claude API (`anthropic`), weekly via GitHub Actions
+- **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
+
+```
+src/app/page.tsx               server component, ISR 5 min → loadFacilities()
+src/app/api/facilities         GET → GeoJSON FeatureCollection
+src/app/api/nss-milestones     GET → NSSHeadlineTarget[] (baseline + live news)
+src/components/EcosystemTracker.tsx   client orchestrator (filters, selection, URL ?facility=)
+src/components/map/            MapView (all Mapbox code), MapLegend
+src/components/ui/             AppHeader, FilterSidebar, FacilityDetailDrawer, NSSFrameworkModal
+src/lib/                       types, segments (colours), facilities (normalise), filters, csv, data (server)
+src/data/nss-targets.ts        curated NSS baseline
+agents/automated_pipeline.py   Claude-powered ingestion; agents/scripts/ = one-off scripts
+supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL
+```
+
+## Database conventions
+
+- Table `semiconductor_facilities`, spatial column `location GEOGRAPHY(POINT, 4326)`, unique `slug`
+- ENUMs: `industry_segment`, `company_ownership`. Keep them in sync with `src/lib/types.ts`
+- Reads go through the RPC `get_facilities_geojson()`; writes go through `agent_upsert_facility(...)` (service role only)
+- Second table: `nss_news_updates` (unique `source_url`)
+
+## Frontend & mapping conventions
+
+- All Mapbox canvas operations stay inside client components under `src/components/map/`.
+- Colour map markers strictly by industry segment. The source of truth in code is `src/lib/segments.ts`:
+  - IC Design (`IC_DESIGN`): Purple `#9333ea`
+  - Wafer Fab (`WAFER_FAB`): Blue `#2563eb`
+  - OSAT / Packaging (`OSAT_ATP`): Emerald `#059669`
+  - ATE / Equipment (`ATE_EQUIPMENT`): Amber `#d97706`
+  - Materials & Chemicals (`MATERIALS_CHEMICALS`): Rose `#e11d48`
+  - R&D / Academia (`R_AND_D_ACADEMIA`): Indigo `#4f46e5`
+  - Data Center & AI (`DATA_CENTER_AI`): Cyan `#0891b2`
+- Escape any database text before injecting it into Mapbox popup HTML (`escapeHtml` in `MapView.tsx`).
+
+## Coding standards
+
+- Functional React components with explicit TypeScript prop interfaces.
+- API routes in `src/app/api/` return a valid GeoJSON FeatureCollection / JSON payload, or `{ "error": string }` with a proper HTTP status (503 not configured, 502 upstream DB error, 500 unexpected).
+- Server-only modules import `server-only`. Public reads use the anon key. Never fall back to the service-role key in `src/`.
+- Never commit `.env.local` or any secret.
+- No Gemini / Google GenAI. The LLM provider is Claude via the `anthropic` SDK.
+
+## Commands
+
+```bash
+npm run dev            # http://localhost:3000
+npm run lint           # eslint
+npm run typecheck      # tsc --noEmit
+npm run build          # production build
+pip install -r agents/requirements.txt
+python agents/automated_pipeline.py --dry-run --limit 5
+```
+
+Verify every change with `npm run lint && npm run typecheck && npm run build`
+(TS) or `python -m py_compile` plus a `--dry-run` (pipeline) before calling it done.

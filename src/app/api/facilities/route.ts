@@ -1,50 +1,23 @@
 // src/app/api/facilities/route.ts
+// GET /api/facilities → GeoJSON FeatureCollection of all mapped facilities.
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { loadFacilities } from '@/lib/data';
+import { toFeatureCollection } from '@/lib/facilities';
+import type { ApiError, FacilityFeatureCollection } from '@/lib/types';
 
-export async function GET() {
+export const revalidate = 300;
+
+export async function GET(): Promise<NextResponse<FacilityFeatureCollection | ApiError>> {
   try {
-    // 1. Call our PostGIS RPC function
-    const { data: facilities, error } = await supabase.rpc('get_facilities_geojson');
-
-    if (error) {
-      console.error('Supabase RPC error:', error);
-      return NextResponse.json({ error: error.message }, { status: 500 });
+    const result = await loadFacilities();
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
     }
-
-    if (!facilities) {
-      return NextResponse.json({ type: 'FeatureCollection', features: [] });
-    }
-
-    // 2. Map directly to GeoJSON Features with dynamic Google Maps navigation URLs
-    const features = facilities.map((facility: any) => {
-      const { geojson, ...properties } = facility;
-
-      const lng = geojson?.coordinates ? geojson.coordinates[0] : properties.longitude;
-      const lat = geojson?.coordinates ? geojson.coordinates[1] : properties.latitude;
-
-      const google_maps_url = properties.google_maps_url || (
-        lat && lng && lat !== 0 && lng !== 0
-          ? `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
-          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((properties.address || properties.name) + ', Malaysia')}`
-      );
-
-      return {
-        type: 'Feature',
-        geometry: geojson, // {"type":"Point","coordinates":[lng, lat]}
-        properties: {
-          ...properties,
-          google_maps_url,
-        },
-      };
-    });
-
-    return NextResponse.json({
-      type: 'FeatureCollection',
-      features,
+    return NextResponse.json(toFeatureCollection(result.data), {
+      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
     });
   } catch (err) {
-    console.error('API Error:', err);
+    console.error('[GET /api/facilities]', err);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
