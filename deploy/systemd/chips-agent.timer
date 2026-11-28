@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the MY Chips Tracker ingestion agent every 6 hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=6h
+# Catch up on runs missed while the PC was off or asleep.
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

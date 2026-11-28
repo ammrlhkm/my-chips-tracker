@@ -46,3 +46,4 @@ Env: Supabase URL + service-role key (not needed for a dry run), `AUDIT_PROVIDER
 ## Changelog
 - 2026-11-29: Migrated from Gemini to Claude structured outputs, removed the free-tier pacing hacks, added `--dry-run`/`--limit`, known-URL skipping, a Malaysia bbox for geocoding with no fallback pin, and protection for existing slugs. Deleted the fabricating `data_agent.py` + `agent-cron.yml`.
 - 2026-11-29: Made it free by default. Added the MIDA source, a no-LLM gazetteer + NSS classifier, a local Ollama provider, and a seen-URL cache. LLM-proposed facilities now go to a review file by default. Claude/Serper are optional, and `anthropic` moved to `requirements-claude.txt`. Removed Google News RSS. Split the code into the `nss_pipeline/` package.
+- 2026-11-29: Added `LocalStore` (`DATA_BACKEND=local`, atomic JSON writes to `data/`), now the default when Supabase isn't configured. Runs every 6 h via `chips-agent.timer` (see the `local-agent` skill).

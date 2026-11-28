@@ -1,0 +1,43 @@
+---
+name: local-agent
+description: Operate the always-on local setup on the user's WSL2 machine. Covers the systemd user services (website on :3000, ingestion agent every 6 h, Ollama), the Windows keep-alive, and the local JSON data backend. Use when the site is down or empty, the agent isn't running, or to change its schedule.
+---
+
+# Local 24/7 agent (WSL2 + systemd)
+
+Installed by `deploy/install-local-agent.sh` (idempotent; `--uninstall`, `--no-ollama`, `--no-windows-keepalive`). Unit templates live in `deploy/systemd/` (`@REPO@` is replaced at install time) and are copied to `~/.config/systemd/user/`.
+
+| Unit | What |
+| --- | --- |
+| `chips-web.service` | `npm run build` then `next start -p 3000`, `Restart=always`. ISR re-reads `data/*.json` every 5–10 min, so new data appears without a restart. |
+| `chips-agent.timer` → `chips-agent.service` | `agents/automated_pipeline.py --limit 40 --new-facilities review` every 6 h (`Persistent=true` catches up after sleep/shutdown) |
+| `chips-ollama.service` | `/usr/local/bin/ollama serve` on 127.0.0.1:11434. The agent's `auto` provider uses it once a model is pulled (`ollama pull qwen2.5:7b`). |
+
+Always-on requirements (done by the installer):
+- `loginctl enable-linger ammar` keeps user services running without a login session.
+- Windows Startup launcher `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\MyChipsTracker-KeepWSLAlive.vbs` runs `wsl.exe -d Ubuntu --exec sleep infinity` hidden at logon, so WSL doesn't idle-stop. A scheduled task was rejected (needs admin).
+- Nothing runs while Windows is off or asleep. The timer catches up afterwards.
+
+## Data backend
+- `DATA_BACKEND=local` (in `.env.local`): the website reads and the agent writes `data/facilities.json` (committed snapshot) and `data/nss_news.json` (agent output, gitignored). Writes are atomic.
+- The snapshot was rebuilt on 2026-11-29 by replaying the historical seed/fix scripts against a fake Supabase (`agents/scripts/replay/replay.sh` → `build_snapshot.py`), because the Supabase project `ryclerlmtgaejpslywuh` no longer resolves (NXDOMAIN).
+- To go back to Supabase: create a project, apply `supabase/migrations/`, load `data/facilities.json`, set `DATA_BACKEND=supabase` + keys.
+
+## Operate
+```bash
+systemctl --user status chips-web chips-agent.timer chips-ollama
+systemctl --user start chips-agent.service          # run the agent now
+journalctl --user -u chips-agent -n 50 --no-pager   # last agent run
+journalctl --user -u chips-web -f
+systemctl --user restart chips-web                  # after code changes (rebuilds)
+systemctl --user list-timers chips-agent.timer
+```
+Change the schedule: edit `deploy/systemd/chips-agent.timer`, re-run the installer.
+
+## Gotchas
+- Claude Code's Bash sandbox proxies localhost and blocks systemd/D-Bus. Run `systemctl --user` and `curl localhost:3000` with the sandbox disabled.
+- `pkill -f "<pattern>"` inside a Bash call can kill the calling shell (exit 144) when the pattern appears in the command line. Kill by PID instead.
+- Two near-duplicate rows (e.g. `aemulus-corporation` vs `aemulus-corporation-berhad`) came from the historical seeds. Clean them up via the `facility-data` skill.
+
+## Changelog
+- 2026-11-29: Created. Supabase was gone; added the local JSON backend, recovered the 105-facility snapshot via replay, and installed systemd services, linger and the Windows Startup keep-alive.

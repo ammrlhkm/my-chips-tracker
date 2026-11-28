@@ -52,3 +52,8 @@ next-env.d.ts
 /agents/.cache/
 /agents/output/
 __pycache__/
+
+# Local agent output (regenerated)
+/data/nss_news.json
+/data/.*.tmp
+/data/replay-store.json

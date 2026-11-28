@@ -18,7 +18,8 @@ Usage:
   python agents/automated_pipeline.py --provider ollama --new-facilities review
 
 Environment (from <repo>/.env.local when present):
-  NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   required unless --dry-run
+  DATA_BACKEND     local | supabase (default: local unless Supabase credentials are set)
+  NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   only for the supabase backend
   AUDIT_PROVIDER   auto | rules | ollama | claude   (default auto)
   NEWS_SOURCES     comma list: mida, serper         (default mida)
   OLLAMA_HOST, OLLAMA_MODEL                          (default localhost, qwen2.5:7b)
@@ -49,6 +50,7 @@ from nss_pipeline.sources import Fetcher, canonical_url, fetch_mida_body, list_m
 REPO_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(REPO_ROOT / ".env.local")
 
+DATA_DIR = REPO_ROOT / "data"
 CACHE_FILE = REPO_ROOT / "agents" / ".cache" / "seen_urls.json"
 CANDIDATES_FILE = REPO_ROOT / "agents" / "output" / "new_facility_candidates.json"
 DEFAULT_LIMIT = 30
@@ -188,6 +190,76 @@ class Store:
             return False
 
 
+class LocalStore:
+    """JSON-file backend (data/facilities.json, data/nss_news.json): free, no database.
+
+    The web app reads the same files when DATA_BACKEND=local. Writes are atomic
+    (temp file + rename) so the site never reads a half-written file.
+    """
+
+    def __init__(self, data_dir: Path, dry_run: bool) -> None:
+        self.dir = data_dir
+        self.dry_run = dry_run
+        self.errors = 0
+        self._facilities = self._read("facilities.json")
+        self._news = self._read("nss_news.json")
+
+    def _read(self, name: str) -> list[dict]:
+        try:
+            data = json.loads((self.dir / name).read_text())
+            return data if isinstance(data, list) else []
+        except FileNotFoundError:
+            return []
+
+    def _write(self, name: str, rows: list[dict]) -> None:
+        self.dir.mkdir(parents=True, exist_ok=True)
+        tmp = self.dir / f".{name}.tmp"
+        tmp.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
+        tmp.replace(self.dir / name)
+
+    def known_urls(self) -> set[str]:
+        return {r["source_url"] for r in self._news if r.get("source_url")}
+
+    def facilities(self) -> list[Facility]:
+        return [
+            Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
+                     r.get("industrial_zone") or "")
+            for r in self._facilities if r.get("slug")
+        ]
+
+    def upsert_news(self, row: dict) -> bool:
+        if self.dry_run:
+            log.info("[dry-run] nss_news.json %s", json.dumps(row, ensure_ascii=False))
+            return True
+        row = {"id": row["source_url"], "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **row}
+        self._news = [r for r in self._news if r.get("source_url") != row["source_url"]] + [row]
+        self._write("nss_news.json", self._news)
+        return True
+
+    def upsert_facility(self, payload: dict) -> bool:
+        if self.dry_run:
+            log.info("[dry-run] facilities.json %s", json.dumps(payload, ensure_ascii=False))
+            return True
+        if any(r.get("slug") == payload["p_slug"] for r in self._facilities):
+            return True  # never overwrite existing rows
+        row = {k[2:]: v for k, v in payload.items()}  # strip "p_" prefix
+        row["id"] = row["slug"]
+        row["google_maps_url"] = f"https://www.google.com/maps/search/?api=1&query={row['latitude']},{row['longitude']}"
+        self._facilities.append(row)
+        self._write("facilities.json", self._facilities)
+        return True
+
+
+def make_store(dry_run: bool) -> Store | LocalStore:
+    backend = os.environ.get("DATA_BACKEND")
+    has_supabase = bool(os.environ.get("NEXT_PUBLIC_SUPABASE_URL") and os.environ.get("SUPABASE_SERVICE_ROLE_KEY"))
+    if backend == "local" or (backend is None and not has_supabase):
+        log.info("Data backend: local JSON files in %s", DATA_DIR)
+        return LocalStore(DATA_DIR, dry_run)
+    log.info("Data backend: Supabase")
+    return Store(connect(dry_run), dry_run)
+
+
 def connect(dry_run: bool) -> Client | None:
     url, key = os.environ.get("NEXT_PUBLIC_SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if url and key and create_client is not None:
@@ -277,7 +349,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def run(args: argparse.Namespace) -> int:
     auditor = select_auditor(args.provider)
-    store = Store(connect(args.dry_run), args.dry_run)
+    store = make_store(args.dry_run)
     fetcher = Fetcher()
     geocoder = Geocoder(os.environ.get("NOMINATIM_USER_AGENT") or DEFAULT_NOMINATIM_USER_AGENT)
     seen = SeenCache(CACHE_FILE)

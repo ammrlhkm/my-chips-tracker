@@ -26,3 +26,4 @@ description: Supabase/PostGIS schema work for the tracker (tables, ENUMs, RPC fu
 
 ## Changelog
 - 2026-11-29: Added the reference migration (by the rewrite). Moved seed SQL from `agents/` to `supabase/seeds/`. Restricted the upsert RPC to the service role.
+- 2026-11-29: Supabase is now optional. The original project no longer resolves; the app defaults to the local JSON backend.

@@ -6,7 +6,7 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 # Map frontend
 
 ## Data flow
-1. `src/app/page.tsx` (server, `revalidate = 300`) calls `loadFacilities()` from `src/lib/data.ts` → Supabase RPC `get_facilities_geojson` → `normalizeFacilityRow` (`src/lib/facilities.ts`).
+1. `src/app/page.tsx` (server, `revalidate = 300`) calls `loadFacilities()` from `src/lib/data.ts`. With `DATA_BACKEND=local` (default without Supabase) it reads `data/facilities.json`; otherwise it calls the Supabase RPC `get_facilities_geojson`. Both go through `normalizeFacilityRow` (`src/lib/facilities.ts`).
 2. `EcosystemTracker` (client) owns all state: `filters`, `selectedSlug`, `flyTo`, modal/sidebar open flags, lazily fetched NSS targets. Selection syncs to `?facility=<slug>` (deep links).
 3. Filtering is pure: `applyFilters(facilities, filters, ignore?)` in `src/lib/filters.ts`. Empty arrays mean "no restriction". Facet counts use `ignore` to exclude their own dimension.
 4. `MapView` receives the already-filtered list and calls `setData(toFeatureCollection(...))`. It never fetches.
@@ -35,3 +35,4 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 
 ## Changelog
 - 2026-11-29: Full rewrite. Single server fetch, shared lib (`segments`, `facilities`, `filters`, `csv`, `data`), legend, faceted filters, deep links, XSS-safe tooltip, mobile layout. Removed StatsBar, HeaderNavigation, EditorialHeader, LeftSidebar, NSSProgressBanner.
+- 2026-11-29: `src/lib/data.ts` gained `dataBackend()`. `local` reads `data/facilities.json` + `data/nss_news.json` via fs; `supabase` keeps the RPC path. NSS live news is de-duplicated across all targets (curated entries win).

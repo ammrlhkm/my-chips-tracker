@@ -21,3 +21,4 @@ Run from the repo root, e.g. `node agents/scripts/seed_database.js` or
 | `fix_melexis_kuching.py` | Corrects Melexis (Malaysia) Sdn Bhd's address and map pin in Kuching. |
 | `fix_xfab_sarawak.py` | Consolidates duplicate X-FAB Sarawak rows into one canonical site. |
 | `backfill_gmaps_urls.py` | Relocates NXP to Petaling Jaya, de-duplicates facilities, and backfills `google_maps_url`. |
+| `replay/replay.sh` + `replay/build_snapshot.py` | Rebuild `data/facilities.json` by replaying the scripts above (historical order) against a recording fake Supabase. Used to recover the data after the Supabase project disappeared. |

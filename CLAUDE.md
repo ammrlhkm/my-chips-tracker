@@ -16,6 +16,7 @@ that captures the conventions, commands and lessons for one area of the codebase
 | `ingestion-pipeline` | `agents/automated_pipeline.py` + `agents/nss_pipeline/` (MIDA source, gazetteer, Ollama/Claude audit) and its cron |
 | `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
 | `supabase-schema` | Tables, ENUMs, RPCs, RLS, migrations and seeds |
+| `local-agent` | Always-on WSL setup: systemd services (site :3000, agent every 6 h, Ollama), keep-alive, local JSON data backend |
 
 **Every time you finish a task, before you report back:**
 
@@ -37,7 +38,7 @@ or say explicitly why no skill needed changing.
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Map:** Mapbox GL JS (`mapbox-gl`), client-only, under `src/components/map/`
-- **Database:** Supabase Postgres + PostGIS
+- **Data:** local JSON files in `data/` by default (`DATA_BACKEND=local`). Supabase Postgres + PostGIS is optional (`DATA_BACKEND=supabase`)
 - **Ingestion:** Python, weekly via GitHub Actions. **Free by default** (MIDA releases + rule-based matching); optional LLM audit via local Ollama (free) or Claude API (paid)
 - **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
 
@@ -50,11 +51,13 @@ src/components/map/            MapView (all Mapbox code), MapLegend
 src/components/ui/             AppHeader, FilterSidebar, FacilityDetailDrawer, NSSFrameworkModal
 src/lib/                       types, segments (colours), facilities (normalise), filters, csv, data (server)
 src/data/nss-targets.ts        curated NSS baseline
+data/facilities.json           local facility snapshot; data/nss_news.json = agent output
+deploy/                        systemd units + install-local-agent.sh (24/7 local agent)
 agents/automated_pipeline.py   ingestion entry point; agents/nss_pipeline/ = sources, gazetteer, auditors; agents/scripts/ = one-off scripts
 supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL
 ```
 
-## Database conventions
+## Database conventions (Supabase backend)
 
 - Table `semiconductor_facilities`, spatial column `location GEOGRAPHY(POINT, 4326)`, unique `slug`
 - ENUMs: `industry_segment`, `company_ownership`. Keep them in sync with `src/lib/types.ts`

@@ -1,6 +1,8 @@
 // src/lib/data.ts
 // Server-side data loaders shared by the page (SSR/ISR) and API routes.
 import 'server-only';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { NSS_TARGETS } from '@/data/nss-targets';
 import { normalizeFacilityRow } from './facilities';
 import { getSupabase } from './supabase/server';
@@ -8,7 +10,42 @@ import type { NSSGoalUpdate, NSSHeadlineTarget, SemiconductorFacility } from './
 
 export type LoadResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
 
+/**
+ * `local` (default when Supabase isn't configured): read data/*.json, which the
+ * local agent keeps up to date. `supabase`: read from the Supabase project.
+ */
+export function dataBackend(): 'local' | 'supabase' {
+  const explicit = process.env.DATA_BACKEND;
+  if (explicit === 'local' || explicit === 'supabase') return explicit;
+  return getSupabase() ? 'supabase' : 'local';
+}
+
+const DATA_DIR = path.join(process.cwd(), 'data');
+
+async function readJson(file: string): Promise<unknown[] | null> {
+  try {
+    const parsed: unknown = JSON.parse(await readFile(path.join(DATA_DIR, file), 'utf8'));
+    return Array.isArray(parsed) ? parsed : null;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'ENOENT') console.error(`[data] failed to read data/${file}:`, err);
+    return null;
+  }
+}
+
+function toFacilities(rows: Record<string, unknown>[]): SemiconductorFacility[] {
+  return rows
+    .map(normalizeFacilityRow)
+    .filter((f): f is SemiconductorFacility => f !== null)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export async function loadFacilities(): Promise<LoadResult<SemiconductorFacility[]>> {
+  if (dataBackend() === 'local') {
+    const rows = await readJson('facilities.json');
+    if (!rows) return { ok: false, status: 503, error: 'Local data file data/facilities.json is missing or invalid.' };
+    return { ok: true, data: toFacilities(rows as Record<string, unknown>[]) };
+  }
+
   const supabase = getSupabase();
   if (!supabase) {
     return {
@@ -24,12 +61,7 @@ export async function loadFacilities(): Promise<LoadResult<SemiconductorFacility
     return { ok: false, status: 502, error: `Database query failed: ${error.message}` };
   }
 
-  const rows = Array.isArray(data) ? (data as Record<string, unknown>[]) : [];
-  const facilities = rows
-    .map(normalizeFacilityRow)
-    .filter((f): f is SemiconductorFacility => f !== null)
-    .sort((a, b) => a.name.localeCompare(b.name));
-  return { ok: true, data: facilities };
+  return { ok: true, data: toFacilities(Array.isArray(data) ? (data as Record<string, unknown>[]) : []) };
 }
 
 /**
@@ -47,29 +79,50 @@ function byDateDesc(a: NSSGoalUpdate, b: NSSGoalUpdate): number {
   return dateValue(b.date) - dateValue(a.date);
 }
 
-export async function loadNssTargets(): Promise<NSSHeadlineTarget[]> {
-  const baseline = NSS_TARGETS.map((t) => ({ ...t, updates: [...t.updates].sort(byDateDesc) }));
-  const supabase = getSupabase();
-  if (!supabase) return baseline;
+interface NewsRow {
+  id?: string | number;
+  nss_target: string;
+  date?: string | null;
+  title: string;
+  summary?: string | null;
+  source_name?: string | null;
+  source_url: string;
+  entity_linked?: string | null;
+  facility_slug?: string | null;
+}
 
+async function loadNewsRows(): Promise<NewsRow[]> {
+  if (dataBackend() === 'local') return ((await readJson('nss_news.json')) ?? []) as NewsRow[];
+  const supabase = getSupabase();
+  if (!supabase) return [];
   const { data, error } = await supabase
     .from('nss_news_updates')
     .select('id, nss_target, date, title, summary, source_name, source_url, entity_linked, facility_slug')
     .order('created_at', { ascending: false })
     .limit(500);
+  if (error) console.error('[loadNssTargets] falling back to baseline:', error.message);
+  return (data as NewsRow[] | null) ?? [];
+}
 
-  if (error || !data) {
-    if (error) console.error('[loadNssTargets] falling back to baseline:', error.message);
-    return baseline;
-  }
+export async function loadNssTargets(): Promise<NSSHeadlineTarget[]> {
+  const baseline = NSS_TARGETS.map((t) => ({ ...t, updates: [...t.updates].sort(byDateDesc) }));
+  const data = await loadNewsRows();
+
+  // Curated URLs win everywhere, even if live data filed them under another target.
+  const known = new Set(baseline.flatMap((t) => t.updates.map((u) => u.source_url.replace(/\/$/, ''))));
+  const isNew = (url: string) => {
+    const key = url.replace(/\/$/, '');
+    if (known.has(key)) return false;
+    known.add(key);
+    return true;
+  };
 
   return baseline.map((target) => {
-    const known = new Set(target.updates.map((u) => u.source_url));
     const live: NSSGoalUpdate[] = data
       .filter((row) => row.nss_target === target.category && row.source_url && VERIFIED_SOURCE_PATTERN.test(row.source_url))
-      .filter((row) => !known.has(row.source_url) && known.add(row.source_url))
+      .filter((row) => isNew(row.source_url))
       .map((row) => ({
-        id: String(row.id),
+        id: String(row.id ?? row.source_url),
         date: row.date || 'Recent',
         title: row.title,
         summary: row.summary ?? '',

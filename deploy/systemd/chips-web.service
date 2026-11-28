@@ -1,0 +1,17 @@
+[Unit]
+Description=MY Chips Tracker website (Next.js production server on :3000)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO@
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStartPre=/usr/bin/npm run build
+ExecStart=/usr/bin/npx next start -p ${PORT}
+Restart=always
+RestartSec=10
+TimeoutStartSec=600
+
+[Install]
+WantedBy=default.target

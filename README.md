@@ -61,11 +61,20 @@ An interactive map of Malaysia's semiconductor value chain, inspired by the EU C
 git clone https://github.com/ammrlhkm/my-chips-tracker.git
 cd my-chips-tracker
 npm install
-cp .env.example .env.local   # fill in Mapbox + Supabase keys
+cp .env.example .env.local   # add your Mapbox token; DATA_BACKEND=local needs nothing else
 npm run dev                  # http://localhost:3000
 ```
 
-Database: apply `supabase/migrations/0001_reference_schema.sql` to a fresh Supabase project with PostGIS. It was reconstructed from code, so diff it against an existing database before applying.
+Data: by default the site reads `data/facilities.json` (105 facilities) and `data/nss_news.json` (written by the agent), with no database needed. To use Supabase instead, apply `supabase/migrations/0001_reference_schema.sql` (reconstructed from code; diff it before applying to an existing DB) and set `DATA_BACKEND=supabase`.
+
+### Run it 24/7 locally (WSL2)
+
+```bash
+deploy/install-local-agent.sh       # website on :3000 + agent every 6 h + Ollama, survives logout/reboot
+journalctl --user -u chips-agent -f # watch the agent
+```
+
+See `.claude/skills/local-agent/SKILL.md` for operations.
 
 Checks:
 
@@ -99,7 +108,8 @@ LLM-proposed facilities that aren't already mapped go to `agents/output/new_faci
 
 | Variable | Required | Notes |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | yes, except with `--dry-run` | Free Supabase tier is enough |
+| `DATA_BACKEND` | no | `local` (JSON files in `data/`) or `supabase` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | only for `supabase` | |
 | `AUDIT_PROVIDER` | no | `auto` (default): Ollama if running, else Claude if a key is set, else `rules` |
 | `OLLAMA_HOST`, `OLLAMA_MODEL` | no | Defaults `http://localhost:11434`, `qwen2.5:7b` |
 | `ANTHROPIC_API_KEY` | no | Paid; install `agents/requirements-claude.txt` |

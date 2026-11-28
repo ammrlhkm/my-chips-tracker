@@ -1,0 +1,12 @@
+[Unit]
+Description=MY Chips Tracker ingestion agent (one run: MIDA news -> data/*.json)
+After=network-online.target chips-ollama.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+# Free by default: MIDA + rules; uses local Ollama automatically when it is running.
+ExecStart=@REPO@/venv/bin/python agents/automated_pipeline.py --limit 40 --new-facilities review
+TimeoutStartSec=3600
+Nice=10

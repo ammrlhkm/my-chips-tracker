@@ -29,3 +29,4 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 
 ## Changelog
 - 2026-11-29: Skill created during the Claude rewrite; one-off scripts moved to `agents/scripts/`, SQL to `supabase/seeds/`.
+- 2026-11-29: The source of truth is now `data/facilities.json` (local backend). Edit it directly or via a script, then check `/api/facilities`. Supabase-only instructions above apply when `DATA_BACKEND=supabase`.
