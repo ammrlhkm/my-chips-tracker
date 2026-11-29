@@ -50,3 +50,4 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - `useCountUp` animates the header KPIs (respects reduced motion).
 - Screenshot loop: `node shot.js <url> <png> [w] [h]` (Playwright in the scratchpad), with env `THEME=light`, `DISMISS=1`, `CLICK=<selector>`.
 - 2026-11-29: Redesigned to the dark glass UI with a light toggle, glowing markers, chip-bar legend, welcome card, animated KPIs and mobile header fixes. Fixed the NSS target label/percent layout.
+- 2026-11-29: Drawer header glow is an absolutely positioned radial gradient with a vertical `mask-image` fade (the old fixed-height band left a hard edge above the name). Added `src/app/opengraph-image.tsx` (1200×630 social card with live counts) plus OG/Twitter metadata; `metadataBase` comes from `NEXT_PUBLIC_SITE_URL` and must be the public URL once deployed, or LinkedIn previews break.

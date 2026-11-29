@@ -5,7 +5,11 @@ import './globals.css';
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
+// Absolute base for social preview URLs. Set NEXT_PUBLIC_SITE_URL to the public address when deployed.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Malaysia Semiconductor Ecosystem Tracker',
     template: '%s · MY Chips Tracker',
@@ -15,9 +19,12 @@ export const metadata: Metadata = {
   keywords: ['Malaysia', 'semiconductor', 'NSS', 'wafer fab', 'OSAT', 'IC design', 'Penang', 'Kulim', 'ecosystem map'],
   openGraph: {
     title: 'Malaysia Semiconductor Ecosystem Tracker',
-    description: "Mapping Malaysia's semiconductor value chain against the National Semiconductor Strategy.",
+    description: "Every fab, OSAT, design house and lab on one live map, tracked against Malaysia's National Semiconductor Strategy.",
     type: 'website',
+    siteName: 'MY Chips Tracker',
+    locale: 'en_MY',
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {

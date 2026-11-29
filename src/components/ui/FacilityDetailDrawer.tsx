@@ -53,10 +53,19 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
         role="dialog"
         aria-modal="true"
         aria-labelledby="facility-title"
-        className="glass glass-strong animate-slide-in-right fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-2xl sm:left-auto sm:w-[28rem] lg:top-[8.5rem] lg:right-3 lg:bottom-12"
+        className="glass glass-strong animate-slide-in-right fixed inset-2 z-50 isolate flex flex-col overflow-y-auto rounded-2xl sm:left-auto sm:w-[28rem] lg:top-[8.5rem] lg:right-3 lg:bottom-12"
       >
-        <div className="h-24 shrink-0" style={{ background: `radial-gradient(120% 140% at 0% 0%, ${segment.color}55, transparent 60%), linear-gradient(90deg, ${segment.color}22, transparent)` }} />
-        <div className="-mt-20 flex flex-1 flex-col gap-5 p-5 sm:p-6">
+        {/* Soft segment-coloured glow behind the header; fades out vertically so it has no edge. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-56"
+          style={{
+            background: `radial-gradient(90% 100% at 0% 0%, ${segment.color}40, transparent 70%)`,
+            maskImage: 'linear-gradient(to bottom, black 30%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to bottom, black 30%, transparent)',
+          }}
+        />
+        <div className="relative flex flex-1 flex-col gap-5 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               <span
