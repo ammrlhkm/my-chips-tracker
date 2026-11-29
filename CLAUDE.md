@@ -39,7 +39,7 @@ or say explicitly why no skill needed changing.
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Map:** Mapbox GL JS (`mapbox-gl`), client-only, under `src/components/map/`
 - **Data:** local JSON files in `data/` by default (`DATA_BACKEND=local`). Supabase Postgres + PostGIS is optional (`DATA_BACKEND=supabase`)
-- **Ingestion:** Python, weekly via GitHub Actions. **Free by default** (MIDA releases + rule-based matching); optional LLM audit via local Ollama (free) or Claude API (paid)
+- **Ingestion:** Python, every 6 h via GitHub Actions. **Free by default** (MIDA releases + rule-based matching); optional LLM audit via local Ollama (free) or Claude API (paid)
 - **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
 
 ```
@@ -47,7 +47,7 @@ src/app/page.tsx               server component, fully static → loadFacilities
 src/app/facility/[slug]/       static page + OG card per facility; sitemap.ts, robots.ts; src/lib/site.ts = SITE_URL
 src/app/api/facilities         GET → GeoJSON FeatureCollection
 src/app/api/nss-milestones     GET → NSSHeadlineTarget[] (baseline + live news)
-src/components/EcosystemTracker.tsx   client orchestrator (filters, selection, URL ?facility=)
+src/components/EcosystemTracker.tsx   client orchestrator (filters, selection, URL /facility/<slug>)
 src/components/map/            MapView (all Mapbox code), MapLegend
 src/components/ui/             AppHeader, FilterSidebar, FacilityDetailDrawer, NSSFrameworkModal
 src/lib/                       types, segments (colours), facilities (normalise), filters, csv, data (server)

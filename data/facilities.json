@@ -482,7 +482,7 @@
     "description": "Chipbond's first facility outside Taiwan: semiconductor bumping, packaging and testing services (announced Feb 2026). Map pin at industrial-park level.",
     "website_url": "https://www.chipbond.com.tw",
     "google_maps_url": null,
-    "year_established": null,
+    "year_established": 2026,
     "estimated_workforce": null,
     "capabilities": [
       "gold-bumping",
@@ -699,11 +699,11 @@
     "address": "Kulim Hi-Tech Park Phase 3, 09000 Kulim, Kedah",
     "state": "Kedah",
     "industrial_zone": "Kulim Hi-Tech Park",
-    "description": "Materials and precision components plant for semiconductor equipment; groundbreaking Aug 2022. Map pin at industrial-park level.",
-    "website_url": "https://www.ferrotec-global.com",
+    "description": "Materials and precision components for semiconductor equipment. Plant 1 began production in Jan 2024 and Plant 2 opened in Oct 2026; Kulim operations employ over 2,200 people. Map pin at industrial-park level.",
+    "website_url": "https://ferrotec.my",
     "google_maps_url": null,
-    "year_established": null,
-    "estimated_workforce": null,
+    "year_established": 2024,
+    "estimated_workforce": 2200,
     "capabilities": [
       "quartz-ceramics",
       "equipment-parts-cleaning",
@@ -1275,9 +1275,9 @@
     "state": "Penang",
     "industrial_zone": "Batu Kawan Industrial Park",
     "description": "Manufacturing facility opened Feb 2025 for semiconductor equipment assembly. Map pin at industrial-park level.",
-    "website_url": null,
+    "website_url": "https://jhtsemiconductor.com",
     "google_maps_url": null,
-    "year_established": null,
+    "year_established": 2025,
     "estimated_workforce": null,
     "capabilities": [
       "equipment-assembly",
@@ -2170,8 +2170,8 @@
     "description": "HDI PCB and substrate manufacturer; second facility (RM326M phase 2) opened Apr 2025. Map pin at industrial-park level.",
     "website_url": null,
     "google_maps_url": null,
-    "year_established": null,
-    "estimated_workforce": null,
+    "year_established": 2022,
+    "estimated_workforce": 1400,
     "capabilities": [
       "hdi-pcb",
       "memory-module-substrates"
@@ -2193,8 +2193,8 @@
     "description": "Manufacturing and R&D campus for low-power edge-AI and MEMS devices opened Jan 2026 (~220,000 sq ft). Map pin at industrial-park level.",
     "website_url": "https://www.syntiant.com",
     "google_maps_url": null,
-    "year_established": null,
-    "estimated_workforce": null,
+    "year_established": 2026,
+    "estimated_workforce": 800,
     "capabilities": [
       "mems-microphones",
       "edge-ai-chips",

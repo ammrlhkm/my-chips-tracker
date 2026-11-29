@@ -112,12 +112,13 @@ class Facility:
     parent_company: str
     state: str
     industrial_zone: str
+    estimated_workforce: int = 0  # picks the flagship site when news names only the company
 
 
 @dataclass(frozen=True)
 class Match:
     entity_name: str
-    facility_slug: str | None  # None when the company matched but the site is ambiguous
+    facility_slug: str | None  # None when the alias is shared by different companies
 
 
 # Organisation acronyms that are agencies/regions, not facilities.
@@ -179,15 +180,17 @@ class Gazetteer:
         """The company in the headline is the subject; the body often names partners
         or customers, so it is only consulted when the title matches nothing.
         Location hints for multi-site companies come from title + body."""
-        if self._best(title, f"{title} {body}") is not None:
-            return self._best(title, f"{title} {body}")
-        return self.match(f"{title} {body}")
+        in_title = self._best(title, f"{title} {body}", flagship=True)
+        if in_title is not None:
+            return in_title
+        # Body-only mentions are often partners or examples: link only if the site is clear.
+        return self._best(f"{title} {body}", f"{title} {body}", flagship=False)
 
     def match(self, text: str) -> Match | None:
         """Best facility for free text, preferring the longest alias and a mentioned location."""
-        return self._best(text, text)
+        return self._best(text, text, flagship=False)
 
-    def _best(self, text: str, context: str) -> Match | None:
+    def _best(self, text: str, context: str, flagship: bool) -> Match | None:
         haystack = f" {normalize(text)} "
         hits = [(alias, ids) for alias, ids in self._aliases.items() if self._present(alias, haystack, text)]
         if not hits:
@@ -203,7 +206,34 @@ class Gazetteer:
             ]
             if located:
                 candidates = located
+        if len(candidates) > 1:
+            candidates = self._by_site_words(candidates, haystack)
         if len(candidates) == 1:
             return Match(candidates[0].name, candidates[0].slug)
-        parent = candidates[0].parent_company or candidates[0].name
-        return Match(parent, None)
+        companies = {normalize(f.parent_company or f.name).split()[0] for f in candidates if (f.parent_company or f.name).strip()}
+        # Only guess the flagship when the headline names the company itself: the alias must
+        # be in every site's own name (not just the parent: "Hong Leong" Bank ≠ Carsem), and
+        # all sites must belong to one company.
+        names_company = all(f" {alias} " in f" {strip_noise(f.name)} " for f in candidates)
+        if not flagship or len(companies) > 1 or not names_company:
+            return Match(candidates[0].parent_company or candidates[0].name, None)
+        # Company-level news ("Intel Malaysia expands…"): show it on the flagship site,
+        # i.e. the largest workforce (ties → alphabetical slug, so runs are stable).
+        flagship = min(candidates, key=lambda f: (-f.estimated_workforce, f.slug))
+        return Match(flagship.parent_company or flagship.name, flagship.slug)
+
+    @staticmethod
+    def _by_site_words(candidates: list[Facility], haystack: str) -> list[Facility]:
+        """Narrow multi-site candidates by words that only appear in one site's name
+        (e.g. "SiC" → Infineon Kulim Fab 3, "Batu Kawan" → Micron Batu Kawan)."""
+        def words(f: Facility) -> set[str]:
+            company = set(normalize(f.parent_company).split())
+            return {w for w in normalize(f"{f.name} {f.industrial_zone}").split()
+                    if len(w) >= 3 and w not in company and w not in CORPORATE_NOISE}
+        per = {f.slug: words(f) for f in candidates}
+        shared = set.intersection(*per.values()) if per else set()
+        scores = {f.slug: sum(1 for w in per[f.slug] - shared if f" {w} " in haystack) for f in candidates}
+        best = max(scores.values())
+        if best == 0:
+            return candidates
+        return [f for f in candidates if scores[f.slug] == best]

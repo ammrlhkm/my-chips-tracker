@@ -197,8 +197,9 @@ class Store:
     def facilities(self) -> list[Facility]:
         return [
             Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
-                     r.get("industrial_zone") or "")
-            for r in self._paged("semiconductor_facilities", "slug,name,parent_company,state,industrial_zone")
+                     r.get("industrial_zone") or "", int(r.get("estimated_workforce") or 0))
+            for r in self._paged("semiconductor_facilities",
+                                 "slug,name,parent_company,state,industrial_zone,estimated_workforce")
             if r.get("slug")
         ]
 
@@ -260,7 +261,7 @@ class LocalStore:
     def facilities(self) -> list[Facility]:
         return [
             Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
-                     r.get("industrial_zone") or "")
+                     r.get("industrial_zone") or "", int(r.get("estimated_workforce") or 0))
             for r in self._facilities if r.get("slug")
         ]
 

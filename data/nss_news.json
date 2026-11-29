@@ -333,7 +333,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/139-malaysian-companies-to-benefit-from-mida-and-infineons-vendor-development-programme-creating-a-more-resilient-semiconductor-ecosystem-in-malaysia/",
     "entity_linked": "Infineon Technologies AG",
-    "facility_slug": null
+    "facility_slug": "infineon-technologies-kulim-fab1-2"
   },
   {
     "id": "https://www.mida.gov.my/media-release/setting-the-stage-gds-summit-showcases-data-centre-supply-chain-ecosystem-further-strengthening-malaysias-digital-infrastructure/",
@@ -368,8 +368,8 @@
     "summary": "Kulim, 8 August 2024 – Recognising the rapid growth of power semiconductors driven by decarbonisation, particularly those based on wide bandgap materials, Infineon Technologies AG (FSE: IFX / OTCQX: IFNNY) (“Infineon”), a leader in Power Systems and IoT, is taking a significant step to shape the industry by expanding…",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/infineons-e7-billion-worlds-largest-resource-efficient-200mm-sic-power-fab-in-kulim-to-create-1500-high-value-jobs/",
-    "entity_linked": "Infineon Technologies AG",
-    "facility_slug": null
+    "entity_linked": "Infineon Technologies Kulim (Fab 3 SiC/GaN Mega Fab)",
+    "facility_slug": "infineon-technologies-kulim-fab3"
   },
   {
     "id": "https://www.mida.gov.my/media-release/melexis-opens-its-largest-wafer-testing-site-worldwide-in-malaysia-marking-strategic-expansion/",
@@ -476,8 +476,8 @@
     "summary": "KUALA LUMPUR, 3 August 2023 – Recognising decarbonisation greatly fuels the rapid growth of power semiconductors, in particular those based on wide bandgap materials, Infineon Technologies AG (FSE: IFX / OTCQX: IFNNY) (“Infineon”), a leader in Power Systems, is now taking a further step to shape the industry by…",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/infineon-to-build-the-worlds-largest-200mm-sic-power-fab-in-kulim-malaysia/",
-    "entity_linked": "Infineon Technologies AG",
-    "facility_slug": null
+    "entity_linked": "Infineon Technologies Kulim (Fab 3 SiC/GaN Mega Fab)",
+    "facility_slug": "infineon-technologies-kulim-fab3"
   },
   {
     "id": "https://www.mida.gov.my/media-release/texas-instruments-to-expand-manufacturing-operations-in-malaysia/",
@@ -488,8 +488,8 @@
     "summary": "Investments in assembly and test operations further extend the company’s cost advantage and provide greater control of supply chain Melaka, Kuala Lumpur, 13th June 2023 – Texas Instruments Incorporated (TI) (Nasdaq: TXN), today announced plans to expand its internal manufacturing footprint in Malaysia with two new…",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/texas-instruments-to-expand-manufacturing-operations-in-malaysia/",
-    "entity_linked": "Texas Instruments Inc.",
-    "facility_slug": null
+    "entity_linked": "Texas Instruments Kuala Lumpur (Ampang)",
+    "facility_slug": "texas-instruments-kuala-lumpur"
   },
   {
     "id": "https://www.mida.gov.my/media-release/semicon-sea-2023-showcases-cxo-summit-and-engaging-forums-on-smart-mobility-and-sustainability/",
@@ -717,7 +717,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/jabil-penang-expands-automation-and-digitalisation-capabilities-through-a-first-of-its-kind-workshop/",
     "entity_linked": "Jabil Inc.",
-    "facility_slug": null
+    "facility_slug": "jabil-circuit-batu-kawan"
   },
   {
     "id": "https://www.mida.gov.my/media-release/infineon-lays-a-momentous-foundation-of-the-new-state-of-the-art-wafer-fab-module-in-kulim/",
@@ -729,7 +729,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/infineon-lays-a-momentous-foundation-of-the-new-state-of-the-art-wafer-fab-module-in-kulim/",
     "entity_linked": "Infineon Technologies AG",
-    "facility_slug": null
+    "facility_slug": "infineon-technologies-kulim-fab1-2"
   },
   {
     "id": "https://www.mida.gov.my/media-release/mida-mpc-intel-malaysias-collaborative-artificial-intelligence-for-smes-ai4s-programme-proves-ai-application-is-relevant-for-smes/",
@@ -741,7 +741,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/mida-mpc-intel-malaysias-collaborative-artificial-intelligence-for-smes-ai4s-programme-proves-ai-application-is-relevant-for-smes/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/tf-amd-expands-its-presence-in-malaysia-with-new-manufacturing-site/",
@@ -813,7 +813,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/mida-mpc-and-intel-taking-ai-innovation-to-the-next-level-for-education-institutions/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/micron-invests-rm1-million-to-support-research-at-local-universities/",
@@ -825,7 +825,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/micron-invests-rm1-million-to-support-research-at-local-universities/",
     "entity_linked": "Micron Technology Inc.",
-    "facility_slug": null
+    "facility_slug": "micron-memory-malaysia"
   },
   {
     "id": "https://www.mida.gov.my/media-release/sustio-simmtechs-first-large-scale-factory-in-southeast-asias-construction-goes-full-steam-ahead-in-penang/",
@@ -873,7 +873,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/intel-artificial-intelligence-for-universities-ai4u-programme-empowers-tertiary-students-with-future-ready-ai-capabilities/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/ats-breaks-ground-on-high-technology-manufacturing-facility-in-kulim-hi-technology-park-malaysia/",
@@ -897,7 +897,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/the-second-virtual-artificial-intelligence-for-smes-ai4s-programme-reaffirms-intel-malaysias-support-for-domestic-players-to-adopt-ai/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/western-digital-wef-lighthouse-network/",
@@ -908,8 +908,8 @@
     "summary": "Malaysia’s First Lighthouse Spearheading the Nation’s Industry 4.0 Aspirations KUALA LUMPUR, 5 October 2021 – The World Economic Forum (WEF) has recognised and awarded the Western Digital factory at Batu Kawan, Penang, Malaysia as the latest entrant to its Global Lighthouse Network (GLN) .",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/western-digital-wef-lighthouse-network/",
-    "entity_linked": "Western Digital Corp",
-    "facility_slug": null
+    "entity_linked": "Western Digital (SanDisk) Penang",
+    "facility_slug": "western-digital-sandisk-penang"
   },
   {
     "id": "https://www.mida.gov.my/media-release/malaysia-remains-an-attractive-location-for-semiconductor-and-ee-companies/",
@@ -981,7 +981,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/mida-and-intel-malaysia-continue-initiative-in-driving-malaysia-towards-industry-4-0/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/driving-local-ee-industry-via-semicon-southeast-asia-2019/",
@@ -1005,7 +1005,7 @@
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/mida-intel-organise-iot-malaysia-2019/",
     "entity_linked": "Intel Corporation",
-    "facility_slug": null
+    "facility_slug": "intel-penang-assembly-test"
   },
   {
     "id": "https://www.mida.gov.my/media-release/keysight-opens-regulatory-testing-laboratory-in-pulau-pinang-signifies-malaysias-strong-ecosystem-for-emerging-technologies/",

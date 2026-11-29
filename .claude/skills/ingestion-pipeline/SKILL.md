@@ -1,6 +1,6 @@
 ---
 name: ingestion-pipeline
-description: Run, debug or modify the NSS news ingestion pipeline (agents/automated_pipeline.py + agents/nss_pipeline/) and its weekly GitHub Actions cron. Use for anything about the MIDA/Serper news sources, gazetteer matching, NSS-target classification, the Ollama/Claude audit step, Nominatim geocoding or nss_news_updates ingestion.
+description: Run, debug or modify the NSS news ingestion pipeline (agents/automated_pipeline.py + agents/nss_pipeline/) and its 6-hourly GitHub Actions cron. Use for anything about the MIDA/Serper news sources, gazetteer matching, NSS-target classification, the Ollama/Claude audit step, Nominatim geocoding or nss_news_updates ingestion.
 ---
 
 # Ingestion pipeline
@@ -14,7 +14,7 @@ Entry point `agents/automated_pipeline.py`; modules in `agents/nss_pipeline/`. W
 | --- | --- |
 | `config/news-sources.json` | **Source list** (id, name, kind `mida`/`rss`, url, `official`). Shared with the web app, which shows only these hosts. Add a feed here and nothing else is needed. |
 | `nss_pipeline/sources.py` | `list_mida_releases` (scrapes `div.container.news` on mida.gov.my/media-release/), `fetch_mida_body`, `fetch_rss` (ElementTree, regex fallback for malformed feeds; headline + ≤400-char summary only), optional `search_serper`, `canonical_url` |
-| `nss_pipeline/gazetteer.py` | `Gazetteer` (aliases: multi-word phrase = case-insensitive; single leading word must appear Capitalised; acronym must appear in CAPS; agency/place words are blocklisted; disambiguates multi-site companies by state/zone), `is_semiconductor_related` (no ambiguous tokens like ate/sic/gan, no "blue-chip"; `SiC`/`GaN`/`IC` matched case-sensitively), `mentions_malaysia`, `classify_nss_target` |
+| `nss_pipeline/gazetteer.py` | `Gazetteer` (aliases: multi-word phrase = case-insensitive; single leading word must appear Capitalised; acronym must appear in CAPS; agency/place words are blocklisted; disambiguates multi-site companies by state/zone, then by words unique to one site's name/zone ("SiC" → Kulim Fab 3), then — only when the company is in the **headline**, the alias is in every site's own name and all sites share one company — falls back to the **flagship** site (largest `estimated_workforce`, ties → slug). Body-only and parent-only matches ("Hong Leong" Bank ≠ Carsem) stay unlinked when ambiguous), `is_semiconductor_related` (no ambiguous tokens like ate/sic/gan, no "blue-chip"; `SiC`/`GaN`/`IC` matched case-sensitively), `mentions_malaysia`, `classify_nss_target` |
 | `nss_pipeline/auditors.py` | `OllamaAuditor` (`/api/chat`, `format`=pydantic JSON schema, temp 0), `ClaudeAuditor` (lazy `anthropic` import, `messages.parse`), `select_auditor` |
 | `nss_pipeline/schema.py` | `SemiconductorEntityAudit`, `AUDIT_SYSTEM_PROMPT`, `NewsItem` |
 
@@ -23,7 +23,7 @@ Entry point `agents/automated_pipeline.py`; modules in `agents/nss_pipeline/`. W
 2. Collect up to `--limit` (default 30) new articles, RSS first (freshest) then MIDA. Relevance prefilter: **official** sources (MIDA, InvestPenang) need a gazetteer match or semiconductor keywords; **press/global** feeds also need a Malaysia mention. Failures go into the seen cache. MIDA bodies are fetched only after the title passes.
 3. Classify `GENERAL` items into one of the 5 NSS targets. Drop items that are neither semiconductor-related nor matched.
 4. If an LLM auditor is active: an audit naming an existing facility (checked via the gazetteer) just links to it. New entities go to `agents/output/new_facility_candidates.json` (`--new-facilities review`, the default), get geocoded and upserted (`insert`), or are ignored (`skip`).
-5. Upsert the news row (`facility_slug` set only when the site is unambiguous).
+5. Upsert the news row (`facility_slug` = the resolved site, or the flagship for headline company-level news; null when unclear).
 
 ## Run
 ```bash
@@ -51,3 +51,4 @@ Env: Supabase URL + service-role key (not needed for a dry run), `AUDIT_PROVIDER
 - 2026-11-29: Added free RSS sources (InvestPenang, Malay Mail, FMT, Business Today, The Sun, Digital News Asia, EE Times Asia) via `config/news-sources.json`; The Star, NST, Bernama and MSIA feeds were blocked or broken and are left out. Tightened relevance (Malaysia requirement for press feeds, case-aware gazetteer aliases, safer keyword list). Writes `data/agent_status.json` after each local run.
 - 2026-11-29: Matching is now title-first (`Gazetteer.match_article`): the headline company wins over partners named in the body. That fixed a Ferrotec article linked to Applied Materials. RSS cleanup strips `[Press Release]` prefixes and "The post … appeared first on …" boilerplate; summaries are ≤320 chars cut at a sentence. `--relink` re-matches and cleans all stored news (run it after changing facilities or matching rules).
 - 2026-11-29: `ingestion-cron.yml` is now the production agent: every 6 h (`17 */6 * * *`), `DATA_BACKEND=local`, commits data + `agents/.cache/seen_urls.json` back to the branch (needs `permissions: contents: write`). Each push redeploys Vercel. `ci.yml` ignores data-only pushes. These files are no longer gitignored.
+- 2026-11-29: Gazetteer links multi-site company news: site-word tie-break, then headline-only flagship fallback (`Facility.estimated_workforce`, read by both stores). `--relink` took linked news from 32 to 46 of 86. After changing matching, run `venv/bin/python agents/automated_pipeline.py --relink` and diff `facility_slug` changes before committing.
