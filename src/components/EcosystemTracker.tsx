@@ -58,9 +58,18 @@ interface EcosystemTrackerProps {
 
 /** Legacy deep link: /?facility=<slug> (still honoured, rewritten to /facility/<slug>). */
 const FACILITY_PARAM = 'facility';
+/** Region mode: Malaysia only (default) or Malaysia + Singapore. `?sg=1` in the URL, remembered per browser. */
+const REGION_PARAM = 'sg';
+const REGION_KEY = 'region';
 
 export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated, initialSlug = null, nssTargets }: EcosystemTrackerProps) {
-  const facilities = initialFacilities;
+  // Opening a Singapore site's page switches the mode on.
+  const [includeSG, setIncludeSG] = useState(() => initialFacilities.some((f) => f.slug === initialSlug && f.country === 'SG'));
+  const facilities = useMemo(
+    () => (includeSG ? initialFacilities : initialFacilities.filter((f) => f.country === 'MY')),
+    [initialFacilities, includeSG],
+  );
+  const sgCount = useMemo(() => initialFacilities.filter((f) => f.country === 'SG').length, [initialFacilities]);
   const [filters, setFilters] = useState<FacilityFilters>(EMPTY_FILTERS);
   // Server-rendered with the facility open, so its drawer is in the static HTML.
   const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug);
@@ -96,12 +105,50 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
     [],
   );
 
-  // Deep link: /facility/<slug> (or legacy /?facility=<slug>) flies to that facility on load.
+  // Restore the region mode from the URL (?sg=1) or this browser's last choice.
   useEffect(() => {
-    const slug = initialSlug ?? new URLSearchParams(window.location.search).get(FACILITY_PARAM);
-    // Syncing from an external system (the URL) after hydration; runs once per dataset.
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(REGION_KEY);
+    } catch {
+      /* storage unavailable */
+    }
+    const fromUrl = new URLSearchParams(window.location.search).get(REGION_PARAM) === '1';
+    const legacy = new URLSearchParams(window.location.search).get(FACILITY_PARAM);
+    const legacyIsSG = initialFacilities.some((f) => f.slug === legacy && f.country === 'SG');
+    // Syncing from external systems (URL, storage) after hydration.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (slug && bySlug.has(slug)) selectFacility(slug, { fly: true });
+    if (fromUrl || saved === 'my-sg' || legacyIsSG) setIncludeSG(true);
+  }, [initialFacilities]);
+
+  const toggleRegion = useCallback(() => {
+    const next = !includeSG;
+    setIncludeSG(next);
+    try {
+      localStorage.setItem(REGION_KEY, next ? 'my-sg' : 'my');
+    } catch {
+      /* storage unavailable */
+    }
+    const url = new URL(window.location.href);
+    if (next) url.searchParams.set(REGION_PARAM, '1');
+    else url.searchParams.delete(REGION_PARAM);
+    window.history.replaceState(null, '', url);
+    if (!next) {
+      setFilters((f) => ({ ...f, states: f.states.filter((st) => st !== 'Singapore') }));
+      if (selectedSlug && initialFacilities.find((f) => f.slug === selectedSlug)?.country === 'SG') selectFacility(null);
+    }
+  }, [includeSG, selectedSlug, initialFacilities, selectFacility]);
+
+  // Deep link: /facility/<slug> (or legacy /?facility=<slug>) flies to that facility once on load.
+  const deepLinked = useRef(false);
+  useEffect(() => {
+    if (deepLinked.current) return;
+    const slug = initialSlug ?? new URLSearchParams(window.location.search).get(FACILITY_PARAM);
+    if (!slug || !bySlug.has(slug)) return;
+    deepLinked.current = true;
+    // Syncing from an external system (the URL) after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    selectFacility(slug, { fly: true });
   }, [bySlug, selectFacility, initialSlug]);
 
   // Global keyboard shortcuts: "/" focuses search, Esc closes the top-most overlay.
@@ -162,6 +209,9 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
           lastUpdated={lastUpdated}
           theme={theme}
           onToggleTheme={toggleTheme}
+          includeSG={includeSG}
+          sgCount={sgCount}
+          onToggleRegion={toggleRegion}
         />
 
         <div className="flex min-h-0 flex-1 items-start gap-3">

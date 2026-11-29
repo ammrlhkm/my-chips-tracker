@@ -16,10 +16,15 @@ export type IndustrySegment = (typeof INDUSTRY_SEGMENTS)[number];
 export const COMPANY_OWNERSHIPS = ['LOCAL_MNC', 'LOCAL_SME_STARTUP', 'FOREIGN_MNC'] as const;
 export type CompanyOwnership = (typeof COMPANY_OWNERSHIPS)[number];
 
+/** Countries on the map. Malaysia is the tracker's focus; Singapore sites appear in "MY + SG" mode. */
+export const COUNTRIES = ['MY', 'SG'] as const;
+export type Country = (typeof COUNTRIES)[number];
+
 export interface SemiconductorFacility {
   id: string;
   name: string;
   slug: string;
+  country: Country;
   parent_company?: string;
   ownership_type: CompanyOwnership;
   segment: IndustrySegment;

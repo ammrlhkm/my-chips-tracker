@@ -11,6 +11,7 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 
 - `segment` ∈ `IC_DESIGN | WAFER_FAB | OSAT_ATP | ATE_EQUIPMENT | MATERIALS_CHEMICALS | R_AND_D_ACADEMIA | DATA_CENTER_AI`
 - `ownership_type` ∈ `LOCAL_MNC | LOCAL_SME_STARTUP | FOREIGN_MNC`
+- `country`: `MY` (default) or `SG`. Singapore sites use `state: "Singapore"` and only show in the map's MY + SG mode.
 - `state`: use the canonical names already in the data (`Penang`, `Kedah`, `Selangor`, `Kuala Lumpur`, `Johor`, `Melaka`, `Negeri Sembilan`, `Perak`, `Sarawak`, `Sabah`, `Kelantan`). The sidebar's state list is derived from the data, so a typo creates a new filter entry.
 
 ## Rules
@@ -39,3 +40,4 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - 2026-11-29: Discovery loop for missing companies: visitor suggestions arrive as GitHub issues (label `company-suggestion`, form `.github/ISSUE_TEMPLATE/suggest-company.yml`); `missing-companies.yml` opens a weekly issue (label `missing-company`) from `agents/scripts/missing_companies_report.py` (unlinked news of the last N days + optionally MSIA/CREST members not on the map from `config/industry-directories.json`; `not_same_company` lists known false matches). Treat both as leads: verify an address on the company's own site or a release before adding. Added 5 MSIA charter members from their own locations pages (`seed_directory_companies_2026_11.py`: Lam Research, Indium, Celestica Johor, Plexus, Tokyo Electron). Directory names need case-insensitive matching (`gaz.match(name) or gaz.match(name.upper())`): acronym aliases like BESI otherwise miss "Besi".
 - 2026-11-29: Removed `IC_DESIGN` from 12 facilities' capabilities and lowercased `ASIC`/`RTL-verification`/`DFI`; added the capability rule above and normalisers in the site and pipeline.
 - 2026-11-29: Supabase backend, replay rebuild and the Supabase-era one-off scripts deleted (they live in git history). JSON + idempotent scripts is the only path.
+- 2026-11-29: Added `country` (`MY` | `SG`, default `MY`) to every row and 10 Singapore sites via `seed_singapore_sites_2026_11.py` (GlobalFoundries, Micron, Siltronic, UTAC x2, STATS ChipPAC, ASMPT, AEM, MediaTek, A*STAR IME), each from the company's own page. Singapore rows: `state: "Singapore"`, ownership relative to Singapore (SG-headquartered = local). `row()` in `seed_news_companies_2026_11.py` takes `country` and checks the matching bbox. Not mapped (blocked/unpublished): UMC, SSMC, VSMC, ST, AMAT, KLA, K&S, Infineon, Broadcom, Equinix, Digital Realty, Soitec.

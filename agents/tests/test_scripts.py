@@ -42,5 +42,23 @@ class EntityLabelTest(unittest.TestCase):
         self.assertEqual(entity_for(None), (None, FALLBACK_ENTITY))
 
 
+class CountryScopeTest(unittest.TestCase):
+    def test_news_gazetteer_is_malaysia_only(self):
+        import json
+        import tempfile
+
+        sys.path.insert(0, str(AGENTS))
+        from automated_pipeline import LocalStore
+
+        with tempfile.TemporaryDirectory() as tmp:
+            rows = [{"slug": "micron-penang", "country": "MY", "name": "Micron Penang", "state": "Penang"},
+                    {"slug": "micron-sg", "country": "SG", "name": "Micron Singapore", "state": "Singapore"},
+                    {"slug": "legacy-row", "name": "Old Row", "state": "Kedah"}]  # no country = Malaysia
+            Path(tmp, "facilities.json").write_text(json.dumps(rows))
+            Path(tmp, "nss_news.json").write_text("[]")
+            slugs = {f.slug for f in LocalStore(Path(tmp), dry_run=True).facilities()}
+        self.assertEqual(slugs, {"micron-penang", "legacy-row"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,28 @@ interface AppHeaderProps {
   lastUpdated: string | null;
   theme: Theme;
   onToggleTheme: () => void;
+  /** Region mode: Malaysia only, or Malaysia + Singapore. */
+  includeSG: boolean;
+  sgCount: number;
+  onToggleRegion: () => void;
+}
+
+/** Two-segment switch: "MY" (Malaysia only) | "+SG" (add Singapore sites). */
+function RegionToggle({ includeSG, sgCount, onToggle }: { includeSG: boolean; sgCount: number; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={includeSG}
+      onClick={onToggle}
+      title={includeSG ? 'Showing Malaysia + Singapore. Click for Malaysia only.' : `Malaysia only. Click to add ${sgCount} Singapore sites.`}
+      aria-label="Include Singapore sites"
+      className="flex h-9 shrink-0 items-center rounded-xl border border-line p-0.5 text-[11px] font-semibold sm:text-xs"
+    >
+      <span className="rounded-lg bg-accent px-1.5 py-1 text-accent-fg sm:px-2">MY</span>
+      <span className={includeSG ? 'rounded-lg bg-accent px-1.5 py-1 text-accent-fg sm:px-2' : 'px-1.5 py-1 text-subtle sm:px-2'}>+SG</span>
+    </button>
+  );
 }
 
 interface StatProps {
@@ -78,6 +100,9 @@ export default function AppHeader({
   lastUpdated,
   theme,
   onToggleTheme,
+  includeSG,
+  sgCount,
+  onToggleRegion,
 }: AppHeaderProps) {
   return (
     <header className="glass pointer-events-auto flex flex-col gap-2 rounded-2xl px-3 py-2.5 sm:px-4">
@@ -91,7 +116,8 @@ export default function AppHeader({
             <h1 className="truncate text-[15px] font-semibold tracking-tight sm:text-lg">
               <span className="sm:hidden">MY Chips Tracker</span>
               <span className="hidden sm:inline">
-                Malaysia <span className="bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent">Semiconductor</span> Ecosystem
+                {includeSG ? 'Malaysia & Singapore' : 'Malaysia'}{' '}
+                <span className="bg-gradient-to-r from-accent to-orange-500 bg-clip-text text-transparent">Semiconductor</span> Ecosystem
               </span>
             </h1>
             <p className="hidden truncate text-xs text-muted md:block">
@@ -101,6 +127,7 @@ export default function AppHeader({
         </div>
 
         <div className="flex shrink-0 items-center gap-0.5">
+          <RegionToggle includeSG={includeSG} sgCount={sgCount} onToggle={onToggleRegion} />
           <Link
             href="/careers"
             title="Career roadmap and salaries"
@@ -138,7 +165,7 @@ export default function AppHeader({
         <Stat label="facilities" value={summary.total} hint={summary.total !== totalFacilities ? `/ ${totalFacilities}` : undefined} />
         <Stat label="NSS champions" value={summary.nssChampions} />
         <Stat label="local-owned" value={summary.localShare} format={(n) => `${n}%`} />
-        <Stat label="states" value={summary.states} />
+        <Stat label={includeSG ? "states + SG" : "states"} value={summary.states} />
         {summary.workforce > 0 && <Stat label="jobs (est.)" value={summary.workforce} format={(n) => compact.format(n)} />}
         {lastUpdated && (
           <span className="ml-auto hidden shrink-0 items-center gap-1.5 pl-2 text-[11px] text-subtle lg:flex" title={`Last agent run: ${new Date(lastUpdated).toLocaleString()}`}>

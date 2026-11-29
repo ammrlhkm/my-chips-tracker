@@ -58,7 +58,7 @@ export default async function FacilityPage({ params }: Props) {
     name: f.name,
     description: f.description,
     url: `${SITE_URL}${facilityPath(f.slug)}`,
-    address: { '@type': 'PostalAddress', streetAddress: f.address, addressRegion: f.state, addressCountry: 'MY' },
+    address: { '@type': 'PostalAddress', streetAddress: f.address, addressRegion: f.state, addressCountry: f.country },
     geo: { '@type': 'GeoCoordinates', latitude: f.latitude, longitude: f.longitude },
     ...(f.website_url ? { sameAs: [f.website_url] } : {}),
   };

@@ -20,7 +20,8 @@ export const metadata: Metadata = {
 
 export default async function CareersPage() {
   const result = await loadFacilities();
-  const facilities = result.ok ? result.data : [];
+  // Malaysia only: the roadmap, salaries and jobs are Malaysian.
+  const facilities = (result.ok ? result.data : []).filter((f) => f.country === 'MY');
   const countBySegment = facilities.reduce<Record<string, number>>((m, f) => ({ ...m, [f.segment]: (m[f.segment] ?? 0) + 1 }), {});
   // Company website domain → segments of its mapped sites, so openings can be matched to a track.
   const segmentsByDomain: Record<string, string[]> = {};

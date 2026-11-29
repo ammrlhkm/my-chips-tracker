@@ -76,10 +76,14 @@ SITES = [
 
 def row(site: dict) -> dict:
     lat, lng = site["latitude"], site["longitude"]
-    assert 99.6 <= lng <= 119.3 and 0.8 <= lat <= 7.5, site["slug"]
+    country = site.get("country", "MY")
+    if country == "SG":
+        assert 103.6 <= lng <= 104.1 and 1.15 <= lat <= 1.48, site["slug"]
+    else:
+        assert 99.6 <= lng <= 119.3 and 0.8 <= lat <= 7.5, site["slug"]
     return {
         "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"my-chips-tracker:{site['slug']}")),
-        "slug": site["slug"], "name": site["name"], "parent_company": site["parent_company"],
+        "slug": site["slug"], "country": country, "name": site["name"], "parent_company": site["parent_company"],
         "ownership_type": site["ownership_type"], "segment": site["segment"], "address": site["address"],
         "state": site["state"], "industrial_zone": site["industrial_zone"], "description": site["description"],
         "website_url": site.get("website_url"),

@@ -221,7 +221,9 @@ class LocalStore:
         return [
             Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
                      r.get("industrial_zone") or "", int(r.get("estimated_workforce") or 0))
-            for r in self._facilities if r.get("slug")
+            # Malaysia only: the news sources and NSS are Malaysian, so Singapore sites
+            # (country "SG", shown in the map's MY + SG mode) must never receive links.
+            for r in self._facilities if r.get("slug") and r.get("country", "MY") == "MY"
         ]
 
     def upsert_news(self, row: dict) -> bool:

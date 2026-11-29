@@ -66,7 +66,7 @@ agents/tests/                  matcher regression tests (stdlib unittest; run in
 
 ## Data conventions
 
-- `data/facilities.json`: one row per site, unique kebab-case `slug`; `segment` / `ownership_type` values mirror `src/lib/types.ts`.
+- `data/facilities.json`: one row per site, unique kebab-case `slug`, `country` `MY` | `SG` (Singapore sites appear only in the header's MY + SG mode; news/NSS/jobs/careers stay Malaysian); `segment` / `ownership_type` values mirror `src/lib/types.ts`.
 - `data/nss_news.json`: written only by the news agent (unique `source_url`). `data/nss_curated.json`: hand-picked NSS releases, rebuilt from MIDA by `agents/scripts/fix_curated_nss_feed.py`.
 - Every fact needs a source; never estimate NSS progress (see the `nss-tracker` skill).
 

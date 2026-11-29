@@ -110,6 +110,7 @@ export function normalizeFacilityRow(row: Raw): SemiconductorFacility | null {
     id: str(row.id) ?? slug,
     name,
     slug,
+    country: (row.country === 'SG' ? 'SG' : 'MY') as SemiconductorFacility['country'],
     parent_company: str(row.parent_company),
     ownership_type: asOwnership(row.ownership_type ?? row.company_ownership),
     segment: asSegment(row.segment ?? row.industry_segment),

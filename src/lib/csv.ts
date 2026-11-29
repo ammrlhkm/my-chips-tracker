@@ -9,6 +9,7 @@ const COLUMNS: [header: string, get: (f: SemiconductorFacility) => unknown][] = 
   ['Segment', (f) => f.segment],
   ['Ownership Type', (f) => f.ownership_type],
   ['State', (f) => f.state],
+  ['Country', (f) => (f.country === 'SG' ? 'Singapore' : 'Malaysia')],
   ['Industrial Zone', (f) => f.industrial_zone],
   ['Address', (f) => f.address],
   ['Latitude', (f) => f.latitude],

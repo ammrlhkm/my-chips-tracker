@@ -48,7 +48,7 @@ def load_gazetteer() -> Gazetteer:
     return Gazetteer([
         Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
                  r.get("industrial_zone") or "", int(r.get("estimated_workforce") or 0))
-        for r in rows if r.get("slug")
+        for r in rows if r.get("slug")  # all countries: a company mapped in Singapore isn't "missing"
     ])
 
 
