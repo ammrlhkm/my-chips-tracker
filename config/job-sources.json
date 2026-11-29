@@ -179,11 +179,11 @@
       "careers_url": "https://infinecs.com/career/"
     },
     "infineon": {
-      "name": "Infineon Technologies AG",
+      "name": "Infineon Technologies",
       "domains": [
         "infineon.com"
       ],
-      "careers_url": "https://www.infineon.com/careers"
+      "careers_url": "https://jobs.infineon.com/careers?location=malaysia&sort_by=distance"
     },
     "jabil": {
       "name": "Jabil Inc.",
@@ -463,6 +463,68 @@
         "xfab.com"
       ],
       "careers_url": "https://www.xfabulous.com/"
+    },
+    "intel": {
+      "name": "Intel Corporation",
+      "domains": [
+        "intel.com"
+      ],
+      "careers_url": "https://intel.wd1.myworkdayjobs.com/External?locations=1e4a4eb3adf1016620eafb74bf81d9cd&locations=1e4a4eb3adf101740c9ff674bf81d4cd",
+      "ats": {
+        "type": "workday",
+        "tenant": "intel",
+        "wd": "wd1",
+        "site": "External",
+        "facets": {
+          "locations": [
+            "1e4a4eb3adf1016620eafb74bf81d9cd",
+            "1e4a4eb3adf101740c9ff674bf81d4cd"
+          ]
+        }
+      }
+    },
+    "analog": {
+      "name": "Analog Devices, Inc.",
+      "domains": [
+        "analog.com"
+      ],
+      "careers_url": "https://analogdevices.wd1.myworkdayjobs.com/External?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
+      "ats": {
+        "type": "workday",
+        "tenant": "analogdevices",
+        "wd": "wd1",
+        "site": "External",
+        "facets": {
+          "locationCountry": [
+            "972dc4ba8d454bc0b893ff84b1529077"
+          ]
+        }
+      }
+    },
+    "nxp": {
+      "name": "NXP Semiconductors",
+      "domains": [
+        "nxp.com"
+      ],
+      "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
+      "ats": {
+        "type": "workday",
+        "host": "nxp.myworkdayjobs.com",
+        "tenant": "nxp",
+        "site": "careers",
+        "facets": {
+          "locations": [
+            "3db468d56aa610d69085cb272b74495a"
+          ]
+        }
+      }
+    },
+    "st": {
+      "name": "STMicroelectronics",
+      "domains": [
+        "st.com"
+      ],
+      "careers_url": "https://stmicroelectronics.eightfold.ai/careers"
     }
   }
 }

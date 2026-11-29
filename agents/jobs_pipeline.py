@@ -93,13 +93,17 @@ def workday_date(text: str | None) -> str | None:
 # --- ATS readers: each returns (jobs, total_in_malaysia) ----------------------
 
 def workday(s: requests.Session, ats: dict) -> tuple[list[dict], int]:
-    host = f"https://{ats['tenant']}.{ats['wd']}.myworkdayjobs.com"
+    """Workday public job search. With `facets` (Workday's own location IDs for Malaysia, taken from
+    the company's careers URL) every result is Malaysian, including "2 Locations" postings; without
+    them, search "Malaysia" and keep postings whose location text is Malaysian."""
+    host = f"https://{ats.get('host') or f'{ats['tenant']}.{ats['wd']}.myworkdayjobs.com'}"
     api = f"{host}/wday/cxs/{ats['tenant']}/{ats['site']}/jobs"
+    facets = ats.get("facets") or {}
     jobs: list[dict] = []
     offset, total = 0, None
     while total is None or offset < min(total, 400):
-        res = s.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": "Malaysia"},
-                     timeout=TIMEOUT)
+        res = s.post(api, json={"appliedFacets": facets, "limit": 20, "offset": offset,
+                                "searchText": "" if facets else "Malaysia"}, timeout=TIMEOUT)
         res.raise_for_status()
         body = res.json()
         total = body.get("total", 0) if total is None else total
@@ -108,13 +112,13 @@ def workday(s: requests.Session, ats: dict) -> tuple[list[dict], int]:
             break
         for p in page:
             loc = p.get("locationsText") or ""
-            if in_malaysia(loc):
-                jobs.append({"title": p.get("title", "").strip(), "location": loc,
+            if facets or in_malaysia(loc):
+                jobs.append({"title": p.get("title", "").strip(), "location": loc if in_malaysia(loc) else f"{loc} (incl. Malaysia)",
                              "posted": workday_date(p.get("postedOn")),
                              "url": f"{host}/{ats['site']}{p.get('externalPath', '')}"})
         offset += 20
         time.sleep(0.5)
-    return jobs, len(jobs)
+    return jobs, max(len(jobs), total or 0) if facets else len(jobs)
 
 
 def greenhouse(s: requests.Session, ats: dict) -> tuple[list[dict], int]:

@@ -12,9 +12,10 @@ description: Careers links and Malaysian job openings of mapped companies (agent
 4. Site: `GET /api/jobs` (static) → `fetchJobs()` in `src/lib/jobs.ts` (one cached fetch). `FacilityJobs` (drawer "Careers" section: up to 5 openings, local ones first, link to careers page) and `JobsFeed` (sidebar Jobs tab, search, company → flies to the nearest site). Jobs are NOT in the static HTML (too big for 118 pages).
 
 ## Coverage (2026-11-29)
-- 57 companies have a careers link; 12 have a readable board: Workday (NTT, Flex, Jabil, Tokyo Electron, Vishay, Wolfspeed), SmartRecruiters (Western Digital, Renesas), Oracle Recruiting Cloud (Texas Instruments, onsemi, Cohu, First Solar).
-- Not readable, careers link only: Eightfold (Lam, Micron, Plexus) answers 403 to automated clients; iCIMS (AMD, Keysight) and SuccessFactors (AT&S, Heraeus) have no simple public feed.
-- Not discovered (site blocks automated visits): Intel, Analog Devices, Applied Materials, NXP, ST, Infineon, Nexperia, Melexis, Altera. Add their careers URL by hand only after confirming it on their own site in a browser.
+- 61 companies have a careers link; 15 have a readable board: Workday (Intel, Analog Devices, NXP, NTT, Flex, Jabil, Tokyo Electron, Vishay, Wolfspeed), SmartRecruiters (Western Digital, Renesas), Oracle Recruiting Cloud (Texas Instruments, onsemi, Cohu, First Solar).
+- Careers link only: Eightfold (Lam, Micron, Plexus, ST, Infineon at jobs.infineon.com) answers 403/404 to automated clients; iCIMS (AMD, Keysight) and SuccessFactors (AT&S, Heraeus) have no simple public feed.
+- Intel / ADI / NXP careers URLs were supplied by the user (their sites block automated visits). Still missing: Applied Materials, Nexperia, Melexis, Altera.
+- Workday entries may set `host` (e.g. NXP is `nxp.myworkdayjobs.com`, no `wdN`) and `facets` (Workday location IDs from the company's own careers URL, e.g. `locations` / `locationCountry`). With facets every result is Malaysian, so multi-location postings ("2 Locations") are kept and labelled "(incl. Malaysia)".
 
 ## Rules
 - Only public feeds the company's own careers page uses; store title/location/date/link, never descriptions. Low volume (once a day).
@@ -27,3 +28,4 @@ description: Careers links and Malaysian job openings of mapped companies (agent
 ## Changelog
 - 2026-11-29: Created: careers discovery script, job sources config, daily jobs agent + workflow, drawer Careers section and sidebar Jobs tab.
 - 2026-11-29: Added Oracle reader, 429 back-off, Workday relative dates, newest-first sorting; tests in `agents/tests/test_jobs.py`. First run: 479 openings from 10 boards.
+- 2026-11-29: Added Intel (Penang+Kulim facets), Analog Devices (country facet), NXP (custom host) from user-supplied careers URLs; ST and Infineon as careers links (Eightfold). Workday reader gained `host`/`facets`. 689 openings after the run.
