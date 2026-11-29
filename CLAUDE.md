@@ -43,7 +43,8 @@ or say explicitly why no skill needed changing.
 - **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
 
 ```
-src/app/page.tsx               server component, ISR 5 min → loadFacilities()
+src/app/page.tsx               server component, fully static → loadFacilities()
+src/app/facility/[slug]/       static page + OG card per facility; sitemap.ts, robots.ts; src/lib/site.ts = SITE_URL
 src/app/api/facilities         GET → GeoJSON FeatureCollection
 src/app/api/nss-milestones     GET → NSSHeadlineTarget[] (baseline + live news)
 src/components/EcosystemTracker.tsx   client orchestrator (filters, selection, URL ?facility=)

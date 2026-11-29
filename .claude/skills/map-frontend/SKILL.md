@@ -6,8 +6,8 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 # Map frontend
 
 ## Data flow
-1. `src/app/page.tsx` (server, `revalidate = 300`) calls `loadFacilities()` from `src/lib/data.ts`. With `DATA_BACKEND=local` (default without Supabase) it reads `data/facilities.json`; otherwise it calls the Supabase RPC `get_facilities_geojson`. Both go through `normalizeFacilityRow` (`src/lib/facilities.ts`).
-2. `EcosystemTracker` (client) owns all state: `filters`, `selectedSlug`, `flyTo`, modal/sidebar open flags, lazily fetched NSS targets. Selection syncs to `?facility=<slug>` (deep links).
+1. `src/app/page.tsx` (server, **fully static**, no `revalidate`: data changes only via a commit, which rebuilds) calls `loadFacilities()` from `src/lib/data.ts`. With `DATA_BACKEND=local` (default without Supabase) it reads `data/facilities.json`; otherwise it calls the Supabase RPC `get_facilities_geojson`. Both go through `normalizeFacilityRow` (`src/lib/facilities.ts`).
+2. `EcosystemTracker` (client) owns all state: `filters`, `selectedSlug`, `flyTo`, modal/sidebar open flags, lazily fetched NSS targets. Selection syncs the address bar to `/facility/<slug>` (closing → `/`) via `history.replaceState`. The legacy `/?facility=<slug>` still opens and is rewritten. Prop `initialSlug` pre-selects a facility so its drawer is in the static HTML.
 3. Filtering is pure: `applyFilters(facilities, filters, ignore?)` in `src/lib/filters.ts`. Empty arrays mean "no restriction". Facet counts use `ignore` to exclude their own dimension.
 4. `MapView` receives the already-filtered list and calls `setData(toFeatureCollection(...))`. It never fetches.
 
@@ -15,6 +15,10 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 | File | Role |
 | --- | --- |
 | `components/map/MapView.tsx` | **All** Mapbox code: init, layers (`clusters`, `cluster-count`, `facility-selected`, `facility-points`), hover tooltip, click → `onSelect(slug)`, fly-to, fit Malaysia. Loaded via `next/dynamic` with `ssr:false`. |
+| `app/facility/[slug]/page.tsx` | One SSG page per facility (`generateStaticParams`, `dynamicParams = false`): own title/description/canonical, `Place` JSON-LD, renders `EcosystemTracker` with `initialSlug` |
+| `app/facility/[slug]/opengraph-image.tsx` | Per-facility 1200×630 social card (segment, name, zone, year/workforce/ownership, NSS badge) |
+| `app/sitemap.ts`, `app/robots.ts` | `/sitemap.xml` (home + every facility) and `/robots.txt` (all crawlable, incl. `/api/` the page fetches) |
+| `lib/site.ts` | `SITE_URL` (`NEXT_PUBLIC_SITE_URL` → `https://$VERCEL_PROJECT_PRODUCTION_URL` → localhost), `SITE_NAME`, `facilityPath()` |
 | `components/map/MapLegend.tsx` | Clickable segment legend (toggles segment filter) with counts |
 | `components/ui/AppHeader.tsx` | Title, KPI strip (`summarize()`), NSS + CSV buttons, mobile sidebar toggle |
 | `components/ui/FilterSidebar.tsx` | Search, directory list, faceted filters. Off-canvas below `lg`, collapsible at `lg` and wider |
@@ -33,6 +37,9 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - API routes return the payload or `{error}` with status 503/502/500. Types: `FacilityFeatureCollection`, `NSSHeadlineTarget[]`, `ApiError`.
 - `react-hooks/set-state-in-effect` is enforced. Only suppress it with a comment when syncing from an external system.
 
+- API routes are `dynamic = 'force-static'` (built once per deploy). If you add a live data source, switch them back to `revalidate`.
+- Vercel Analytics: `<Analytics />` from `@vercel/analytics/next` in `layout.tsx`; it only reports once Analytics is enabled in the Vercel project.
+
 ## Verify
 `npm run check` (lint + typecheck) then `npm run build`. ESLint ignores `agents/**` and `venv/**`. Without network access, the build logs a Supabase `fetch failed` and pre-renders the error state. That's expected.
 
@@ -50,5 +57,6 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - `useCountUp` animates the header KPIs (respects reduced motion).
 - Screenshot loop: `node shot.js <url> <png> [w] [h]` (Playwright in the scratchpad), with env `THEME=light`, `DISMISS=1`, `CLICK=<selector>`.
 - 2026-11-29: Redesigned to the dark glass UI with a light toggle, glowing markers, chip-bar legend, welcome card, animated KPIs and mobile header fixes. Fixed the NSS target label/percent layout.
-- 2026-11-29: Drawer header glow is an absolutely positioned radial gradient with a vertical `mask-image` fade (the old fixed-height band left a hard edge above the name). Added `src/app/opengraph-image.tsx` (1200×630 social card with live counts) plus OG/Twitter metadata; `metadataBase` comes from `NEXT_PUBLIC_SITE_URL` and must be the public URL once deployed, or LinkedIn previews break.
+- 2026-11-29: Drawer header glow is an absolutely positioned radial gradient with a vertical `mask-image` fade (the old fixed-height band left a hard edge above the name). Added `src/app/opengraph-image.tsx` (1200×630 social card with live counts) plus OG/Twitter metadata; `metadataBase` comes from `SITE_URL` (`src/lib/site.ts`); `NEXT_PUBLIC_SITE_URL` must be the public URL, or LinkedIn previews break.
 - 2026-11-29: Deployed on Vercel. `next.config.ts` uses `outputFileTracingIncludes` so `data/*.json` ships with the serverless functions (fs reads aren't traced automatically).
+- 2026-11-29: SEO/sharing: static `/facility/<slug>` pages (104) with per-facility metadata, OG card and JSON-LD; `sitemap.xml`, `robots.txt`; address bar uses `/facility/<slug>`. Site is fully static (removed ISR, API routes `force-static`). Added Vercel Analytics. Deleted unused `public/nss_handbook_cover.jpg`. Gotcha: `npm install --omit=optional` strips native binaries (lightningcss, @next/swc) and breaks the build; reinstall without it and delete `.next/cache` + `.next/build`. Playwright: `npm i playwright-core@1.49.1` in the scratchpad matches the cached chromium-1148.

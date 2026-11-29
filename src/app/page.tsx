@@ -1,9 +1,8 @@
 // src/app/page.tsx
-// Server component: loads facilities once (ISR) and hands them to the client tracker.
+// Server component: loads facilities at build time and hands them to the client tracker.
+// Fully static: data only changes when the news agent commits, which triggers a rebuild.
 import EcosystemTracker from '@/components/EcosystemTracker';
 import { loadAgentStatus, loadFacilities } from '@/lib/data';
-
-export const revalidate = 300;
 
 export default async function Home() {
   const [result, status] = await Promise.all([loadFacilities(), loadAgentStatus()]);

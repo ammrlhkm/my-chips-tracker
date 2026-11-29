@@ -5,7 +5,8 @@ import { loadFacilities } from '@/lib/data';
 import { toFeatureCollection } from '@/lib/facilities';
 import type { ApiError, FacilityFeatureCollection } from '@/lib/types';
 
-export const revalidate = 300;
+// Static: generated at build time (data changes only via a commit + redeploy).
+export const dynamic = 'force-static';
 
 export async function GET(): Promise<NextResponse<FacilityFeatureCollection | ApiError>> {
   try {
@@ -13,9 +14,7 @@ export async function GET(): Promise<NextResponse<FacilityFeatureCollection | Ap
     if (!result.ok) {
       return NextResponse.json({ error: result.error }, { status: result.status });
     }
-    return NextResponse.json(toFeatureCollection(result.data), {
-      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
-    });
+    return NextResponse.json(toFeatureCollection(result.data));
   } catch (err) {
     console.error('[GET /api/facilities]', err);
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });

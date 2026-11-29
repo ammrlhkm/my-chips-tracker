@@ -9,7 +9,6 @@ import { INDUSTRY_SEGMENTS } from '@/lib/types';
 export const alt = 'Malaysia Semiconductor Ecosystem Tracker: interactive map of the national chip value chain';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const revalidate = 3600;
 
 export default async function OpengraphImage() {
   const result = await loadFacilities();

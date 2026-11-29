@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
-// Absolute base for social preview URLs. Set NEXT_PUBLIC_SITE_URL to the public address when deployed.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   title: {
     default: 'Malaysia Semiconductor Ecosystem Tracker',
     template: '%s · MY Chips Tracker',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: 'Malaysia Semiconductor Ecosystem Tracker',
     description: "Every fab, OSAT, design house and lab on one live map, tracked against Malaysia's National Semiconductor Strategy.",
     type: 'website',
-    siteName: 'MY Chips Tracker',
+    siteName: SITE_NAME,
     locale: 'en_MY',
   },
   twitter: { card: 'summary_large_image' },
@@ -45,7 +45,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="h-full">{children}</body>
+      <body className="h-full">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -12,6 +12,7 @@ import NewsFeed from '@/components/ui/NewsFeed';
 import MapLegend from '@/components/map/MapLegend';
 import WelcomeCard from '@/components/ui/WelcomeCard';
 import { useTheme } from '@/lib/theme';
+import { facilityPath } from '@/lib/site';
 import { downloadCsv } from '@/lib/csv';
 import { applyFilters, EMPTY_FILTERS, isFiltered, summarize, toggle, type FacilityFilters } from '@/lib/filters';
 import type { IndustrySegment, NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
@@ -48,14 +49,18 @@ interface EcosystemTrackerProps {
   initialFacilities: SemiconductorFacility[];
   loadError: string | null;
   lastUpdated: string | null;
+  /** Facility to open on first render (set by /facility/[slug]). */
+  initialSlug?: string | null;
 }
 
+/** Legacy deep link: /?facility=<slug> (still honoured, rewritten to /facility/<slug>). */
 const FACILITY_PARAM = 'facility';
 
-export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated }: EcosystemTrackerProps) {
+export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated, initialSlug = null }: EcosystemTrackerProps) {
   const facilities = initialFacilities;
   const [filters, setFilters] = useState<FacilityFilters>(EMPTY_FILTERS);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  // Server-rendered with the facility open, so its drawer is in the static HTML.
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(initialSlug);
   const [flyTo, setFlyTo] = useState<{ slug: string; nonce: number } | null>(null);
   const [frameworkOpen, setFrameworkOpen] = useState(false);
   const [insightsOpen, setInsightsOpen] = useState(false);
@@ -101,9 +106,10 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
       setSelectedSlug(slug);
       if (slug && opts.fly) setFlyTo({ slug, nonce: Date.now() });
       if (slug) ensureNssTargets();
+      // Each facility has its own static page; keep the address bar shareable.
       const url = new URL(window.location.href);
-      if (slug) url.searchParams.set(FACILITY_PARAM, slug);
-      else url.searchParams.delete(FACILITY_PARAM);
+      url.searchParams.delete(FACILITY_PARAM);
+      url.pathname = slug ? facilityPath(slug) : '/';
       window.history.replaceState(null, '', url);
     },
     [ensureNssTargets],
@@ -114,13 +120,13 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
     ensureNssTargets();
   }, [ensureNssTargets]);
 
-  // Deep link: /?facility=<slug> opens that facility on load.
+  // Deep link: /facility/<slug> (or legacy /?facility=<slug>) flies to that facility on load.
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get(FACILITY_PARAM);
+    const slug = initialSlug ?? new URLSearchParams(window.location.search).get(FACILITY_PARAM);
     // Syncing from an external system (the URL) after hydration; runs once per dataset.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (slug && bySlug.has(slug)) selectFacility(slug, { fly: true });
-  }, [bySlug, selectFacility]);
+  }, [bySlug, selectFacility, initialSlug]);
 
   // Global keyboard shortcuts: "/" focuses search, Esc closes the top-most overlay.
   useEffect(() => {
