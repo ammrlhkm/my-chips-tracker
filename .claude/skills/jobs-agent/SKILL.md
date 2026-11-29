@@ -30,3 +30,4 @@ description: Careers links and Malaysian job openings of mapped companies (agent
 - 2026-11-29: Added Oracle reader, 429 back-off, Workday relative dates, newest-first sorting; tests in `agents/tests/test_jobs.py`. First run: 479 openings from 10 boards.
 - 2026-11-29: Added Intel (Penang+Kulim facets), Analog Devices (country facet), NXP (custom host) from user-supplied careers URLs; ST and Infineon as careers links (Eightfold). Workday reader gained `host`/`facets`. 689 openings after the run.
 - 2026-11-29: Added Altera and Nexperia (Workday facets, user-supplied URLs); `--only` now writes (merges one company) instead of only printing. Workday `wd1` rate-limits repeated local runs: test one company at a time.
+- 2026-11-29: CI failed: a nested same-quote f-string (valid only on Python 3.12+) broke `compileall` on CI's 3.11; the jobs workflow also uses 3.11. Fixed; see the ingestion-pipeline gotcha.

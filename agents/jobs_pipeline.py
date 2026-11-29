@@ -96,7 +96,8 @@ def workday(s: requests.Session, ats: dict) -> tuple[list[dict], int]:
     """Workday public job search. With `facets` (Workday's own location IDs for Malaysia, taken from
     the company's careers URL) every result is Malaysian, including "2 Locations" postings; without
     them, search "Malaysia" and keep postings whose location text is Malaysian."""
-    host = f"https://{ats.get('host') or f'{ats['tenant']}.{ats['wd']}.myworkdayjobs.com'}"
+    # (no nested same-quote f-strings: CI and the jobs workflow run Python 3.11)
+    host = "https://" + (ats.get("host") or "{}.{}.myworkdayjobs.com".format(ats["tenant"], ats["wd"]))
     api = f"{host}/wday/cxs/{ats['tenant']}/{ats['site']}/jobs"
     facets = ats.get("facets") or {}
     jobs: list[dict] = []
