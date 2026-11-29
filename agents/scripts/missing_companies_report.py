@@ -101,9 +101,12 @@ def directory_section(gaz: Gazetteer) -> list[str]:
             continue
         if name not in false_matches and (gaz.match(name) or gaz.match(name.upper())):
             continue
-        tier = f"MSIA {m['msia_tier'].lower()} members" if m.get("msia_tier") else "CREST members"
+        if "SSIA" in m["sources"]:
+            tier = "SSIA members (Singapore)"
+        else:
+            tier = f"MSIA {m['msia_tier'].lower()} members" if m.get("msia_tier") else "CREST members"
         groups.setdefault(tier, []).append(f"- [ ] {name}")
-    order = ["MSIA charter members", "MSIA ordinary members", "MSIA affiliate members", "CREST members"]
+    order = ["MSIA charter members", "MSIA ordinary members", "MSIA affiliate members", "CREST members", "SSIA members (Singapore)"]
     lines = [f"Directory snapshot {cfg['fetched']} ({', '.join(cfg['sources'].values())}). "
              "Directories give no addresses: add a company only once its Malaysian site is confirmed."]
     for key in order + sorted(set(groups) - set(order)):

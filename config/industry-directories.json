@@ -2,9 +2,10 @@
   "fetched": "2026-11-29",
   "sources": {
     "MSIA": "https://www.msia.org.my/members_directory",
-    "CREST": "https://crest.my/membership/current-members/"
+    "CREST": "https://crest.my/membership/current-members/",
+    "SSIA": "https://ssia.org.sg/membership-directory/"
   },
-  "note": "Names only (the directories list no addresses). Used by agents/scripts/missing_companies_report.py to find companies not on the map.",
+  "note": "Names only (MSIA/CREST list no addresses; SSIA gives category and type). Used by agents/scripts/missing_companies_report.py to find companies not on the map.",
   "not_same_company": [
     "Applied Engineering Technology (M) Sdn Bhd",
     "Bosch Rexroth Sdn Bhd",
@@ -3576,6 +3577,3876 @@
         "CREST"
       ],
       "msia_tier": null
+    },
+    {
+      "name": "Total Facility Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.tf-engrg.com"
+    },
+    {
+      "name": "Sys-Asic Designs",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "sme",
+      "website": "https://www.sys-asic.com"
+    },
+    {
+      "name": "Singmah Wooden Cases Manufacturer",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://www.singmah.com.sg"
+    },
+    {
+      "name": "Semicaps",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "original-equipment-manufacturer",
+      "ssia_type": "sme",
+      "website": "https://www.idlinksystems.com"
+    },
+    {
+      "name": "Idlink Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.idlinksystems.com"
+    },
+    {
+      "name": "Genori",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.Genori.com.cn"
+    },
+    {
+      "name": "Clarity E&C",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.clarity.com.sg"
+    },
+    {
+      "name": "Axis-Tec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "original-equipment-manufacturer",
+      "ssia_type": "sme",
+      "website": "http://www.axis-tec.com.sg/"
+    },
+    {
+      "name": "Applied Angstrom Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.wahlee.com"
+    },
+    {
+      "name": "Wah Lee Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.wahlee.com"
+    },
+    {
+      "name": "Skn Tech Solutions",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.skn.com.my"
+    },
+    {
+      "name": "Silith Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.silith.com/"
+    },
+    {
+      "name": "Riken Keiki",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.rikenkeiki-apac.com/"
+    },
+    {
+      "name": "Mitsubishi Gas Chemical",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.mattson.com"
+    },
+    {
+      "name": "Mattson Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "original-equipment-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.mattson.com"
+    },
+    {
+      "name": "Legrand",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.legrand.com.sg"
+    },
+    {
+      "name": "Fountyl Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.fountyltech.com"
+    },
+    {
+      "name": "Ambition Group",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "sme",
+      "website": "https://www.ambition.com.sg"
+    },
+    {
+      "name": "Arup",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "associate",
+      "website": "https://www.arup.com/"
+    },
+    {
+      "name": "Trumpf",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.trumpf.com/"
+    },
+    {
+      "name": "Singapore Advantec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://en.advantec-global.com/"
+    },
+    {
+      "name": "Panasonic Factory Solutions",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://ap.connect.panasonic.com/sg/en"
+    },
+    {
+      "name": "Infor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://www.infor.com/en-sg"
+    },
+    {
+      "name": "Hyperlight",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://hyperlightcorp.com/home"
+    },
+    {
+      "name": "Exentec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "mnc",
+      "website": "https://www.exentec.net/"
+    },
+    {
+      "name": "Evatec Sea",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.evatecnet.com/"
+    },
+    {
+      "name": "Bw Water",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "mnc",
+      "website": "https://denora.com/"
+    },
+    {
+      "name": "Silicon Centre Bangladesh",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://siliconcentrebd.com/"
+    },
+    {
+      "name": "Schneeberger Linear Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.schneeberger.com/en/sg/"
+    },
+    {
+      "name": "Northstar Ai Shield",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.nestria.ai/"
+    },
+    {
+      "name": "Newera Tools & Machinery",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.neweratools.com/"
+    },
+    {
+      "name": "Muun Ai",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://muun-ai.com/"
+    },
+    {
+      "name": "Jm Vistec System",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.jm-vistec.com/"
+    },
+    {
+      "name": "G-Energy Global",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.genergy.com.sg/"
+    },
+    {
+      "name": "Elite Machinery",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://ambiq.com/"
+    },
+    {
+      "name": "Ambiq Micro",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://ambiq.com/"
+    },
+    {
+      "name": "Start2 Group",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.start2.group/"
+    },
+    {
+      "name": "Apba Tg Human Resource",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.tg-hr.com/"
+    },
+    {
+      "name": "Kerry Consulting",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "mnc",
+      "website": "https://kerryconsulting.com/"
+    },
+    {
+      "name": "System General Limited (Taiwan)",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.sg.com.tw/"
+    },
+    {
+      "name": "Sapply",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "associate",
+      "website": "https://www.sapply.com/"
+    },
+    {
+      "name": "Schunk Xycarb Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.schunk-group.com/microelectronics/en"
+    },
+    {
+      "name": "Horiba Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.horiba.com/sgp/"
+    },
+    {
+      "name": "Nandina Remanufacturing",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://www.nandinarem.com"
+    },
+    {
+      "name": "Aqsolotl",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.aqsolotl.com/"
+    },
+    {
+      "name": "Vx Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.vxinstruments.com/"
+    },
+    {
+      "name": "Soda Vision",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.sodavision.com/"
+    },
+    {
+      "name": "Teltec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.teltec.com/company/team/"
+    },
+    {
+      "name": "Csa Group Test And Certification",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "mnc",
+      "website": "https://www.csagroup.org/en-sg"
+    },
+    {
+      "name": "Gyromatic Innovation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.gyrobot.com/"
+    },
+    {
+      "name": "Federal Express",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.fedex.com/en-sg/home.html"
+    },
+    {
+      "name": "Pwc Risk Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.pwc.com/sg/en.html"
+    },
+    {
+      "name": "Hizan",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "http://askpcb.com/"
+    },
+    {
+      "name": "Tumcreate",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "institution",
+      "website": "https://www.tum-create.edu.sg/"
+    },
+    {
+      "name": "Fraunhofer Singapore Research",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "institution",
+      "website": "https://www.fraunhofer.sg/"
+    },
+    {
+      "name": "Suntar Environmental Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.suntar.com.sg/"
+    },
+    {
+      "name": "Ronna Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.arkema.com"
+    },
+    {
+      "name": "Arkema",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.arkema.com"
+    },
+    {
+      "name": "Maybank",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "associate",
+      "website": "https://www.maybank2u.com.sg/"
+    },
+    {
+      "name": "Caliber Interconnects",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "https://www.caliberinterconnect.com/"
+    },
+    {
+      "name": "Suruga Seiki",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://eng.surugaseiki.com/"
+    },
+    {
+      "name": "Global Logistics Integrator",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://www.gli.com.sg/"
+    },
+    {
+      "name": "Aruvee Intelligence",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.aruvee.ai/"
+    },
+    {
+      "name": "Stellarchip Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.stellarchiptech.com/"
+    },
+    {
+      "name": "Singapore University Of Technology And Design",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.sutd.edu.sg"
+    },
+    {
+      "name": "Mapletree Facilities Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "associate",
+      "website": "https://simhub.com.sg/"
+    },
+    {
+      "name": "Simhub",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "mnc",
+      "website": "https://simhub.com.sg/"
+    },
+    {
+      "name": "Nexustest",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "https://www.kanken-techno.co.jp/"
+    },
+    {
+      "name": "Kanken Techno",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.kanken-techno.co.jp/"
+    },
+    {
+      "name": "Servo Dynamics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.servo.com.sg/"
+    },
+    {
+      "name": "I-Tronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.itronics-sg.com/"
+    },
+    {
+      "name": "Dou Yee Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.douyeetech.com/en"
+    },
+    {
+      "name": "Apex Talent Solutions",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.airspace.com/"
+    },
+    {
+      "name": "Airspace",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://www.airspace.com/"
+    },
+    {
+      "name": "3G Logistics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://3glogistics.com/"
+    },
+    {
+      "name": "Royale Logistics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "http://www.royaleinternational.com"
+    },
+    {
+      "name": "Uhp Gas-Sys Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.uhpgassys.com/"
+    },
+    {
+      "name": "Oip Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.oiptechnology.com/"
+    },
+    {
+      "name": "Pt. Nicslab Global Industri",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.nicslab.com/"
+    },
+    {
+      "name": "Kardex Far East",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.kardex.com/en-sg/"
+    },
+    {
+      "name": "Samsung Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.samsung.com/sg/about-us/company-info/"
+    },
+    {
+      "name": "Taikisha",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.taikisha-group.com/corporate/information/group/singapore/"
+    },
+    {
+      "name": "Denka Chemicals Holdings",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.denka.com.sg/"
+    },
+    {
+      "name": "Ckd",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.ckdsing.com.sg/"
+    },
+    {
+      "name": "Fluor Daniel Engineers & Construction",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.fluor.com"
+    },
+    {
+      "name": "Lab14",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://lab14.group/"
+    },
+    {
+      "name": "Teradyne",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.teradyne.com/"
+    },
+    {
+      "name": "Uniserve",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://uniserve.co.uk/uniserve-singapore/"
+    },
+    {
+      "name": "Accretech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.accretech.com.my"
+    },
+    {
+      "name": "Inchfab",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.inchfab.com"
+    },
+    {
+      "name": "Coway Engineering & Marketing",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://coway.com.sg/"
+    },
+    {
+      "name": "Cirrus Works",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.scaneng.com.sg"
+    },
+    {
+      "name": "Scan Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "sme",
+      "website": "https://www.scaneng.com.sg"
+    },
+    {
+      "name": "Xg Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.xg.auto"
+    },
+    {
+      "name": "Yutaka",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.packaging.com.sg/"
+    },
+    {
+      "name": "Poet Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.poet-technologies.com/"
+    },
+    {
+      "name": "Visionpower Semiconductor Manufacturing Company",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "https://www.vis.com.tw/en/"
+    },
+    {
+      "name": "Ichor Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.ichorsystems.com/"
+    },
+    {
+      "name": "Eltherm",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.eltherm.com"
+    },
+    {
+      "name": "Hyperion Materials & Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.hyperionmt.com/en/"
+    },
+    {
+      "name": "Takasago",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.takasago.com.sg/"
+    },
+    {
+      "name": "Mks Controls & Automation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.mks.com.sg/"
+    },
+    {
+      "name": "Rr Express",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://www.rrexpress.com.sg/"
+    },
+    {
+      "name": "Asml",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://www.asml.com/en"
+    },
+    {
+      "name": "Greene Tweed & Co",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "original-equipment-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.gtweed.com/"
+    },
+    {
+      "name": "Cobetter",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "mnc",
+      "website": "https://cobetter.com/applications"
+    },
+    {
+      "name": "Roki S&S",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.rokitechno.com"
+    },
+    {
+      "name": "Tdk",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.tdk.com/en/index.html"
+    },
+    {
+      "name": "Nordic Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.nordicsemi.com"
+    },
+    {
+      "name": "Iewc",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.iewc.com/"
+    },
+    {
+      "name": "Epicor Software",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://www.epicor.com/en"
+    },
+    {
+      "name": "Chipx",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "https://www.chipxglobal.com/"
+    },
+    {
+      "name": "Advanced Substrate Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "",
+      "ssia_type": "mnc",
+      "website": "https://ast-sg.com/"
+    },
+    {
+      "name": "Agile Reliability Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://agile-tech.sg/"
+    },
+    {
+      "name": "Asia Venture Partners",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.asiaventurepartners.com/"
+    },
+    {
+      "name": "Rs Components",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://sg.rs-online.com"
+    },
+    {
+      "name": "Euv Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.euvtech.com/"
+    },
+    {
+      "name": "Adhera",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.adherasg.com/"
+    },
+    {
+      "name": "Cmc",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://cmc-apac.sg/"
+    },
+    {
+      "name": "Watlow",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.watlow.com/"
+    },
+    {
+      "name": "Wavelength Opto-Electronic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.wavelength-oe.com/"
+    },
+    {
+      "name": "Western Pneumatic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://westernpneumatic.com/"
+    },
+    {
+      "name": "Wf Industrialopolis",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.wf-industrial.com/"
+    },
+    {
+      "name": "Wintech Nano-Technology Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "http://www.wintech-nano.com/"
+    },
+    {
+      "name": "Wog Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://woggroup.com/"
+    },
+    {
+      "name": "Xsquare Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.xsquaretechnologies.com/"
+    },
+    {
+      "name": "Yaho",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Yamaha Robotics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.yamaha-robotics.com/en/"
+    },
+    {
+      "name": "Zebra Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://www.zebra.com/"
+    },
+    {
+      "name": "Zerro Power Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://zerro-power.com/"
+    },
+    {
+      "name": "Znt",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.znt-richter.com/en/"
+    },
+    {
+      "name": "Trio-Tech International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "https://triotech.com/"
+    },
+    {
+      "name": "Tum Asia",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://tum-asia.edu.sg"
+    },
+    {
+      "name": "Ultra-Wireless",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.ultra-wireless.com/"
+    },
+    {
+      "name": "Ulvac",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.ulvac.com.sg/index.asp"
+    },
+    {
+      "name": "Uni Connect",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "sme",
+      "website": "http://www.uniconnect.com.sg/"
+    },
+    {
+      "name": "Unikey Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.unikeyic.com/?srsltid=AfmBOoqSzNVzuLLAzfYW2MXr2UxuMqXU6TAONlMhufk3_mzE1k6FclRl"
+    },
+    {
+      "name": "Unisteel",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.unisteeltech.com/sg/en/"
+    },
+    {
+      "name": "United Microelectronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "http://www.umc.com/"
+    },
+    {
+      "name": "United Parcel Service",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "mnc",
+      "website": "https://www.ups.com/sg/en/home"
+    },
+    {
+      "name": "United Test And Assembly Center",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "http://www.utacgroup.com/"
+    },
+    {
+      "name": "Vacuum Technique",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.edwardsvacuum.com"
+    },
+    {
+      "name": "Validus",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-servicesprofessional",
+      "ssia_type": "sme",
+      "website": "https://www.validus.sg"
+    },
+    {
+      "name": "Vanguard International Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "http://www.vis.com.tw/visCom/servlet/newsServlet?id=26&#038;enable_en=Y&#038;enable_ch=N"
+    },
+    {
+      "name": "Vdl Enabling Tech Group",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.vdletg.com/en"
+    },
+    {
+      "name": "Veeco",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.veeco.com"
+    },
+    {
+      "name": "Veolia Water Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.veoliawatertechnologies.com/asia/en"
+    },
+    {
+      "name": "Virogreen",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://virogreen.com"
+    },
+    {
+      "name": "Vistaline Semiconductors",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://vistalinesemi.com"
+    },
+    {
+      "name": "Starfive International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://starfivetech.com/en"
+    },
+    {
+      "name": "Stats Chippac",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "http://www.statschippac.com/"
+    },
+    {
+      "name": "Stmicroelectronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.st.com/web/en/home.html"
+    },
+    {
+      "name": "Sunyu Photonics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "https://www.sunyu-photonics.com/"
+    },
+    {
+      "name": "Sventl",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "http://www.sventl.com/"
+    },
+    {
+      "name": "Synopsys",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "mnc",
+      "website": "http://www.synopsys.com/home.aspx"
+    },
+    {
+      "name": "Systems On Silicon Manufacturing Company (Ssmc)",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "http://www.ssmc.com/"
+    },
+    {
+      "name": "Tag Industrial",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.tagindustrial.com.sg/#home"
+    },
+    {
+      "name": "Techsource Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.techsource-asia.com/"
+    },
+    {
+      "name": "Tekscend Photomask",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://www.photomask.com/"
+    },
+    {
+      "name": "Temasek Polytechnic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.tp.edu.sg"
+    },
+    {
+      "name": "Tokyo Electron Device",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.teldevice.co.jp/eng/company/singapore.html"
+    },
+    {
+      "name": "Tokyo Electron",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.tel.com/"
+    },
+    {
+      "name": "Tradenet Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://tnetsglobal.com/"
+    },
+    {
+      "name": "Transpak",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "mnc",
+      "website": "https://www.transpak.com/"
+    },
+    {
+      "name": "Treasure Energy Capital",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Siemens",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.siemens.com/global/en.html"
+    },
+    {
+      "name": "Sigenic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.sigenic.com/"
+    },
+    {
+      "name": "Silicon Connection",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "http://www.si-cnx.com/"
+    },
+    {
+      "name": "Silicon Island Development",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://siliconisland.com.my/"
+    },
+    {
+      "name": "Silicon Laboratories International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "http://www.silabs.com/"
+    },
+    {
+      "name": "Silicon Solution Partners",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://sspartners.co"
+    },
+    {
+      "name": "Siliconexus",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.siliconexus.co/"
+    },
+    {
+      "name": "Siltronic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "http://www.siltronic.com/"
+    },
+    {
+      "name": "Sin Chew Woodpaq",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "http://www.sin-chew.com.sg/"
+    },
+    {
+      "name": "Singafluid Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://singapore.swagelok.com/"
+    },
+    {
+      "name": "Singapore Changi Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.changitech.com/"
+    },
+    {
+      "name": "Singapore Institute Of Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "http://www.singaporetech.edu.sg"
+    },
+    {
+      "name": "Singapore Polytechnic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.sp.edu.sg"
+    },
+    {
+      "name": "Singapore Representative Office Of Yunnan Commerce",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "http://-"
+    },
+    {
+      "name": "Sioux Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.sioux.eu/"
+    },
+    {
+      "name": "Skyworks Global",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.skyworksinc.com/"
+    },
+    {
+      "name": "Smc Corporation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "http://www.smcsing.com.sg/"
+    },
+    {
+      "name": "Soitec Microelectronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "http://www.soitec.com/"
+    },
+    {
+      "name": "Solidheat Industries",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.solidheat.com/"
+    },
+    {
+      "name": "Spci Helm",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://www.spci.com.my/"
+    },
+    {
+      "name": "Realtek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "http://www.realtek.com/"
+    },
+    {
+      "name": "Republic Polytechnic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.rp.edu.sg"
+    },
+    {
+      "name": "Reyco Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Ridm",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.ridm.tech/"
+    },
+    {
+      "name": "Rockwell Automation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.rockwellautomation.com/"
+    },
+    {
+      "name": "Rokko Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://rokkogroup.com/index.php"
+    },
+    {
+      "name": "Sainno Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "http://sainnotech.com/"
+    },
+    {
+      "name": "Schneider Electric",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.se.com/sg/en/"
+    },
+    {
+      "name": "Secure-Ic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.secure-ic.com/"
+    },
+    {
+      "name": "Semco Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.ecmtech.fr/"
+    },
+    {
+      "name": "Semi Sea",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.semi.org/sea"
+    },
+    {
+      "name": "Semiconductor Technologies & Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.stigp.com/"
+    },
+    {
+      "name": "Semitronix Corporation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.semitronix.com/"
+    },
+    {
+      "name": "Sesto Robotics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.sestorobotics.com/"
+    },
+    {
+      "name": "Sfx Corporation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.sfxcorp.com/"
+    },
+    {
+      "name": "Shengjian Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://www.sancoda.com"
+    },
+    {
+      "name": "Nutek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.nutek-sg.com/"
+    },
+    {
+      "name": "Nxp Semiconductors",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.nxp.com/"
+    },
+    {
+      "name": "Odyssey Technical Solutions",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.odysseyrf.com/"
+    },
+    {
+      "name": "Okmetic Oy",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://www.okmetic.com"
+    },
+    {
+      "name": "Onesystems Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.onesystemstech.com"
+    },
+    {
+      "name": "Onto Innovation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://ontoinnovation.com/"
+    },
+    {
+      "name": "Optosigma",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://optosigma-sea.com/"
+    },
+    {
+      "name": "Oriental Motor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "original-equipment-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.orientalmotor.com.sg/"
+    },
+    {
+      "name": "Pall Filtration",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.pall.com"
+    },
+    {
+      "name": "Palomar Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "https://www.palomartechnologies.com/"
+    },
+    {
+      "name": "Panbil Property",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.panbilindustrial.com/"
+    },
+    {
+      "name": "Pba Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.pbasystems.com.sg"
+    },
+    {
+      "name": "Pep Innovation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "http://www.peps-i.com/"
+    },
+    {
+      "name": "Polymerize",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://polymerize.io"
+    },
+    {
+      "name": "Porvair Filtration Group",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.porvairfiltration.com"
+    },
+    {
+      "name": "Psb Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "https://jrautomation.com/"
+    },
+    {
+      "name": "Ptw",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.ptwgroup.com/"
+    },
+    {
+      "name": "Qorvo International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.qorvo.com/company"
+    },
+    {
+      "name": "Qualcomm",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.qualcomm.com/"
+    },
+    {
+      "name": "Micro-Mechanics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.micro-mechanics.com"
+    },
+    {
+      "name": "Micron Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.micron.com/"
+    },
+    {
+      "name": "Mieux",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "https://www.mieuxtech.com/"
+    },
+    {
+      "name": "Millice",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.millice.com.sg/"
+    },
+    {
+      "name": "Mks Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.mksinst.com/"
+    },
+    {
+      "name": "Mmi Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.mmi-systems.com.sg/"
+    },
+    {
+      "name": "Morglory International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.morglory.com.tw/homepage.php"
+    },
+    {
+      "name": "Msv Systems & Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.msv-asia.com/"
+    },
+    {
+      "name": "Murata Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://corporate.murata.com/en-sg/company/asean/singapore"
+    },
+    {
+      "name": "Murata Machinery",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.muratec.com.sg/"
+    },
+    {
+      "name": "Nagase",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.nagase.com/"
+    },
+    {
+      "name": "Nanyang Polytechnic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.nyp.edu.sg"
+    },
+    {
+      "name": "Nanyang Technological University",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.ntu.edu.sg"
+    },
+    {
+      "name": "National Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.ni.com/"
+    },
+    {
+      "name": "National University Of Singapore",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "http://nus.edu.sg"
+    },
+    {
+      "name": "Nexgen Wafer Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.nexgen-wafer-systems.com/"
+    },
+    {
+      "name": "Ngee Ann Polytechnic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.np.edu.sg"
+    },
+    {
+      "name": "Novo Tellus Capital Partners",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.novotellus.com/"
+    },
+    {
+      "name": "Kla-Tencor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.kla-tencor.com/"
+    },
+    {
+      "name": "Kromax",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://kromaxsa.com"
+    },
+    {
+      "name": "Kulicke & Soffa",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.kns.com/"
+    },
+    {
+      "name": "Kyec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "http://www.kyec.com.tw"
+    },
+    {
+      "name": "Lam Research",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.lamresearch.com/"
+    },
+    {
+      "name": "Lkh Precicon",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.precicon.com.sg"
+    },
+    {
+      "name": "Lumileds",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.lumileds.com/"
+    },
+    {
+      "name": "Marquee Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://marqueesemi.com/"
+    },
+    {
+      "name": "Marvell",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.marvell.com/"
+    },
+    {
+      "name": "Maxlinear",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.maxlinear.com/"
+    },
+    {
+      "name": "Mclean Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://www.mclean.com.sg/"
+    },
+    {
+      "name": "Mediatek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "http://www.mediatek.com/en/index.php"
+    },
+    {
+      "name": "Meds Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://meds-tech.com/"
+    },
+    {
+      "name": "Mega Valve & Fitting",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.megavalve.com.sg/"
+    },
+    {
+      "name": "Megapac Manufacturing",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://megapac.com.sg/"
+    },
+    {
+      "name": "Meridionale Impianti",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.merimp.com/"
+    },
+    {
+      "name": "Metech Recycling",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://metechrecycling.asia/"
+    },
+    {
+      "name": "Mfsg",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.mfsg-tech.com/"
+    },
+    {
+      "name": "Mi Material",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Hitec Innovative Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://hitec.com.sg/"
+    },
+    {
+      "name": "Hoya Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.hoya.com/en/"
+    },
+    {
+      "name": "Hp",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www8.hp.com/sg/en/home.html"
+    },
+    {
+      "name": "Huawei International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.huawei.com/"
+    },
+    {
+      "name": "Inficon",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "http://www.inficon.com/"
+    },
+    {
+      "name": "Infineon Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.infineon.com/cms/en/product/index.html"
+    },
+    {
+      "name": "Innogrity",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://innogritysg.com/"
+    },
+    {
+      "name": "Innolas Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.innolas-semiconductor.com"
+    },
+    {
+      "name": "Innowave Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://innowave.com.sg/"
+    },
+    {
+      "name": "Insphere Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.inspheretechnology.com/"
+    },
+    {
+      "name": "Intel Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "http://www.intel.com/"
+    },
+    {
+      "name": "Intellmate Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://www.intellmate.com"
+    },
+    {
+      "name": "Invantest",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.invantest.com/"
+    },
+    {
+      "name": "Ite College Central",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "institutes-of-higher-learning",
+      "ssia_type": "institution",
+      "website": "https://www.ite.edu.sg"
+    },
+    {
+      "name": "Iwatani Corporation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.iwatani.co.jp/eng/"
+    },
+    {
+      "name": "Kelington Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://kelington-group.com"
+    },
+    {
+      "name": "Kian Ho",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.kianho.com.sg/"
+    },
+    {
+      "name": "Kinergy Corporation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.kinergy.com.sg/"
+    },
+    {
+      "name": "Kinetics Process Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.kinetics.net/"
+    },
+    {
+      "name": "Furukawa Electric",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.furukawaelectric.com/fes/"
+    },
+    {
+      "name": "Gallant Venture",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.gallantventure.com"
+    },
+    {
+      "name": "Gantner Instruments",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.gantner-instruments.com/"
+    },
+    {
+      "name": "Gauss Labs",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.gausslabs.ai/"
+    },
+    {
+      "name": "Genuine Solutions",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Globalfoundries",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "foundry",
+      "ssia_type": "mnc",
+      "website": "http://www.globalfoundries.com/"
+    },
+    {
+      "name": "Gopalam Embedded Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.embeddedsingapore.com/"
+    },
+    {
+      "name": "Gradiant",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.gradiant.com/"
+    },
+    {
+      "name": "Grand Venture Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.gvt.com.sg/"
+    },
+    {
+      "name": "Greenpac",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://greenpac.com.sg/"
+    },
+    {
+      "name": "Grundfos",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.grundfos.com/sg"
+    },
+    {
+      "name": "Gurobi",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.gurobi.com/"
+    },
+    {
+      "name": "Guud",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "sme",
+      "website": "https://guud.company/"
+    },
+    {
+      "name": "Hanic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.hanic.tech/"
+    },
+    {
+      "name": "Hcltech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://www.hcltech.com/"
+    },
+    {
+      "name": "Henkel",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.henkel-adhesives.com/sg/en.html"
+    },
+    {
+      "name": "Hirata Fa Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.hirata.com.sg/"
+    },
+    {
+      "name": "Hitachi High-Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.hitachi-hightech.com/sg/en/"
+    },
+    {
+      "name": "Dpstar",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.dpstar.com.my/"
+    },
+    {
+      "name": "Dsc Industrial",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.dscind.com.sg"
+    },
+    {
+      "name": "D-Simlab Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "http://www.d-simlab.com/"
+    },
+    {
+      "name": "Dsv Air & Sea",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "mnc",
+      "website": "https://www.dsv.com/"
+    },
+    {
+      "name": "Dtds Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://www.dtdsgp.com/"
+    },
+    {
+      "name": "East West Bank",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.eastwestbank.com"
+    },
+    {
+      "name": "Electrotek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://electrotek.io/"
+    },
+    {
+      "name": "Elh Tech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-additive-manufacturing",
+      "ssia_type": "sme",
+      "website": "https://elh3d.com/"
+    },
+    {
+      "name": "Elmos Semiconductor",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.elmos.com"
+    },
+    {
+      "name": "Endress+Hauser",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "mnc",
+      "website": "https://www.sg.endress.com"
+    },
+    {
+      "name": "Engie",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.engie-sea.com/"
+    },
+    {
+      "name": "Entegris",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.entegris.com/"
+    },
+    {
+      "name": "Eos",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-additive-manufacturing",
+      "ssia_type": "mnc",
+      "website": "http://-"
+    },
+    {
+      "name": "Espressif Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.espressif.com/"
+    },
+    {
+      "name": "Evoqua Water Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "mnc",
+      "website": "https://www.evoqua.com/"
+    },
+    {
+      "name": "Exyte",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "mnc",
+      "website": "https://www.exyte.net/en"
+    },
+    {
+      "name": "Fortinet",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://www.fortinet.com"
+    },
+    {
+      "name": "Fragomen",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "mnc",
+      "website": "https://www.fragomen.com"
+    },
+    {
+      "name": "Frontier Research",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.frontierresearch.info/"
+    },
+    {
+      "name": "Changi Airport Group",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.changiairport.com"
+    },
+    {
+      "name": "Cimelia Resource Recovery",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://www.cimeliaglobal.com/"
+    },
+    {
+      "name": "Cleantech Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://cleantechservices.sg/"
+    },
+    {
+      "name": "Cm Engineering Labs",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.cmelabs.com.sg/"
+    },
+    {
+      "name": "Cog Dh International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "http://-"
+    },
+    {
+      "name": "Compitek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.compitek.com.sg/"
+    },
+    {
+      "name": "Component Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.cthelp.com/"
+    },
+    {
+      "name": "Corning",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://www.corning.com"
+    },
+    {
+      "name": "Creatz3D",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-additive-manufacturing",
+      "ssia_type": "sme",
+      "website": "https://www.creatz3d.com.sg/"
+    },
+    {
+      "name": "Cts",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.group-cts.com/"
+    },
+    {
+      "name": "Curve Semiconductors",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.curvesemi.com/"
+    },
+    {
+      "name": "Cyclect Engineering",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.cyclect.com.sg"
+    },
+    {
+      "name": "Daikin Chemical",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://daikinchemicals.co.th/en"
+    },
+    {
+      "name": "Dbs Bank",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "associate",
+      "website": "https://www.dbs.com.sg/"
+    },
+    {
+      "name": "Denselight Semiconductors",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "sme",
+      "website": "https://www.denselight.com/"
+    },
+    {
+      "name": "Deston Plastics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://www.deston.com.sg"
+    },
+    {
+      "name": "Disco Hi-Tec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.disco.com.sg/"
+    },
+    {
+      "name": "Dksh",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.dksh.com/sg-en/home/technology"
+    },
+    {
+      "name": "Barghest Building Performance (Bbp)",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "http://www.bbp.sg/"
+    },
+    {
+      "name": "Beckhoff Automation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "http://www.beckhoff.com.sg/"
+    },
+    {
+      "name": "B H S Kinetic",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-logistics",
+      "ssia_type": "mnc",
+      "website": "https://www.bhskinetic.com"
+    },
+    {
+      "name": "Bitdeer",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "https://www.bitdeer.com/"
+    },
+    {
+      "name": "Bitsilica",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://www.bitsilica.com/"
+    },
+    {
+      "name": "Boltchip",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "sme",
+      "website": "https://www.boltchip.com/"
+    },
+    {
+      "name": "Brain Domain",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://brain-domain.com/"
+    },
+    {
+      "name": "Bridgetek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "http://brtchip.com/"
+    },
+    {
+      "name": "Cadence Design Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "sme",
+      "website": "https://www.cadence.com/en_US/home.html"
+    },
+    {
+      "name": "Cadfem",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "sme",
+      "website": "https://www.cadfem.net/sea"
+    },
+    {
+      "name": "Cad-It Consultants",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "electronics-design-automation",
+      "ssia_type": "sme",
+      "website": "https://www.caditglobal.com/"
+    },
+    {
+      "name": "Cadvision Systems",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://cadvision-systems.com/"
+    },
+    {
+      "name": "Camline",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "http://www.camline.com/"
+    },
+    {
+      "name": "Camtek",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.camtek.com/"
+    },
+    {
+      "name": "Canaan Creative Global",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://canaan.io/"
+    },
+    {
+      "name": "Canon",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://sg.canon/industrial"
+    },
+    {
+      "name": "Capitaland Investment",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "mnc",
+      "website": "https://www.capitaland.com/international/en.html"
+    },
+    {
+      "name": "Castec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.castec.com.tw/"
+    },
+    {
+      "name": "Century Water Systems And Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "https://century-water.com/"
+    },
+    {
+      "name": "Akrion",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.akriontech.com/"
+    },
+    {
+      "name": "Alfaohm Quartz",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "http://-"
+    },
+    {
+      "name": "Alimex Acp",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://www.alimex.com.my/"
+    },
+    {
+      "name": "Alpha X Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://www.alphaxtec.com/"
+    },
+    {
+      "name": "Amazon Web Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "mnc",
+      "website": "https://aws.amazon.com"
+    },
+    {
+      "name": "Ams-Osram",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://ams-osram.com/"
+    },
+    {
+      "name": "Analog Devices International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "integrated-device-manufacturer",
+      "ssia_type": "mnc",
+      "website": "https://www.analog.com/en/index.html"
+    },
+    {
+      "name": "Analoguesmith",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "https://analoguesmith.com/"
+    },
+    {
+      "name": "App Systems Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.appsystems.com.sg/"
+    },
+    {
+      "name": "Applied Materials",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.appliedmaterials.com/"
+    },
+    {
+      "name": "Aquarden",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-sustainability",
+      "ssia_type": "sme",
+      "website": "http://www.aquarden.com/"
+    },
+    {
+      "name": "Ardentec",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "https://www.ardentec.com/"
+    },
+    {
+      "name": "Arrow Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "https://www.arrow.com"
+    },
+    {
+      "name": "Ase",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "mnc",
+      "website": "http://www.aseglobal.com.sg/"
+    },
+    {
+      "name": "Asm Front-End Manufacturing",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.asm.com/"
+    },
+    {
+      "name": "Asmpt",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www1.asmpacific.com/en/"
+    },
+    {
+      "name": "Avi-Tech Electronics",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "http://www.avi-tech.com.sg/"
+    },
+    {
+      "name": "Axcelis Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://www.axcelis.com/"
+    },
+    {
+      "name": "Axcron Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "sme",
+      "website": "https://www.axcron.com"
+    },
+    {
+      "name": "A*Star Research Entities, Institute Of Microelectronics (Ime)",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "research-institution",
+      "ssia_type": "institution",
+      "website": "https://www.a-star.edu.sg/ime"
+    },
+    {
+      "name": "Accelerated Materials",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "sme",
+      "website": "https://acceleratedmaterials.co"
+    },
+    {
+      "name": "Accenture",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-professional",
+      "ssia_type": "mnc",
+      "website": "https://www.accenture.com/"
+    },
+    {
+      "name": "Accupredict Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-software",
+      "ssia_type": "sme",
+      "website": "https://accupredict.io/"
+    },
+    {
+      "name": "Advanced Micro Devices",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "mnc",
+      "website": "http://www.amd.com/"
+    },
+    {
+      "name": "Advanced Micro-Fabrication Equipment International",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "http://www.amec-inc.com/"
+    },
+    {
+      "name": "Advanced Packaging Interlink Holding",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.sgapi.com"
+    },
+    {
+      "name": "Advanced Semiconductor Equipment Technology",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "https://www.asets.com.sg"
+    },
+    {
+      "name": "Advanide Holdings",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "sme",
+      "website": "https://www.advanide.de/"
+    },
+    {
+      "name": "Advantech",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://www.advantech.com/en-sg"
+    },
+    {
+      "name": "Advantek Products",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "outsourced-semiconductor-assembly-and-test",
+      "ssia_type": "sme",
+      "website": "https://www.advantek.com/"
+    },
+    {
+      "name": "Advantest",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "mnc",
+      "website": "https://www.advantest.com/"
+    },
+    {
+      "name": "Advinno Technologies",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "fabless",
+      "ssia_type": "sme",
+      "website": "http://www.advinno.com/"
+    },
+    {
+      "name": "Aem Holdings",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "equipment",
+      "ssia_type": "sme",
+      "website": "http://www.aem.com.sg/"
+    },
+    {
+      "name": "Aerotech Automation",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-automation",
+      "ssia_type": "mnc",
+      "website": "https://aerotech.com/"
+    },
+    {
+      "name": "Agc",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-equipment-parts",
+      "ssia_type": "mnc",
+      "website": "http://www.agc-asiapacific.com/"
+    },
+    {
+      "name": "Aie Services",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "supporting-services-infrastructure-construction",
+      "ssia_type": "sme",
+      "website": "https://www.aie.com.sg/about.htm"
+    },
+    {
+      "name": "Air Liquide",
+      "sources": [
+        "SSIA"
+      ],
+      "msia_tier": null,
+      "ssia_category": "material-and-chemical-services",
+      "ssia_type": "mnc",
+      "website": "https://sg.airliquide.com/"
     }
   ]
 }
