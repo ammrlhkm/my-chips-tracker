@@ -15,7 +15,6 @@ that captures the conventions, commands and lessons for one area of the codebase
 | `map-frontend` | Next.js UI, Mapbox canvas, components, `src/lib` helpers |
 | `ingestion-pipeline` | `agents/automated_pipeline.py` + `agents/nss_pipeline/` (MIDA source, gazetteer, Ollama/Claude audit) and its cron |
 | `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
-| `supabase-schema` | Tables, ENUMs, RPCs, RLS, migrations and seeds |
 | `local-agent` | Always-on WSL setup: systemd services (site :3000, agent every 6 h, Ollama), keep-alive, local JSON data backend |
 
 **Every time you finish a task, before you report back:**
@@ -38,7 +37,7 @@ or say explicitly why no skill needed changing.
 
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Map:** Mapbox GL JS (`mapbox-gl`), client-only, under `src/components/map/`
-- **Data:** local JSON files in `data/` by default (`DATA_BACKEND=local`). Supabase Postgres + PostGIS is optional (`DATA_BACKEND=supabase`)
+- **Data:** JSON files in `data/` (facilities, agent news, curated NSS releases), read at build time. No database (the retired Supabase schema is in `docs/legacy-supabase-schema.sql`)
 - **Ingestion:** Python, every 6 h via GitHub Actions. **Free by default** (MIDA releases + rule-based matching); optional LLM audit via local Ollama (free) or Claude API (paid)
 - **UI utilities:** `lucide-react`, `clsx` + `tailwind-merge` through `cn()` in `src/lib/cn.ts`
 
@@ -57,18 +56,17 @@ deploy/                        systemd units + install-local-agent.sh (local sit
 .github/workflows/             ingestion-cron.yml = production news agent (commits data every 6 h); missing-companies.yml = weekly "possibly missing companies" issue; ci.yml
 .github/ISSUE_TEMPLATE/        suggest-company.yml = visitor suggestions/corrections (linked from the sidebar and drawer)
 config/industry-directories.json  MSIA + CREST member names (snapshot) for the missing-companies report
-(hosting)                      Vercel builds `main`; env: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, DATA_BACKEND=local, NEXT_PUBLIC_SITE_URL
+(hosting)                      Vercel builds `main`; env: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, NEXT_PUBLIC_SITE_URL
 config/news-sources.json       news sources for the agent; also the website's trusted-host list
 agents/automated_pipeline.py   ingestion entry point; agents/nss_pipeline/ = sources, gazetteer, auditors; agents/scripts/ = one-off scripts
-supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL
+agents/tests/                  matcher regression tests (stdlib unittest; run in CI)
 ```
 
-## Database conventions (Supabase backend)
+## Data conventions
 
-- Table `semiconductor_facilities`, spatial column `location GEOGRAPHY(POINT, 4326)`, unique `slug`
-- ENUMs: `industry_segment`, `company_ownership`. Keep them in sync with `src/lib/types.ts`
-- Reads go through the RPC `get_facilities_geojson()`; writes go through `agent_upsert_facility(...)` (service role only)
-- Second table: `nss_news_updates` (unique `source_url`)
+- `data/facilities.json`: one row per site, unique kebab-case `slug`; `segment` / `ownership_type` values mirror `src/lib/types.ts`.
+- `data/nss_news.json`: written only by the news agent (unique `source_url`). `data/nss_curated.json`: hand-picked NSS releases, rebuilt from MIDA by `agents/scripts/fix_curated_nss_feed.py`.
+- Every fact needs a source; never estimate NSS progress (see the `nss-tracker` skill).
 
 ## Frontend & mapping conventions
 
@@ -90,7 +88,7 @@ supabase/migrations/           reference schema; supabase/seeds/ = historical se
 
 - Functional React components with explicit TypeScript prop interfaces.
 - API routes in `src/app/api/` return a valid GeoJSON FeatureCollection / JSON payload, or `{ "error": string }` with a proper HTTP status (503 not configured, 502 upstream DB error, 500 unexpected).
-- Server-only modules import `server-only`. Public reads use the anon key. Never fall back to the service-role key in `src/`.
+- Server-only modules import `server-only`.
 - Never commit `.env.local` or any secret.
 - No Gemini / Google GenAI. LLM providers are Ollama (free, local) or Claude via the optional `anthropic` SDK.
 - The project must keep working with **zero paid API keys**. Paid services (Claude API, Serper) are optional add-ons, never requirements.
@@ -107,4 +105,4 @@ python agents/automated_pipeline.py --dry-run --limit 5   # free: MIDA + rules, 
 ```
 
 Verify every change with `npm run lint && npm run typecheck && npm run build`
-(TS) or `python -m py_compile` plus a `--dry-run` (pipeline) before calling it done.
+(TS) or `python -m unittest discover -s agents/tests` plus a `--dry-run` (pipeline) before calling it done.

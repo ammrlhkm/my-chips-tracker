@@ -51,12 +51,14 @@ interface EcosystemTrackerProps {
   lastUpdated: string | null;
   /** Facility to open on first render (set by /facility/[slug]). */
   initialSlug?: string | null;
+  /** NSS targets + news, built into the static page (no client fetch). */
+  nssTargets: NSSHeadlineTarget[];
 }
 
 /** Legacy deep link: /?facility=<slug> (still honoured, rewritten to /facility/<slug>). */
 const FACILITY_PARAM = 'facility';
 
-export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated, initialSlug = null }: EcosystemTrackerProps) {
+export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated, initialSlug = null, nssTargets }: EcosystemTrackerProps) {
   const facilities = initialFacilities;
   const [filters, setFilters] = useState<FacilityFilters>(EMPTY_FILTERS);
   // Server-rendered with the facility open, so its drawer is in the static HTML.
@@ -65,9 +67,6 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
   const [frameworkOpen, setFrameworkOpen] = useState(false);
   const [insightsOpen, setInsightsOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false); // mobile overlay
-  const [nssTargets, setNssTargets] = useState<NSSHeadlineTarget[] | null>(null);
-  const [nssError, setNssError] = useState<string | null>(null);
-  const nssRequested = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const [theme, toggleTheme] = useTheme();
 
@@ -79,46 +78,22 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
   const selected = selectedSlug ? bySlug.get(selectedSlug) ?? null : null;
   const newsCountBySlug = useMemo(() => {
     const m = new Map<string, number>();
-    for (const t of nssTargets ?? []) for (const u of t.updates) if (u.facility_slug) m.set(u.facility_slug, (m.get(u.facility_slug) ?? 0) + 1);
+    for (const t of nssTargets) for (const u of t.updates) if (u.facility_slug) m.set(u.facility_slug, (m.get(u.facility_slug) ?? 0) + 1);
     return m;
   }, [nssTargets]);
-
-  // Lazy-load NSS targets the first time they are needed (modal or drawer).
-  const ensureNssTargets = useCallback(() => {
-    if (nssRequested.current) return;
-    nssRequested.current = true;
-    fetch('/api/nss-milestones')
-      .then(async (res) => {
-        const body: unknown = await res.json();
-        if (!res.ok || !Array.isArray(body)) {
-          throw new Error((body as { error?: string })?.error ?? `HTTP ${res.status}`);
-        }
-        setNssTargets(body as NSSHeadlineTarget[]);
-      })
-      .catch((err: Error) => {
-        nssRequested.current = false;
-        setNssError(err.message);
-      });
-  }, []);
 
   const selectFacility = useCallback(
     (slug: string | null, opts: { fly?: boolean } = {}) => {
       setSelectedSlug(slug);
       if (slug && opts.fly) setFlyTo({ slug, nonce: Date.now() });
-      if (slug) ensureNssTargets();
       // Each facility has its own static page; keep the address bar shareable.
       const url = new URL(window.location.href);
       url.searchParams.delete(FACILITY_PARAM);
       url.pathname = slug ? facilityPath(slug) : '/';
       window.history.replaceState(null, '', url);
     },
-    [ensureNssTargets],
+    [],
   );
-
-  // News powers the directory badges, drawer and News tab; it's small, so fetch on mount.
-  useEffect(() => {
-    ensureNssTargets();
-  }, [ensureNssTargets]);
 
   // Deep link: /facility/<slug> (or legacy /?facility=<slug>) flies to that facility on load.
   useEffect(() => {
@@ -148,10 +123,7 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
     return () => window.removeEventListener('keydown', onKey);
   }, [insightsOpen, frameworkOpen, selectedSlug, sidebarOpen, selectFacility]);
 
-  const openFramework = () => {
-    ensureNssTargets();
-    setFrameworkOpen(true);
-  };
+  const openFramework = () => setFrameworkOpen(true);
 
   const toggleSegment = (s: IndustrySegment) => setFilters((f) => ({ ...f, segments: toggle(f.segments, s) }));
   const padding = usePanelPadding(Boolean(selected));
@@ -205,13 +177,10 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
             searchRef={searchRef}
             mobileOpen={sidebarOpen}
             onMobileClose={() => setSidebarOpen(false)}
-            onNewsOpen={ensureNssTargets}
             newsCountBySlug={newsCountBySlug}
             news={
               <NewsFeed
                 targets={nssTargets}
-                error={nssError}
-                onRetry={ensureNssTargets}
                 knownSlugs={bySlug}
                 onSelectFacility={(slug) => {
                   selectFacility(slug, { fly: true });
@@ -243,8 +212,6 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
       {frameworkOpen && (
         <NSSFrameworkModal
           targets={nssTargets}
-          error={nssError}
-          onRetry={ensureNssTargets}
           onClose={() => setFrameworkOpen(false)}
           onSelectFacility={(slug) => {
             if (!bySlug.has(slug)) return;

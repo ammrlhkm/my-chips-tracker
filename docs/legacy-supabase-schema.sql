@@ -1,3 +1,5 @@
+-- Legacy reference only: the schema of the retired Supabase backend (removed 2026-11-29).
+-- The site now reads data/*.json. Kept for anyone re-introducing a database.
 -- supabase/migrations/0001_reference_schema.sql
 -- Malaysian Semiconductor Ecosystem Tracker: reference schema
 --

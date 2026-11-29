@@ -42,7 +42,6 @@ jobs:
 
       - name: Run agent
         env:
-          DATA_BACKEND: local
           AUDIT_PROVIDER: ${{ vars.AUDIT_PROVIDER || 'auto' }}
           NEWS_SOURCES: ${{ vars.NEWS_SOURCES || 'rss,mida' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

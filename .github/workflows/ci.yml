@@ -24,8 +24,6 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN: pk.ci-placeholder
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
 
   pipeline:
     runs-on: ubuntu-latest
@@ -39,5 +37,7 @@ jobs:
           cache-dependency-path: agents/requirements*.txt
       - run: pip install -r agents/requirements.txt
       - run: python -m compileall -q agents
+      - name: Matcher regression tests
+        run: python -m unittest discover -s agents/tests -v
       - name: No Gemini artifacts
         run: '! grep -rniE "gemini|google[-_.]?genai" --include=*.py --include=*.ts --include=*.tsx --include=*.txt agents src'

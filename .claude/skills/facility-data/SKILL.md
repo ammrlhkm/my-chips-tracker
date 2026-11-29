@@ -1,6 +1,6 @@
 ---
 name: facility-data
-description: Add, correct, relocate or de-duplicate semiconductor facilities in the Supabase `semiconductor_facilities` table. Use when the user names a company/site that is missing, mis-placed, duplicated or mis-classified on the map.
+description: Add, correct, relocate or de-duplicate semiconductor facilities in `data/facilities.json`. Use when the user names a company/site that is missing, mis-placed, duplicated or mis-classified on the map.
 ---
 
 # Facility data
@@ -23,12 +23,10 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - Don't invent `estimated_workforce` / `year_established`. Leave them null.
 
 ## How to write
-- **Source of truth: `data/facilities.json`** (local backend; Supabase is gone). Write a small idempotent script in `agents/scripts/` that edits the JSON (model: `seed_news_companies_2026_11.py`: skip existing slugs, `id` = uuid5 of the slug, `google_maps_url` from lat/lng, Malaysia bbox assert, `json.dumps(indent=2, ensure_ascii=False)`), add a line to `agents/scripts/README.md`, run it twice to prove idempotency.
+- **Source of truth: `data/facilities.json`** . Write a small idempotent script in `agents/scripts/` that edits the JSON (model: `seed_news_companies_2026_11.py`: skip existing slugs, `id` = uuid5 of the slug, `google_maps_url` from lat/lng, Malaysia bbox assert, `json.dumps(indent=2, ensure_ascii=False)`), add a line to `agents/scripts/README.md`, run it twice to prove idempotency.
 - Each fact must come from a citable source (put the release URL in a comment). Coordinates: OSM Nominatim (`countrycodes=my`, generic User-Agent, ≥1 s between calls), building level if OSM has the company, else industrial-park level with `Map pin at industrial-park level.` in the description. If only a state/city is known, don't map it.
 - After adding/renaming facilities run `venv/bin/python agents/automated_pipeline.py --relink` and diff `facility_slug` changes in `data/nss_news.json`.
 - Deletions: by `slug`, never by name pattern.
-- **Don't run the replay rebuild** (`agents/scripts/replay/`) any more: it only replays the old Supabase-era scripts and would drop every later JSON edit. Kept for history.
-- Supabase backend (`DATA_BACKEND=supabase`): the `agent_upsert_facility` RPC with the service-role key; it upserts on `slug` and overwrites segment/address/location.
 - After writing, check `GET /api/facilities` shows the row with the expected coordinates.
 
 ## Changelog
@@ -40,3 +38,4 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - 2026-11-29: Added 9 news-named sites via `seed_news_companies_2026_11.py` (SPIL Bandar Cassia, Neural Semiconductor, ESTEK, RIGOL, DENSO Bangi, NTT Cyberjaya, Bridge MY06, GDS Nusajaya, YTL Green DC Park); data centres 1 → 5. Not mapped (no site in sources): MKS, congatec, Arm, Microsoft. Rewrote "How to write" for the JSON source of truth; retired the replay rebuild.
 - 2026-11-29: Discovery loop for missing companies: visitor suggestions arrive as GitHub issues (label `company-suggestion`, form `.github/ISSUE_TEMPLATE/suggest-company.yml`); `missing-companies.yml` opens a weekly issue (label `missing-company`) from `agents/scripts/missing_companies_report.py` (unlinked news of the last N days + optionally MSIA/CREST members not on the map from `config/industry-directories.json`; `not_same_company` lists known false matches). Treat both as leads: verify an address on the company's own site or a release before adding. Added 5 MSIA charter members from their own locations pages (`seed_directory_companies_2026_11.py`: Lam Research, Indium, Celestica Johor, Plexus, Tokyo Electron). Directory names need case-insensitive matching (`gaz.match(name) or gaz.match(name.upper())`): acronym aliases like BESI otherwise miss "Besi".
 - 2026-11-29: Removed `IC_DESIGN` from 12 facilities' capabilities and lowercased `ASIC`/`RTL-verification`/`DFI`; added the capability rule above and normalisers in the site and pipeline.
+- 2026-11-29: Supabase backend, replay rebuild and the Supabase-era one-off scripts deleted (they live in git history). JSON + idempotent scripts is the only path.

@@ -6,7 +6,7 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 # Map frontend
 
 ## Data flow
-1. `src/app/page.tsx` (server, **fully static**, no `revalidate`: data changes only via a commit, which rebuilds) calls `loadFacilities()` from `src/lib/data.ts`. With `DATA_BACKEND=local` (default without Supabase) it reads `data/facilities.json`; otherwise it calls the Supabase RPC `get_facilities_geojson`. Both go through `normalizeFacilityRow` (`src/lib/facilities.ts`).
+1. `src/app/page.tsx` (server, **fully static**, no `revalidate`: data changes only via a commit, which rebuilds) calls `loadFacilities()` from `src/lib/data.ts`. It reads `data/facilities.json` through `normalizeFacilityRow` (`src/lib/facilities.ts`). Pages also call `loadNssTargets()` and pass `nssTargets` to `EcosystemTracker` (news is in the static HTML; no client fetch).
 2. `EcosystemTracker` (client) owns all state: `filters`, `selectedSlug`, `flyTo`, modal/sidebar open flags, lazily fetched NSS targets. Selection syncs the address bar to `/facility/<slug>` (closing → `/`) via `history.replaceState`. The legacy `/?facility=<slug>` still opens and is rewritten. Prop `initialSlug` pre-selects a facility so its drawer is in the static HTML.
 3. Filtering is pure: `applyFilters(facilities, filters, ignore?)` in `src/lib/filters.ts`. Empty arrays mean "no restriction". Facet counts use `ignore` to exclude their own dimension.
 4. `MapView` receives the already-filtered list and calls `setData(toFeatureCollection(...))`. It never fetches.
@@ -41,7 +41,7 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - Vercel Analytics: `<Analytics />` from `@vercel/analytics/next` in `layout.tsx`; it only reports once Analytics is enabled in the Vercel project.
 
 ## Verify
-`npm run check` (lint + typecheck) then `npm run build`. ESLint ignores `agents/**` and `venv/**`. Without network access, the build logs a Supabase `fetch failed` and pre-renders the error state. That's expected.
+`npm run check` (lint + typecheck) then `npm run build`. ESLint ignores `agents/**` and `venv/**`.
 
 ## Changelog
 - 2026-11-29: Full rewrite. Single server fetch, shared lib (`segments`, `facilities`, `filters`, `csv`, `data`), legend, faceted filters, deep links, XSS-safe tooltip, mobile layout. Removed StatsBar, HeaderNavigation, EditorialHeader, LeftSidebar, NSSProgressBanner.
@@ -62,3 +62,4 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - 2026-11-29: SEO/sharing: static `/facility/<slug>` pages (104) with per-facility metadata, OG card and JSON-LD; `sitemap.xml`, `robots.txt`; address bar uses `/facility/<slug>`. Site is fully static (removed ISR, API routes `force-static`). Added Vercel Analytics. Deleted unused `public/nss_handbook_cover.jpg`. Gotcha: `npm install --omit=optional` strips native binaries (lightningcss, @next/swc) and breaks the build; reinstall without it and delete `.next/cache` + `.next/build`. Playwright: `npm i playwright-core@1.49.1` in the scratchpad matches the cached chromium-1148.
 - 2026-11-29: "Suggest it" link at the end of the directory list and "Suggest a correction" in the drawer, both from `suggestCompanyUrl()` in `src/lib/site.ts` (GitHub issue form, prefilled via field ids for corrections). Visitors need a GitHub account.
 - 2026-11-29: `normalizeFacilityRow` cleans capabilities (`cleanCapabilities`: kebab-case, lowercase, dedupe, drops segment codes), so the drawer's Capabilities chips stay consistent.
+- 2026-11-29: Removed Supabase (`src/lib/supabase/`, `dataBackend()`, `@supabase/supabase-js`, `ws`). NSS targets/news are server-rendered props; `NewsFeed`/`NSSFrameworkModal` lost their loading/error states and `FilterSidebar` lost `onNewsOpen`. NSS modal hides the bar when `progress_percent` is null and lists `achievement_sources`.

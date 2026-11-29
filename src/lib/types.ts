@@ -73,7 +73,11 @@ export interface NSSHeadlineTarget {
   description: string;
   metric_goal: string;
   current_achievement: string;
-  progress_percent: number;
+  /** null = no official figure published (never estimate). */
+  progress_percent: number | null;
+  /** true when progress_percent is derived from official figures rather than reported. */
+  progress_is_proxy?: boolean;
+  achievement_sources?: { label: string; url: string }[];
   lead_agency: string;
   updates: NSSGoalUpdate[];
 }

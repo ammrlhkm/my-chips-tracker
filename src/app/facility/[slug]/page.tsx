@@ -4,7 +4,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import EcosystemTracker from '@/components/EcosystemTracker';
-import { loadAgentStatus, loadFacilities } from '@/lib/data';
+import { loadAgentStatus, loadFacilities, loadNssTargets } from '@/lib/data';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
 import { facilityPath, SITE_URL } from '@/lib/site';
 import type { SemiconductorFacility } from '@/lib/types';
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FacilityPage({ params }: Props) {
   const { slug } = await params;
-  const [result, status] = await Promise.all([loadFacilities(), loadAgentStatus()]);
+  const [result, status, nssTargets] = await Promise.all([loadFacilities(), loadAgentStatus(), loadNssTargets()]);
   const facilities = result.ok ? result.data : [];
   const f = facilities.find((x) => x.slug === slug);
   if (!f) notFound();
@@ -75,6 +75,7 @@ export default async function FacilityPage({ params }: Props) {
         loadError={null}
         lastUpdated={status?.last_run ?? null}
         initialSlug={f.slug}
+        nssTargets={nssTargets}
       />
     </>
   );

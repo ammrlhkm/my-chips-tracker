@@ -19,9 +19,8 @@ interface FilterSidebarProps {
   searchRef: RefObject<HTMLInputElement | null>;
   mobileOpen: boolean;
   onMobileClose: () => void;
-  /** Rendered in the News tab; `onNewsOpen` fires when that tab is first shown. */
+  /** Rendered in the News tab. */
   news: ReactNode;
-  onNewsOpen: () => void;
   newsCountBySlug: Map<string, number>;
 }
 
@@ -66,15 +65,10 @@ export default function FilterSidebar({
   mobileOpen,
   onMobileClose,
   news,
-  onNewsOpen,
   newsCountBySlug,
 }: FilterSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const [tab, setTabState] = useState<Tab>('directory');
-  const setTab = (t: Tab) => {
-    if (t === 'news') onNewsOpen();
-    setTabState(t);
-  };
+  const [tab, setTab] = useState<Tab>('directory');
   const filterCount = activeFilterCount(filters);
 
   // Facet counts: each dimension is counted with the *other* filters applied.

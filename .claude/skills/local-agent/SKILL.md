@@ -19,9 +19,7 @@ Always-on requirements (done by the installer):
 - Nothing runs while Windows is off or asleep. The timer catches up afterwards.
 
 ## Data backend
-- `DATA_BACKEND=local` (in `.env.local`): the website reads and the agent writes `data/facilities.json` (committed snapshot) and `data/nss_news.json` (agent output, committed by the cloud agent). Writes are atomic.
-- The snapshot was rebuilt on 2026-11-29 by replaying the historical seed/fix scripts against a fake Supabase (`agents/scripts/replay/replay.sh` → `build_snapshot.py`), because the Supabase project `ryclerlmtgaejpslywuh` no longer resolves (NXDOMAIN).
-- To go back to Supabase: create a project, apply `supabase/migrations/`, load `data/facilities.json`, set `DATA_BACKEND=supabase` + keys.
+- The website reads and the agent writes `data/facilities.json`, `data/nss_news.json` and `data/agent_status.json` (committed by the cloud agent). Writes are atomic. There is no database and no `DATA_BACKEND` switch any more (a leftover `DATA_BACKEND` line in `.env.local` is harmless).
 
 ## Operate
 ```bash
@@ -45,3 +43,4 @@ Change the schedule: edit `deploy/systemd/chips-agent.timer`, re-run the install
 - 2026-11-29: After editing `data/facilities.json` or the gazetteer, run `venv/bin/python agents/automated_pipeline.py --relink` so stored news points at the right facilities.
 - 2026-11-29: **The cloud agent (GitHub Actions) is now the writer of `data/nss_news.json`.** The local `chips-agent.timer` is disabled to avoid git conflicts; `chips-web` still runs. Run `git pull` to refresh local data. Re-enable the local agent only if you stop the cloud job: `systemctl --user enable --now chips-agent.timer`.
 - 2026-11-29: Disabled `chips-ollama` (unused; frees memory). The site is now fully static, so new data needs `git pull` + `systemctl --user restart chips-web`.
+- 2026-11-29: Supabase code removed; JSON files are the only store.

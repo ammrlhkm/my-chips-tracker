@@ -1,0 +1,248 @@
+{
+  "INVESTMENT_RM500B": [
+    {
+      "id": "t1-1",
+      "date": "28 April 2025",
+      "title": "MIDA, FMM, and Bintang Capital Unite to Transform Malaysia’s Semiconductor Industry",
+      "summary": "Strategic Partnership Launches Innovative Fund to Strengthen Domestic Semiconductor Ecosystem and Drive Sustainable Growth Kuala Lumpur, 28 April 2025 – The Malaysian Investment Development Authority (MIDA), the Federation of Malaysian Manufacturing (FMM), and Bintang Capital Partners (Bintang Capit",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-fmm-and-bintang-capital-unite-to-transform-malaysias-semiconductor-industry/"
+    },
+    {
+      "id": "t1-2",
+      "date": "20 June 2026",
+      "title": "MKS Celebrates Opening of Supercenter Factory In Malaysia, Strengthening Semiconductor Manufacturing Capabilities",
+      "summary": "ANDOVER, Mass., United States and KUALA LUMPUR, Malaysia, 20 June 2026 — MKS Inc. (NASDAQ: MKSI), a global provider of enabling technologies that transform our world, has opened its MKS Supercenter Factory in Penang, Malaysia.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mks-celebrates-opening-of-supercenter-factory-in-malaysia-strengthening-semiconductor-manufacturing-capabilities/"
+    },
+    {
+      "id": "t1-3",
+      "date": "9 February 2026",
+      "title": "Chipbond Technology Strengthens Malaysia’s Advanced Semiconductor Ecosystem with New Penang Facility",
+      "summary": "HSINCHU, Taiwan / PENANG, Malaysia, 9 February 2026 – Chipbond Technology Corporation, a leading global provider of semiconductor packaging and testing services, today marked the official opening of its new advanced manufacturing facility, Chipbond Technology Malaysia Sdn.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/chipbond-technology-strengthens-malaysias-advanced-semiconductor-ecosystem-with-new-penang-facility/",
+      "facility_slug": "chipbond-technology-penang",
+      "entity_linked": "Chipbond Technology"
+    },
+    {
+      "id": "t1-4",
+      "date": "14 June 2022",
+      "title": "TF-AMD Expands its Presence in Malaysia with New Manufacturing Site",
+      "summary": "Penang June 14, 2022 — TF-AMD Microelectronics Sdn. Bhd. today announced plans to expand its manufacturing facility in Penang with the construction of a second site at Batu Kawan Industrial Park, Penang.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/tf-amd-expands-its-presence-in-malaysia-with-new-manufacturing-site/",
+      "facility_slug": "tf-amd-microelectronics",
+      "entity_linked": "TF-AMD Microelectronics"
+    },
+    {
+      "id": "t1-5",
+      "date": "18 February 2023",
+      "title": "Elna PCB Deepens Root In Penang With RM1 Billion Expansion Plan",
+      "summary": "Penang, 18 February 2023 – Elna PCB Malaysia Sdn. Bhd. (Elna PCB), one of the key printed circuit board (PCB) players in Penang, held a groundbreaking ceremony today for the expansion of its new plant in Seberang Perai Tengah, Penang.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/elna-pcb-deepens-root-in-penang-with-rm1-billion-expansion-plan/"
+    },
+    {
+      "id": "t1-6",
+      "date": "12 March 2022",
+      "title": "ROHM-Wako to Increase Production Capacity In RM910 Million New Kelantan Facility",
+      "summary": "Kota Bharu, 12 March 2022 – ROHM-Wako Electronics (Malaysia) Sdn. Bhd. (RWEM), a major Japanese electronics maker, announced that it is expanding its electronic components facility in Kelantan with a total investment of RM910 million. This investment is expected to create high-skilled jobs for over 340 Malaysians.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/rohm-wako-to-increase-production-capacity-in-rm910-million-new-kelantan-facility/",
+      "facility_slug": "rohm-wako-kelantan",
+      "entity_linked": "ROHM Wako"
+    },
+    {
+      "id": "t1-7",
+      "date": "17 February 2025",
+      "title": "JHT Semiconductor Launches State-Of-The-Art Manufacturing Facility in Penang",
+      "summary": "Penang, Malaysia, 17 February 2025 – JHT Semiconductor Sdn. Bhd. , a wholly-owned subsidiary of JHT Design Co. , proudly announced the grand opening of its leading-edge manufacturing facility in Batu Kawan, Penang on Saturday, 15 February 2025.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/jht-semiconductor-launches-state-of-the-art-manufacturing-facility-in-penang/",
+      "facility_slug": "jht-semiconductor-penang",
+      "entity_linked": "JHT Semiconductor"
+    },
+    {
+      "id": "t1-8",
+      "date": "30 August 2024",
+      "title": "Zhuhai CosMX Announces RM1 Billion Investment for First Manufacturing Plant in Kedah, Malaysia",
+      "summary": "KUALA LUMPUR, Malaysia [August 30 August 2024] – Zhuhai CosMX Battery Co Ltd, (SHH: 688772), a global manufacturer of consumer lithium-ion batteries and power lithium-ion batteries, has announced plans to build its first manufacturing plant in Kedah, Malaysia. The new facility under Unimx Technology Malaysia Sdn. Bhd.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/zhuhai-cosmx-announces-rm1-billion-investment-for-first-manufacturing-plant-in-kedah-malaysia/"
+    },
+    {
+      "id": "t1-9",
+      "date": "8 May 2026",
+      "title": "MIDA Anchors Malaysia As A Strategic Semiconductor Supply Chain Partner Under Johor–Singapore SEZ",
+      "summary": "Kuala Lumpur, 7 May 2026 : Malaysian Investment Development Authority (MIDA) reaffirmed its role as a key facilitator in strengthening Malaysia’s semiconductor supply chain ecosystem through the Micron-OCBC Johor–Singapore Special Economic Zone (JS-SEZ) Supplier Event.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-anchors-malaysia-as-a-strategic-semiconductor-supply-chain-partner-under-johor-singapore-sez/"
+    }
+  ],
+  "LOCAL_CHAMPIONS_10": [
+    {
+      "id": "t2-1",
+      "date": "24 June 2026",
+      "title": "MIDA-GreatASIC Value Chain Programme Strengthens Malaysia’s Semiconductor Ecosystem Through Strategic Industry Collaboration",
+      "summary": "Kuala Lumpur, 24 June 2026 – The Malaysian Investment Development Authority (MIDA) today hosted the MIDA-GreatAsic Value Chain Programme , bringing together key stakeholders from government, industry and ecosystem partners to witness the exchange of a strategic collaboration between homegrown local ",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-greatasic-value-chain-programme-strengthens-malaysias-semiconductor-ecosystem-through-strategic-industry-collaboration/"
+    },
+    {
+      "id": "t2-2",
+      "date": "5 March 2025",
+      "title": "MIDA and ARM Limited Forge Agreement to Boost Malaysia’s Semiconductor Industry",
+      "summary": "First-Ever National Partnership with ARM Targets Semiconductor Design Capabilities, Talent Development, and Positions Malaysia As Asia’s IC Design Hub Kuala Lumpur, 5 March 2025 – The Malaysian Investment Development Authority (MIDA) and ARM Limited today announced a landmark national partnership th",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-and-arm-limited-forge-agreement-to-boost-malaysias-semiconductor-industry/"
+    },
+    {
+      "id": "t2-3",
+      "date": "16 March 2022",
+      "title": "JF Technology Announced the Establishment of Test Contacting Centre of Excellence in Selangor, With an Investment of RM40 million",
+      "summary": "KUALA LUMPUR, 16 March 2022 – JF Technology Berhad, a leading innovator and manufacturer of high-performance test contacting solutions for global integrated circuit (IC) makers, announced the establishment of its Test Contacting Centre of Excellence in Kota Damansara, Selangor, with an investment of RM40 million.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/jf-technology-announced-the-establishment-of-test-contacting-centre-of-excellence-in-selangor-with-an-investment-of-rm40-million/"
+    },
+    {
+      "id": "t2-4",
+      "date": "18 June 2026",
+      "title": "Winner Sky Technology Celebrates Grand Opening of New Manufacturing Facility in Penang",
+      "summary": "Penang, Malaysia, 18 June 2026 – Winner Sky Technology Sdn. Bhd. officially opened its new 60,000-square-foot manufacturing facility in Batu Kawan, Penang on 4 June 2026, marking a significant step in the company’s growth trajectory.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/winner-sky-technology-celebrates-grand-opening-of-new-manufacturing-facility-in-penang/"
+    },
+    {
+      "id": "t2-5",
+      "date": "17 July 2026",
+      "title": "Government, Banking and Industry Unite to Advance Melaka’s Semiconductor Future",
+      "summary": "Industry leaders, policymakers and ecosystem partners gather to discuss Melaka’s semiconductor ambitions, strengthen industry collaboration and accelerate sustainable growth within Malaysia’s semiconductor ecosystem.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/government-banking-and-industry-unite-to-advance-melakas-semiconductor-future/"
+    }
+  ],
+  "GLOBAL_RD_HUB": [
+    {
+      "id": "t3-1",
+      "date": "19 January 2026",
+      "title": "Syntiant Launches New Manufacturing and R&D Campus in Penang, Doubling Production Capacity and Creating 800 High-Tech Jobs",
+      "summary": "SEBERANG PRAI, Penang, 19 January 2026 – Syntiant Corp., a global provider of low-power artificial intelligence (AI) solutions officially opened its new manufacturing and research and development (R&D) campus in Penang today.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/syntiant-launches-new-manufacturing-and-rd-campus-in-penang-doubling-production-capacity-and-creating-800-high-tech-jobs/",
+      "facility_slug": "syntiant-penang",
+      "entity_linked": "Syntiant AI"
+    },
+    {
+      "id": "t3-2",
+      "date": "27 January 2026",
+      "title": "congatec Expands Penang R&D Presence, Anchoring High-Value Embedded Computing Capabilities in Malaysia",
+      "summary": "TAIPEI CITY, Taiwan / PENANG, Malaysia, 27 January 2026 – congatec, one of the global leaders in embedded and edge computing technology, announced the establishment of its new subsidiary in Penang, Malaysia, marking a strategic expansion of its engineering and research footprint in Asia.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/congatec-expands-penang-rd-presence-anchoring-high-value-embedded-computing-capabilities-in-malaysia/"
+    },
+    {
+      "id": "t3-3",
+      "date": "14 August 2025",
+      "title": "AMD Expands R&D Footprint with State-Of-The-Art Malaysian Facility",
+      "summary": "The 209,000 square foot office space is designed to host over 1,200 employees and include a state-of-the-art engineering lab space to support semiconductor design Penang – August 14, 2025 – AMD (NASDAQ: AMD) today inaugurated its new state-of-the-art office and engineering lab facility in Bayan Lepas, Penang.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/amd-expands-rd-footprint-with-state-of-the-art-malaysian-facility/"
+    },
+    {
+      "id": "t3-4",
+      "date": "5 May 2026",
+      "title": "AIXTRON’s New Facility in Penang Reinforces Malaysia’s Position as Important Hub for Advanced Semiconductor Manufacturing",
+      "summary": "Kuala Lumpur, May 5, 2026 – AIXTRON SE (FSE: AIXA) concludes agreement on greenfield manufacturing facility in Penang, Malaysia, with the Malaysian Investment Development Authority (MIDA) at SEMICON Southeast Asia 2026.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/aixrons-new-facility-in-penang-reinforces-malaysias-position-as-important-hub-for-advanced-semiconductor-manufacturing/",
+      "facility_slug": "aixtron-penang",
+      "entity_linked": "Aixtron"
+    },
+    {
+      "id": "t3-5",
+      "date": "5 May 2026",
+      "title": "SEMICON Southeast Asia 2026 Officially Launches in Kuala Lumpur, Highlighting Shifts in Global Semiconductor Supply Chains",
+      "summary": "The official ceremony underscores Southeast Asia’s growing role in the global semiconductor value chain through collaboration, innovation and ecosystem-wide partnerships KUALA LUMPUR, Malaysia, 5 May 2026 – SEMICON Southeast Asia (SEMICON SEA) 2026 was officially launched today at the Malaysia Inter",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/semicon-southeast-asia-2026-officially-launches-in-kuala-lumpur-highlighting-shifts-in-global-semiconductor-supply-chains/"
+    }
+  ],
+  "TALENT_60K_ENGINEERS": [
+    {
+      "id": "t4-1",
+      "date": "7 May 2026",
+      "title": "MIDA Positions Talent at the Centre of Malaysia’s Semiconductor Growth",
+      "summary": "As SEMICON SEA 2026 closes, industry-led platforms and a new generation of engineers anchor Malaysia’s push for a future-ready semiconductor workforce KUALA LUMPUR, Malaysia, 7 May 2026 – The Malaysian Investment Development Authority (MIDA) is strengthening Malaysia’s semiconductor ecosystem throug",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-positions-talent-at-the-centre-of-malaysias-semiconductor-growth/"
+    },
+    {
+      "id": "t4-2",
+      "date": "7 January 2022",
+      "title": "Micron Invests RM1 Million to Support Research at Local Universities",
+      "summary": "Kuala Lumpur, 7 January 2022 — Micron Technology, Inc. (Nasdaq: MU), today announced an investment of RM1 million to strengthen collaboration, research and development (R&D) projects with local universities over the next five years.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/micron-invests-rm1-million-to-support-research-at-local-universities/",
+      "facility_slug": "micron-memory-malaysia",
+      "entity_linked": "Micron Technology"
+    },
+    {
+      "id": "t4-3",
+      "date": "25 April 2024",
+      "title": "Ray Tech (Malaysia) Sdn. Bhd. Establishes Its State-Of-The-Art Smart Industrial X-Ray Inspection Specialist Plant in Johor, Malaysia",
+      "summary": "JOHOR, 25 April 2024 – Ray Tech (Malaysia) Sdn. Bhd., a subsidiary company under the parent company Unicomp Technology China, announced the grand opening of its state-of-the-art Smart Industrial X-Ray Inspection Specialist Plant in Johor, their first entity in Malaysia.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/ray-tech-malaysia-sdn-bhd-establishes-its-state-of-the-art-smart-industrial-x-ray-inspection-specialist-plant-in-johor-malaysia/"
+    },
+    {
+      "id": "t4-4",
+      "date": "16 June 2022",
+      "title": "AEM to Create Over 300 Additional Jobs with the Expansion of its Singapore, Malaysian and the US Operations",
+      "summary": "Singapore, 16 June 2022 – AEM, a global leader in test innovation, today announced its expansion plans.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/aem-to-create-over-300-additional-jobs-with-the-expansion-of-its-singapore-malaysian-and-the-us-operations/"
+    }
+  ],
+  "FISCAL_INCENTIVE_RM25B": [
+    {
+      "id": "t5-1",
+      "date": "3 June 2020",
+      "title": "Bosch Malaysia to set up new plant in Penang",
+      "summary": "Construction of new semiconductors test center starts 2021 Bosch, a leading global supplier of technology and services, has announced the signing of a Sales and Purchase Agreement (SPA) with the Penang Development Corporation for land in the Batu Kawan Industrial Park in Penang.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/bosch-malaysia-to-set-up-new-plant-in-penang/",
+      "facility_slug": "bosch-semiconductor-batu-kawan",
+      "entity_linked": "Bosch Malaysia"
+    },
+    {
+      "id": "t5-2",
+      "date": "9 August 2022",
+      "title": "Ferrotec Holds Groundbreaking Ceremony for Its New Factory In Kedah, Malaysia",
+      "summary": "The work begins on a new facility aimed at expanding the Company’s position as a global leader in the manufacturing and assembly of cutting-edge materials in the semiconductor manufacturing equipment field.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/ferrotec-holds-groundbreaking-ceremony-for-its-new-factory-in-kedah-malaysia/",
+      "facility_slug": "ferrotec-kulim",
+      "entity_linked": "Ferrotec Manufacturing"
+    },
+    {
+      "id": "t5-3",
+      "date": "30 April 2025",
+      "title": "Sustio, a SIMMTECH Group Company, Completes Its RM326 Million Phase 2 Expansion",
+      "summary": "Doubles HDI Manufacturing Capacity by Establishing Second Facility in Batu Kawan Batu Kawan, Penang, Malaysia, 30 April, 2025 – Sustio Sdn, Bhd. (Sustio) inaugurated its second operations facility in Batu Kawan, Penang.",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/sustio-a-simmtech-group-company-completes-its-rm326-million-phase-2-expansion/",
+      "facility_slug": "sustio-simmtech-batu-kawan",
+      "entity_linked": "Simmtech Sustio"
+    },
+    {
+      "id": "t5-4",
+      "date": "30 January 2026",
+      "title": "MIDA Stands Ready to Implement New Outcome-Based Incentive Framework From 1 March",
+      "summary": "Kuala Lumpur, 30 January 2026 – Pursuant to the announcement made by the Ministry of Investment, Trade and Industry (MITI) on 29 January 2026, the Malaysian Investment Development Authority (MIDA) stands ready to operationalise the New Incentive Framework (NIF) from 1 March 2026, marking a shift tow",
+      "source_name": "MIDA Media Release",
+      "source_url": "https://www.mida.gov.my/media-release/mida-stands-ready-to-implement-new-outcome-based-incentive-framework-from-1-march/"
+    }
+  ]
+}

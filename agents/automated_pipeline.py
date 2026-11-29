@@ -4,7 +4,7 @@
 Flow:
   1. Collect news: publisher RSS feeds + MIDA media releases (free, see
      config/news-sources.json) and optionally Serper.dev.
-     Skip URLs already in `nss_news_updates` or previously rejected (local cache).
+     Skip URLs already in `data/nss_news.json` or previously rejected (local cache).
   2. Relevance + linking: keyword filter and a gazetteer of existing facilities
      (no LLM), plus NSS-target keyword classification.
   3. Optional LLM audit (AUDIT_PROVIDER): `ollama` (free, local GPU) or `claude`
@@ -12,15 +12,13 @@ Flow:
   4. New facilities proposed by an LLM are written to a review file by default
      (`--new-facilities review`); with `insert` they are geocoded (Nominatim,
      Malaysia only, no fallback pin) and upserted. Existing rows are never overwritten.
-  5. Upsert the article into `nss_news_updates` (on_conflict=source_url).
+  5. Upsert the article into `data/nss_news.json` (keyed by source_url).
 
 Usage:
   python agents/automated_pipeline.py --dry-run --limit 10 -v
   python agents/automated_pipeline.py --provider ollama --new-facilities review
 
 Environment (from <repo>/.env.local when present):
-  DATA_BACKEND     local | supabase (default: local unless Supabase credentials are set)
-  NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   only for the supabase backend
   AUDIT_PROVIDER   auto | rules | ollama | claude   (default auto)
   NEWS_SOURCES     comma list of ids in config/news-sources.json, rss, serper  (default rss,mida)
   OLLAMA_HOST, OLLAMA_MODEL                          (default localhost, qwen2.5:7b)
@@ -81,13 +79,6 @@ def clean_capabilities(caps: list[str]) -> list[str]:
 
 log = logging.getLogger("nss_pipeline")
 
-try:
-    from supabase import Client, create_client
-except ImportError:  # pragma: no cover
-    Client = object  # type: ignore[misc,assignment]
-    create_client = None  # type: ignore[assignment]
-
-
 # --- HELPERS ---------------------------------------------------------------
 
 
@@ -103,6 +94,14 @@ def summarize_text(text: str, title: str, limit: int = 320) -> str:
     return (cut[: end + 1] if end > limit * 0.5 else cut.rsplit(" ", 1)[0] + "…").strip()
 
 
+def entity_for(match: "Match | None") -> tuple[str | None, str]:
+    """(facility_slug, entity label). A company label is only shown with a resolved site;
+    unresolved matches (e.g. "Hong Leong" parent of Carsem on a bank story) get the neutral label."""
+    if match and match.facility_slug:
+        return match.facility_slug, match.entity_name
+    return None, FALLBACK_ENTITY
+
+
 def relink_local_news(store: "LocalStore", gaz: Gazetteer) -> int:
     """Re-run facility matching on stored news (after rule or facility changes)."""
     from nss_pipeline.sources import _TITLE_PREFIX, _clean_summary  # same cleaners as ingestion
@@ -115,8 +114,8 @@ def relink_local_news(store: "LocalStore", gaz: Gazetteer) -> int:
             row["title"], row["summary"] = title, summary
             changed += 1
         m = gaz.match_article(row.get("title", ""), row.get("summary", ""))
-        slug, entity = (m.facility_slug, m.entity_name) if m else (None, row.get("entity_linked") or FALLBACK_ENTITY)
-        if row.get("facility_slug") != slug or (m and row.get("entity_linked") != entity):
+        slug, entity = entity_for(m)
+        if row.get("facility_slug") != slug or row.get("entity_linked") != entity:
             row["facility_slug"], row["entity_linked"] = slug, entity
             changed += 1
     if changed and not store.dry_run:
@@ -188,65 +187,10 @@ class Geocoder:
 # --- DATABASE --------------------------------------------------------------
 
 
-class Store:
-    def __init__(self, db: Client | None, dry_run: bool) -> None:
-        self.db = db
-        self.dry_run = dry_run or db is None
-        self.errors = 0
-
-    def _paged(self, table: str, columns: str) -> list[dict]:
-        if self.db is None:
-            return []
-        rows: list[dict] = []
-        start, size = 0, 1000
-        while True:
-            page = self.db.table(table).select(columns).range(start, start + size - 1).execute().data or []
-            rows.extend(page)
-            if len(page) < size:
-                return rows
-            start += size
-
-    def known_urls(self) -> set[str]:
-        return {r["source_url"] for r in self._paged("nss_news_updates", "source_url") if r.get("source_url")}
-
-    def facilities(self) -> list[Facility]:
-        return [
-            Facility(r["slug"], r.get("name") or "", r.get("parent_company") or "", r.get("state") or "",
-                     r.get("industrial_zone") or "", int(r.get("estimated_workforce") or 0))
-            for r in self._paged("semiconductor_facilities",
-                                 "slug,name,parent_company,state,industrial_zone,estimated_workforce")
-            if r.get("slug")
-        ]
-
-    def upsert_news(self, row: dict) -> bool:
-        if self.dry_run:
-            log.info("[dry-run] nss_news_updates %s", json.dumps(row, ensure_ascii=False))
-            return True
-        try:
-            self.db.table("nss_news_updates").upsert(row, on_conflict="source_url").execute()
-            return True
-        except Exception as exc:  # postgrest.APIError / httpx errors
-            self.errors += 1
-            log.error("nss_news_updates upsert failed for %s: %s", row["source_url"], exc)
-            return False
-
-    def upsert_facility(self, payload: dict) -> bool:
-        if self.dry_run:
-            log.info("[dry-run] agent_upsert_facility %s", json.dumps(payload, ensure_ascii=False))
-            return True
-        try:
-            self.db.rpc("agent_upsert_facility", payload).execute()
-            return True
-        except Exception as exc:
-            self.errors += 1
-            log.error("agent_upsert_facility failed for %s: %s", payload["p_slug"], exc)
-            return False
-
-
 class LocalStore:
     """JSON-file backend (data/facilities.json, data/nss_news.json): free, no database.
 
-    The web app reads the same files when DATA_BACKEND=local. Writes are atomic
+    The web app reads the same files at build time. Writes are atomic
     (temp file + rename) so the site never reads a half-written file.
     """
 
@@ -303,27 +247,9 @@ class LocalStore:
         return True
 
 
-def make_store(dry_run: bool) -> Store | LocalStore:
-    backend = os.environ.get("DATA_BACKEND")
-    has_supabase = bool(os.environ.get("NEXT_PUBLIC_SUPABASE_URL") and os.environ.get("SUPABASE_SERVICE_ROLE_KEY"))
-    if backend == "local" or (backend is None and not has_supabase):
-        log.info("Data backend: local JSON files in %s", DATA_DIR)
-        return LocalStore(DATA_DIR, dry_run)
-    log.info("Data backend: Supabase")
-    return Store(connect(dry_run), dry_run)
-
-
-def connect(dry_run: bool) -> Client | None:
-    url, key = os.environ.get("NEXT_PUBLIC_SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
-    if url and key and create_client is not None:
-        return create_client(url, key)
-    if dry_run:
-        log.warning("Supabase not configured; dry run won't de-duplicate or link to existing facilities.")
-        return None
-    raise SystemExit("NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required (or use --dry-run).")
-
-
-# --- COLLECTION ------------------------------------------------------------
+def make_store(dry_run: bool) -> LocalStore:
+    log.info("Data store: JSON files in %s", DATA_DIR)
+    return LocalStore(DATA_DIR, dry_run)
 
 
 def collect(sources: list[str], fetcher: Fetcher, gaz: Gazetteer, skip: set[str], seen: SeenCache,
@@ -400,7 +326,7 @@ def facility_payload(audit: SemiconductorEntityAudit, item: NewsItem, lng: float
         "p_longitude": lng,
         "p_latitude": lat,
         "p_description": f"Extracted via NSS pipeline [{item.nss_target}]: {item.title}",
-        "p_website_url": None,  # the article URL belongs in nss_news_updates, not as the company website
+        "p_website_url": None,  # the article URL belongs in the news row, not as the company website
         "p_capabilities": clean_capabilities(audit.capabilities),
         "p_is_nss_champion": audit.is_nss_champion,
     }
@@ -415,7 +341,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="Comma list of source ids from config/news-sources.json, 'rss' (all feeds), 'serper'")
     p.add_argument("--new-facilities", choices=("review", "insert", "skip"), default="review",
                    help="What to do with LLM-proposed facilities not yet in the DB (default: review file).")
-    p.add_argument("--relink", action="store_true", help="Only re-match stored news to facilities (local backend), then exit.")
+    p.add_argument("--relink", action="store_true", help="Only re-match stored news to facilities, then exit.")
     p.add_argument("--verbose", "-v", action="store_true")
     args = p.parse_args(argv)
     if args.limit < 1:
@@ -431,17 +357,9 @@ def run(args: argparse.Namespace) -> int:
     geocoder = Geocoder(os.environ.get("NOMINATIM_USER_AGENT") or DEFAULT_NOMINATIM_USER_AGENT)
     seen = SeenCache(CACHE_FILE)
 
-    try:
-        facilities, known = store.facilities(), store.known_urls()
-    except Exception as exc:
-        if not args.dry_run:
-            raise
-        log.warning("Could not read Supabase (%s); dry run continues without existing data.", str(exc)[:120])
-        facilities, known = [], set()
+    facilities, known = store.facilities(), store.known_urls()
     gaz = Gazetteer(facilities)
     if args.relink:
-        if not isinstance(store, LocalStore):
-            raise SystemExit("--relink is only supported for the local backend.")
         log.info("Relinked %d news rows.", relink_local_news(store, gaz))
         return 0
     skip = known | seen.urls
@@ -465,7 +383,7 @@ def run(args: argparse.Namespace) -> int:
             seen.add(item.link)
             continue
 
-        entity, slug = (match.entity_name, match.facility_slug) if match else (FALLBACK_ENTITY, None)
+        slug, entity = entity_for(match)
 
         if auditor is not None:
             audit = auditor.audit(item)
@@ -476,7 +394,7 @@ def run(args: argparse.Namespace) -> int:
             if audit is not None:
                 existing = gaz.match(f"{audit.name} {audit.parent_company}")
                 if existing:
-                    entity, slug = existing.entity_name, existing.facility_slug
+                    slug, entity = entity_for(existing)
                 else:
                     entity, slug = audit.name, None
                     stats["new_proposed"] += 1
@@ -510,13 +428,12 @@ def run(args: argparse.Namespace) -> int:
         log.info("Wrote %d new-facility candidates for review: %s", len(candidates), CANDIDATES_FILE)
     if not args.dry_run:
         seen.save()
-        if isinstance(store, LocalStore):
-            STATUS_FILE.write_text(json.dumps({
-                "last_run": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "provider": auditor.name if auditor else "rules",
-                "new_by_source": per_source,
-                **stats,
-            }, indent=2) + "\n")
+        STATUS_FILE.write_text(json.dumps({
+            "last_run": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "provider": auditor.name if auditor else "rules",
+            "new_by_source": per_source,
+            **stats,
+        }, indent=2) + "\n")
 
     log.info("Done: %s, db_errors=%d", ", ".join(f"{k}={v}" for k, v in stats.items()), store.errors)
     return 1 if store.errors else 0

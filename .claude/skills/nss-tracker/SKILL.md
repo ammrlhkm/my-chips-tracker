@@ -6,19 +6,21 @@ description: Maintain National Semiconductor Strategy (NSS) headline targets, pr
 # NSS tracker
 
 ## Sources of data
-- **Baseline:** `src/data/nss-targets.ts`. Five `NSS_TARGETS` (RM500B investment, 10 local champions, global R&D hub, 60k engineers, RM25B fiscal) plus `NSS_NEWS_FEED` keyed by `NSSTargetCategory`. Update `NSS_DATA_AS_OF` when you edit the figures.
-- **Live:** Supabase `nss_news_updates`, written by the ingestion pipeline. Its default free source is MIDA media releases, which always pass the filter below; the `nss_target` comes from keyword classification, so spot-check it. `loadNssTargets()` in `src/lib/data.ts` merges rows whose `source_url` matches `VERIFIED_SOURCE_PATTERN` (`/media-release/`, i.e. MIDA press releases). It de-dupes on `source_url` across all targets (curated wins) and sorts by date, newest first.
-- `GET /api/nss-milestones` (ISR 10 min) returns `NSSHeadlineTarget[]`.
+- **Targets:** `src/data/nss-targets.ts`: five `NSS_TARGETS` with `current_achievement`, `progress_percent` (`number | null`), `progress_is_proxy`, `achievement_sources[]`. Update `NSS_DATA_AS_OF` when you edit them.
+- **Curated releases:** `data/nss_curated.json` (category → items), imported as `NSS_NEWS_FEED`. Rebuild/verify with `venv/bin/python agents/scripts/fix_curated_nss_feed.py`: title + date from MIDA's listing, summary from the release, unknown facility slugs dropped.
+- **Agent news:** `data/nss_news.json`. `loadNssTargets()` merges rows from hosts in `config/news-sources.json`, de-dupes on `source_url` (curated wins, but borrows the agent's `facility_slug` if it has none) and sorts newest first.
+- The targets + news are **built into each static page** (prop `nssTargets`); `GET /api/nss-milestones` (static) returns the same data for outside use.
 
 ## Rules
 - Every update needs a real, article-level `source_url`. No homepages or category pages.
-- Keep `current_achievement` text and `progress_percent` consistent. Progress figures are editorial estimates, so cite the source in an update item.
+- **Never estimate progress.** `progress_percent` stays `null` (UI shows "no official data") unless an official figure exists; a figure derived from official numbers must set `progress_is_proxy: true` and say so in `current_achievement`. Every indicator lists `achievement_sources` (official URLs). As of 2026-11 MIDA publishes no cumulative NSS tally; quarterly "approved investments" releases (E&E figures) are the best source.
+- Don't trust dates/summaries from memory: verify against the MIDA listing (`list_mida_releases`).
 - Set `facility_slug` on an update when it concerns a mapped site. That links it in the modal and shows it in the facility drawer.
 - `date` is free text (`"May 2024"`), and sorting uses `Date.parse`. Keep it parseable (month + year).
 - The 3 NSS phases are static copy in `NSSFrameworkModal.tsx`.
-- The legacy `nss_milestones` table (`supabase/seeds/seed_nss_progress_schema.sql`) is **not read by the app**.
 
 ## Changelog
 - 2026-11-29: Moved the static feed out of the route into `src/data/nss-targets.ts`. Dropped the legacy alias fields (`goal_number`, `pillar`, `lead_agency_or_hub` → `lead_agency`). Removed the fabricated 50% progress fallback. Facility drawer now shows linked news.
 - 2026-11-29: Pipeline now ingests MIDA releases by default (free), so live items appear in the modal without any paid API.
 - 2026-11-29: Live news is no longer limited to `/media-release/`. Any host in `config/news-sources.json` is trusted. Remapped curated slugs to existing facilities (TF-AMD, Bosch, Micron); 10 of 16 curated items now link.
+- 2026-11-29: Replaced unsourced progress figures (RM319.5B, 4 champions, 25k engineers, RM14.2B) with sourced indicators; only Target 1 has a (proxy) percentage: RM125.1B approved E&E investment 2024–9M 2026 ≈ 25%. Rebuilt the curated feed from MIDA (most dates were wrong, 6 slugs pointed at non-existent facilities, one off-topic item dropped) into `data/nss_curated.json`. News is now server-rendered into every page; no client fetch, no loading/error states.

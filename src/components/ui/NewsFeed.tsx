@@ -7,9 +7,7 @@ import { cn } from '@/lib/cn';
 import type { NSSHeadlineTarget, NSSTargetCategory, SemiconductorFacility } from '@/lib/types';
 
 interface NewsFeedProps {
-  targets: NSSHeadlineTarget[] | null;
-  error: string | null;
-  onRetry: () => void;
+  targets: NSSHeadlineTarget[];
   knownSlugs: Map<string, SemiconductorFacility>;
   onSelectFacility: (slug: string) => void;
 }
@@ -27,27 +25,15 @@ function dateValue(d: string): number {
   return Number.isNaN(t) ? -Infinity : t;
 }
 
-export default function NewsFeed({ targets, error, onRetry, knownSlugs, onSelectFacility }: NewsFeedProps) {
+export default function NewsFeed({ targets, knownSlugs, onSelectFacility }: NewsFeedProps) {
   const [target, setTarget] = useState<NSSTargetCategory | 'ALL'>('ALL');
 
   const items = useMemo(() => {
-    const all = (targets ?? []).flatMap((t) => t.updates.map((u) => ({ ...u, category: t.category })));
+    const all = targets.flatMap((t) => t.updates.map((u) => ({ ...u, category: t.category })));
     return all
       .filter((u) => target === 'ALL' || u.category === target)
       .sort((a, b) => dateValue(b.date) - dateValue(a.date));
   }, [targets, target]);
-
-  if (error) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-2 p-4 text-xs text-rose-400">
-        <p>Could not load news: {error}</p>
-        <button type="button" onClick={onRetry} className="rounded border border-line px-2 py-1 text-muted hover:bg-panel-2">
-          Retry
-        </button>
-      </div>
-    );
-  }
-  if (!targets) return <div className="flex flex-1 items-center justify-center text-xs text-subtle">Loading news…</div>;
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">

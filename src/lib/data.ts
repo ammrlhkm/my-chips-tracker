@@ -1,26 +1,16 @@
 // src/lib/data.ts
-// Server-side data loaders shared by the page (SSR/ISR) and API routes.
+// Server-side data loaders shared by the static pages and API routes.
 import 'server-only';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NSS_TARGETS } from '@/data/nss-targets';
 import newsSources from '../../config/news-sources.json';
 import { normalizeFacilityRow } from './facilities';
-import { getSupabase } from './supabase/server';
 import type { NSSGoalUpdate, NSSHeadlineTarget, SemiconductorFacility } from './types';
 
 export type LoadResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
 
-/**
- * `local` (default when Supabase isn't configured): read data/*.json, which the
- * local agent keeps up to date. `supabase`: read from the Supabase project.
- */
-export function dataBackend(): 'local' | 'supabase' {
-  const explicit = process.env.DATA_BACKEND;
-  if (explicit === 'local' || explicit === 'supabase') return explicit;
-  return getSupabase() ? 'supabase' : 'local';
-}
-
+/** All data lives in data/*.json, committed by the news agent; read at build time. */
 const DATA_DIR = path.join(process.cwd(), 'data');
 
 async function readJson(file: string): Promise<unknown[] | null> {
@@ -41,28 +31,9 @@ function toFacilities(rows: Record<string, unknown>[]): SemiconductorFacility[] 
 }
 
 export async function loadFacilities(): Promise<LoadResult<SemiconductorFacility[]>> {
-  if (dataBackend() === 'local') {
-    const rows = await readJson('facilities.json');
-    if (!rows) return { ok: false, status: 503, error: 'Local data file data/facilities.json is missing or invalid.' };
-    return { ok: true, data: toFacilities(rows as Record<string, unknown>[]) };
-  }
-
-  const supabase = getSupabase();
-  if (!supabase) {
-    return {
-      ok: false,
-      status: 503,
-      error: 'Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.',
-    };
-  }
-
-  const { data, error } = await supabase.rpc('get_facilities_geojson');
-  if (error) {
-    console.error('[loadFacilities] Supabase RPC error:', error);
-    return { ok: false, status: 502, error: `Database query failed: ${error.message}` };
-  }
-
-  return { ok: true, data: toFacilities(Array.isArray(data) ? (data as Record<string, unknown>[]) : []) };
+  const rows = await readJson('facilities.json');
+  if (!rows) return { ok: false, status: 503, error: 'Data file data/facilities.json is missing or invalid.' };
+  return { ok: true, data: toFacilities(rows as Record<string, unknown>[]) };
 }
 
 /**
@@ -103,21 +74,21 @@ interface NewsRow {
 }
 
 async function loadNewsRows(): Promise<NewsRow[]> {
-  if (dataBackend() === 'local') return ((await readJson('nss_news.json')) ?? []) as NewsRow[];
-  const supabase = getSupabase();
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from('nss_news_updates')
-    .select('id, nss_target, date, title, summary, source_name, source_url, entity_linked, facility_slug')
-    .order('created_at', { ascending: false })
-    .limit(500);
-  if (error) console.error('[loadNssTargets] falling back to baseline:', error.message);
-  return (data as NewsRow[] | null) ?? [];
+  return ((await readJson('nss_news.json')) ?? []) as NewsRow[];
 }
 
 export async function loadNssTargets(): Promise<NSSHeadlineTarget[]> {
-  const baseline = NSS_TARGETS.map((t) => ({ ...t, updates: [...t.updates].sort(byDateDesc) }));
   const data = await loadNewsRows();
+  // Curated items borrow the agent's facility link for the same article when they have none.
+  const slugByUrl = new Map(
+    data.filter((r) => r.facility_slug).map((r) => [r.source_url.replace(/\/$/, ''), r.facility_slug as string]),
+  );
+  const baseline = NSS_TARGETS.map((t) => ({
+    ...t,
+    updates: t.updates
+      .map((u) => (u.facility_slug ? u : { ...u, facility_slug: slugByUrl.get(u.source_url.replace(/\/$/, '')) }))
+      .sort(byDateDesc),
+  }));
 
   // Curated URLs win everywhere, even if live data filed them under another target.
   const known = new Set(baseline.flatMap((t) => t.updates.map((u) => u.source_url.replace(/\/$/, ''))));
@@ -154,7 +125,7 @@ export interface AgentStatus {
   new_by_source?: Record<string, number>;
 }
 
-/** Written by the local agent after each run (local backend only). */
+/** Written by the news agent after each run. */
 export async function loadAgentStatus(): Promise<AgentStatus | null> {
   try {
     return JSON.parse(await readFile(path.join(DATA_DIR, 'agent_status.json'), 'utf8')) as AgentStatus;
