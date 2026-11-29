@@ -24,7 +24,24 @@ const num = (v: unknown): number | undefined => {
   return Number.isFinite(n) ? n : undefined;
 };
 
+/**
+ * Capabilities are kebab-case tags ("rtl-verification"). Normalise casing and
+ * separators, drop segment codes ("IC_DESIGN" duplicates the segment badge), dedupe.
+ */
+function cleanCapabilities(caps: string[]): string[] {
+  const segments = new Set<string>(INDUSTRY_SEGMENTS);
+  const out = caps
+    .filter((c) => !segments.has(c.trim().toUpperCase()))
+    .map((c) => c.trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''))
+    .filter(Boolean);
+  return [...new Set(out)];
+}
+
 function parseCapabilities(v: unknown): string[] {
+  return cleanCapabilities(rawCapabilities(v));
+}
+
+function rawCapabilities(v: unknown): string[] {
   if (Array.isArray(v)) return v.map(String).filter(Boolean);
   if (typeof v === 'string' && v.trim()) {
     const s = v.trim();

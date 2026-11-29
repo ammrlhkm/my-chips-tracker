@@ -64,6 +64,21 @@ MY_LNG_MIN, MY_LNG_MAX = 99.6, 119.3
 MY_LAT_MIN, MY_LAT_MAX = 0.8, 7.5
 FALLBACK_ENTITY = "Malaysian semiconductor ecosystem"
 
+
+SEGMENT_CODES = {"IC_DESIGN", "WAFER_FAB", "OSAT_ATP", "ATE_EQUIPMENT", "MATERIALS_CHEMICALS", "R_AND_D_ACADEMIA", "DATA_CENTER_AI"}
+
+
+def clean_capabilities(caps: list[str]) -> list[str]:
+    """Kebab-case, lowercase, deduped tags; segment codes dropped (the segment is its own field)."""
+    out: list[str] = []
+    for c in caps:
+        if c.strip().upper() in SEGMENT_CODES:
+            continue
+        tag = re.sub(r"-+", "-", re.sub(r"[\s_]+", "-", c.strip().lower())).strip("-")
+        if tag and tag not in out:
+            out.append(tag)
+    return out
+
 log = logging.getLogger("nss_pipeline")
 
 try:
@@ -386,7 +401,7 @@ def facility_payload(audit: SemiconductorEntityAudit, item: NewsItem, lng: float
         "p_latitude": lat,
         "p_description": f"Extracted via NSS pipeline [{item.nss_target}]: {item.title}",
         "p_website_url": None,  # the article URL belongs in nss_news_updates, not as the company website
-        "p_capabilities": audit.capabilities,
+        "p_capabilities": clean_capabilities(audit.capabilities),
         "p_is_nss_champion": audit.is_nss_champion,
     }
 

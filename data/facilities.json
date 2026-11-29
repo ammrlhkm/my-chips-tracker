@@ -90,9 +90,8 @@
     "year_established": 1995,
     "estimated_workforce": 1200,
     "capabilities": [
-      "IC_DESIGN",
       "fpga-design",
-      "RTL-verification",
+      "rtl-verification",
       "physical-design",
       "ip-core-development"
     ],
@@ -192,7 +191,6 @@
     "year_established": 1994,
     "estimated_workforce": 800,
     "capabilities": [
-      "IC_DESIGN",
       "custom-analog",
       "signal-chain-design",
       "mixed-signal-asic",
@@ -632,7 +630,6 @@
     "year_established": 2018,
     "estimated_workforce": 130,
     "capabilities": [
-      "IC_DESIGN",
       "fpga-chip-design",
       "ip-core-development"
     ],
@@ -656,7 +653,6 @@
     "year_established": 2024,
     "estimated_workforce": 50,
     "capabilities": [
-      "IC_DESIGN",
       "fpga-architecture",
       "logic-synthesis",
       "quantum-fabric"
@@ -1024,8 +1020,7 @@
     "year_established": 2016,
     "estimated_workforce": 120,
     "capabilities": [
-      "IC_DESIGN",
-      "ASIC",
+      "asic-design",
       "soc-verification",
       "rtl-design",
       "dft-verification"
@@ -1400,7 +1395,6 @@
     "year_established": 2024,
     "estimated_workforce": 80,
     "capabilities": [
-      "IC_DESIGN",
       "nand-controller-design",
       "flash-memory-ic",
       "pcie-ssd-controller"
@@ -1695,12 +1689,11 @@
     "year_established": 2014,
     "estimated_workforce": 320,
     "capabilities": [
-      "IC_DESIGN",
-      "ASIC",
+      "asic-design",
       "physical-design",
-      "DFI",
+      "dfi",
       "custom-analog",
-      "RTL-verification",
+      "rtl-verification",
       "finfet-nodes"
     ],
     "is_nss_champion": true,
@@ -1748,7 +1741,6 @@
     "year_established": 2015,
     "estimated_workforce": 250,
     "capabilities": [
-      "IC_DESIGN",
       "silicon-verification",
       "eda-layout"
     ],
@@ -1772,9 +1764,8 @@
     "year_established": 1998,
     "estimated_workforce": 450,
     "capabilities": [
-      "IC_DESIGN",
-      "ASIC",
-      "RTL-verification",
+      "asic-design",
+      "rtl-verification",
       "automotive-mcu-design",
       "custom-analog"
     ],
@@ -1994,8 +1985,7 @@
     "year_established": 2019,
     "estimated_workforce": 120,
     "capabilities": [
-      "IC_DESIGN",
-      "ASIC",
+      "asic-design",
       "hbm3-controller",
       "ai-accelerator",
       "finfet-nodes"
@@ -2045,7 +2035,6 @@
     "year_established": 2021,
     "estimated_workforce": 60,
     "capabilities": [
-      "IC_DESIGN",
       "silicon-verification",
       "pcie-gen6-ip",
       "dft-verification"
@@ -2445,7 +2434,6 @@
     "year_established": 2019,
     "estimated_workforce": 45,
     "capabilities": [
-      "IC_DESIGN",
       "rad-hard-asic",
       "custom-analog",
       "mixed-signal-ic",
