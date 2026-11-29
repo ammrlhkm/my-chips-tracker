@@ -175,14 +175,26 @@ class Gazetteer:
                 return True
         return False
 
+    def match_article(self, title: str, body: str = "") -> Match | None:
+        """The company in the headline is the subject; the body often names partners
+        or customers, so it is only consulted when the title matches nothing.
+        Location hints for multi-site companies come from title + body."""
+        if self._best(title, f"{title} {body}") is not None:
+            return self._best(title, f"{title} {body}")
+        return self.match(f"{title} {body}")
+
     def match(self, text: str) -> Match | None:
         """Best facility for free text, preferring the longest alias and a mentioned location."""
+        return self._best(text, text)
+
+    def _best(self, text: str, context: str) -> Match | None:
         haystack = f" {normalize(text)} "
         hits = [(alias, ids) for alias, ids in self._aliases.items() if self._present(alias, haystack, text)]
         if not hits:
             return None
         alias, ids = max(hits, key=lambda h: (len(h[0]), -len(h[1])))
         candidates = [self.facilities[i] for i in ids]
+        haystack = f" {normalize(context)} "
         if len(candidates) > 1:
             located = [
                 f for f in candidates

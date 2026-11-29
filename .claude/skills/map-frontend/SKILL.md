@@ -40,3 +40,13 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 - 2026-11-29: Full rewrite. Single server fetch, shared lib (`segments`, `facilities`, `filters`, `csv`, `data`), legend, faceted filters, deep links, XSS-safe tooltip, mobile layout. Removed StatsBar, HeaderNavigation, EditorialHeader, LeftSidebar, NSSProgressBanner.
 - 2026-11-29: `src/lib/data.ts` gained `dataBackend()`. `local` reads `data/facilities.json` + `data/nss_news.json` via fs; `supabase` keeps the RPC path. NSS live news is de-duplicated across all targets (curated entries win).
 - 2026-11-29: Added the News tab, Insights modal, nearby facilities, per-facility news badges and a "News updated X ago" header. NSS news is fetched on mount. Live news is filtered by the hosts in `config/news-sources.json`. The segment palette fails the deuteranopia check (IC Design purple vs Wafer Fab blue, ΔE 1.3); colours are mandated, so always pair them with text labels.
+
+## Design system (2026-11-29 redesign)
+- Layout: `MapView` is full-bleed (`absolute inset-0`). A `pointer-events-none` overlay holds the floating `AppHeader` (glass) and `FilterSidebar` (glass-strong). `MapLegend` is a centred chip bar at the bottom (legend + segment filter, short labels from `SEGMENTS[s].short`). `FacilityDetailDrawer` is a floating card below the header on desktop and keeps the map clickable. `WelcomeCard` shows on first visit (`localStorage: welcome-dismissed-v1`).
+- Theme: `data-theme` on `<html>` is set before paint by the inline script in `layout.tsx` (default dark, `localStorage: theme`). `useTheme()` toggles it, and `MapView` swaps `dark-v11`/`light-v11` and re-adds its layers on `style.load`.
+- Map look: glow layer (`facility-glow`, `circle-blur`) under segment dots; clusters are glass discs with a gold ring. The view opens on Peninsular Malaysia; the globe button fits all of Malaysia. `usePanelPadding` tells fits/fly-tos which area the panels cover.
+- Keep the Mapbox logo and attribution visible: the sidebar stops at `lg:pb-11`, and the chip bar sits at `bottom-10` on mobile.
+- Mapbox paint gotcha: `['zoom']` must be the input of a top-level `interpolate`/`step`. Put per-feature factors inside each stop.
+- `useCountUp` animates the header KPIs (respects reduced motion).
+- Screenshot loop: `node shot.js <url> <png> [w] [h]` (Playwright in the scratchpad), with env `THEME=light`, `DISMISS=1`, `CLICK=<selector>`.
+- 2026-11-29: Redesigned to the dark glass UI with a light toggle, glowing markers, chip-bar legend, welcome card, animated KPIs and mobile header fixes. Fixed the NSS target label/percent layout.

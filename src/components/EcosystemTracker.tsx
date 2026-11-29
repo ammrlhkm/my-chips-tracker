@@ -10,6 +10,8 @@ import NSSFrameworkModal from '@/components/ui/NSSFrameworkModal';
 import InsightsModal from '@/components/ui/InsightsModal';
 import NewsFeed from '@/components/ui/NewsFeed';
 import MapLegend from '@/components/map/MapLegend';
+import WelcomeCard from '@/components/ui/WelcomeCard';
+import { useTheme } from '@/lib/theme';
 import { downloadCsv } from '@/lib/csv';
 import { applyFilters, EMPTY_FILTERS, isFiltered, summarize, toggle, type FacilityFilters } from '@/lib/filters';
 import type { IndustrySegment, NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
@@ -17,10 +19,30 @@ import type { IndustrySegment, NSSHeadlineTarget, SemiconductorFacility } from '
 // Mapbox touches `window` at import time — load it client-side only.
 const MapView = dynamic(() => import('@/components/map/MapView'), {
   ssr: false,
-  loading: () => (
-    <div className="flex h-full items-center justify-center text-sm text-slate-500">Loading map…</div>
-  ),
+  loading: () => null,
 });
+
+type Padding = { top: number; bottom: number; left: number; right: number };
+
+/** Map area covered by the floating panels, so fits and fly-tos land in view. */
+function usePanelPadding(drawerOpen: boolean): Padding {
+  const [pad, setPad] = useState<Padding>({ top: 130, bottom: 80, left: 420, right: 60 });
+  useEffect(() => {
+    const compute = () => {
+      const wide = window.innerWidth >= 1024;
+      setPad({
+        top: wide ? 130 : 140,
+        bottom: 80,
+        left: wide ? 420 : 24,
+        right: wide && drawerOpen ? 480 : wide ? 60 : 24,
+      });
+    };
+    compute();
+    window.addEventListener('resize', compute);
+    return () => window.removeEventListener('resize', compute);
+  }, [drawerOpen]);
+  return pad;
+}
 
 interface EcosystemTrackerProps {
   initialFacilities: SemiconductorFacility[];
@@ -42,6 +64,7 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
   const [nssError, setNssError] = useState<string | null>(null);
   const nssRequested = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const [theme, toggleTheme] = useTheme();
 
   const bySlug = useMemo(() => new Map(facilities.map((f) => [f.slug, f])), [facilities]);
   const filtered = useMemo(() => applyFilters(facilities, filters), [facilities, filters]);
@@ -125,70 +148,91 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
   };
 
   const toggleSegment = (s: IndustrySegment) => setFilters((f) => ({ ...f, segments: toggle(f.segments, s) }));
+  const padding = usePanelPadding(Boolean(selected));
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-slate-50 text-slate-900">
-      <AppHeader
-        summary={summary}
-        totalFacilities={facilities.length}
-        onOpenFramework={openFramework}
-        onExportCsv={() => downloadCsv(filtered)}
-        onToggleSidebar={() => setSidebarOpen((o) => !o)}
-        onOpenInsights={() => setInsightsOpen(true)}
-        lastUpdated={lastUpdated}
-      />
-
-      <main className="relative flex flex-1 gap-3 overflow-hidden p-2 sm:p-3">
-        <FilterSidebar
-          facilities={facilities}
-          filtered={filtered}
-          filters={filters}
-          onFiltersChange={setFilters}
+    <div className="relative h-dvh overflow-hidden bg-app text-fg">
+      {/* Full-bleed map underneath everything */}
+      {loadError ? (
+        <div className="absolute inset-0 flex items-center justify-center p-6">
+          <div role="alert" className="glass max-w-md rounded-2xl p-5 text-sm">
+            <h2 className="mb-1 font-semibold text-rose-400">Facility data unavailable</h2>
+            <p className="text-muted">{loadError}</p>
+          </div>
+        </div>
+      ) : (
+        <MapView
+          facilities={filtered}
           selectedSlug={selectedSlug}
-          onSelect={(slug) => {
-            selectFacility(slug, { fly: true });
-            setSidebarOpen(false);
-          }}
-          searchRef={searchRef}
-          mobileOpen={sidebarOpen}
-          onMobileClose={() => setSidebarOpen(false)}
-          onNewsOpen={ensureNssTargets}
-          newsCountBySlug={newsCountBySlug}
-          news={
-            <NewsFeed
-              targets={nssTargets}
-              error={nssError}
-              onRetry={ensureNssTargets}
-              knownSlugs={bySlug}
-              onSelectFacility={(slug) => {
-                selectFacility(slug, { fly: true });
-                setSidebarOpen(false);
-              }}
-            />
-          }
+          flyTo={flyTo}
+          onSelect={(slug) => selectFacility(slug)}
+          theme={theme}
+          padding={padding}
+        />
+      )}
+
+      {/* Floating UI layer */}
+      <div className="pointer-events-none absolute inset-0 flex flex-col gap-2 p-2 sm:p-3 lg:pb-11">
+        <AppHeader
+          summary={summary}
+          totalFacilities={facilities.length}
+          onOpenFramework={openFramework}
+          onExportCsv={() => downloadCsv(filtered)}
+          onToggleSidebar={() => setSidebarOpen((o) => !o)}
+          onOpenInsights={() => setInsightsOpen(true)}
+          lastUpdated={lastUpdated}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
-        <section className="relative flex-1 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
-          {loadError ? (
-            <div className="flex h-full items-center justify-center p-6">
-              <div role="alert" className="max-w-md rounded-lg border border-rose-200 bg-rose-50 p-5 text-sm">
-                <h2 className="mb-1 font-semibold text-rose-900">Facility data unavailable</h2>
-                <p className="text-rose-800">{loadError}</p>
-              </div>
-            </div>
-          ) : (
-            <>
-              <MapView
-                facilities={filtered}
-                selectedSlug={selectedSlug}
-                flyTo={flyTo}
-                onSelect={(slug) => selectFacility(slug)}
+        <div className="flex min-h-0 flex-1 items-start gap-3">
+          <FilterSidebar
+            facilities={facilities}
+            filtered={filtered}
+            filters={filters}
+            onFiltersChange={setFilters}
+            selectedSlug={selectedSlug}
+            onSelect={(slug) => {
+              selectFacility(slug, { fly: true });
+              setSidebarOpen(false);
+            }}
+            searchRef={searchRef}
+            mobileOpen={sidebarOpen}
+            onMobileClose={() => setSidebarOpen(false)}
+            onNewsOpen={ensureNssTargets}
+            newsCountBySlug={newsCountBySlug}
+            news={
+              <NewsFeed
+                targets={nssTargets}
+                error={nssError}
+                onRetry={ensureNssTargets}
+                knownSlugs={bySlug}
+                onSelectFacility={(slug) => {
+                  selectFacility(slug, { fly: true });
+                  setSidebarOpen(false);
+                }}
               />
-              <MapLegend facilities={legendBase} active={filters.segments} onToggle={toggleSegment} />
-            </>
-          )}
-        </section>
-      </main>
+            }
+          />
+          <div className="ml-auto hidden sm:block">
+            {!selected && <WelcomeCard facilityCount={facilities.length} stateCount={summary.states} onOpenInsights={() => setInsightsOpen(true)} />}
+          </div>
+        </div>
+      </div>
+
+      {/* Segment chip bar, centred over the visible map */}
+      {!loadError && (
+        <div className="pointer-events-none absolute inset-x-2 bottom-10 flex justify-center sm:bottom-3 lg:left-[25rem] lg:right-16 xl:left-[27rem]">
+          <div className="pointer-events-auto max-w-full">
+            <MapLegend
+              facilities={legendBase}
+              active={filters.segments}
+              onToggle={toggleSegment}
+              onClear={() => setFilters((f) => ({ ...f, segments: [] }))}
+            />
+          </div>
+        </div>
+      )}
 
       {frameworkOpen && (
         <NSSFrameworkModal

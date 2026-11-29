@@ -5,17 +5,19 @@ import type { CompanyOwnership, IndustrySegment } from './types';
 
 export interface SegmentMeta {
   label: string;
+  /** Compact label for chips. */
+  short: string;
   color: string;
 }
 
 export const SEGMENTS: Record<IndustrySegment, SegmentMeta> = {
-  IC_DESIGN: { label: 'IC Design', color: '#9333ea' },
-  WAFER_FAB: { label: 'Wafer Fab', color: '#2563eb' },
-  OSAT_ATP: { label: 'OSAT / Packaging', color: '#059669' },
-  ATE_EQUIPMENT: { label: 'ATE / Equipment', color: '#d97706' },
-  MATERIALS_CHEMICALS: { label: 'Materials & Chemicals', color: '#e11d48' },
-  R_AND_D_ACADEMIA: { label: 'R&D / Academia', color: '#4f46e5' },
-  DATA_CENTER_AI: { label: 'Data Center & AI', color: '#0891b2' },
+  IC_DESIGN: { label: 'IC Design', short: 'IC Design', color: '#9333ea' },
+  WAFER_FAB: { label: 'Wafer Fab', short: 'Wafer Fab', color: '#2563eb' },
+  OSAT_ATP: { label: 'OSAT / Packaging', short: 'OSAT', color: '#059669' },
+  ATE_EQUIPMENT: { label: 'ATE / Equipment', short: 'Equipment', color: '#d97706' },
+  MATERIALS_CHEMICALS: { label: 'Materials & Chemicals', short: 'Materials', color: '#e11d48' },
+  R_AND_D_ACADEMIA: { label: 'R&D / Academia', short: 'R&D', color: '#4f46e5' },
+  DATA_CENTER_AI: { label: 'Data Center & AI', short: 'Data Centres', color: '#0891b2' },
 };
 
 export const FALLBACK_SEGMENT_COLOR = '#64748b';

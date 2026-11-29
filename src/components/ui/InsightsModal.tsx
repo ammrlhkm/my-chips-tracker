@@ -27,14 +27,14 @@ function BarList({ rows, max, unit }: { rows: BarRow[]; max: number; unit: strin
     <ul className="space-y-1.5">
       {rows.map((r) => (
         <li key={r.key} className="group grid grid-cols-[8.5rem_1fr_2.5rem] items-center gap-2 text-xs" title={`${r.label}: ${r.value} ${unit}`}>
-          <span className="truncate text-slate-700">{r.label}</span>
-          <span className="h-3.5 rounded-r bg-slate-100">
+          <span className="truncate text-muted">{r.label}</span>
+          <span className="h-3.5 rounded-r bg-panel-2">
             <span
               className="block h-full rounded-r transition-[filter] group-hover:brightness-110"
               style={{ width: `${max ? Math.max(2, (r.value / max) * 100) : 0}%`, background: r.color }}
             />
           </span>
-          <span className="text-right tabular-nums text-slate-600">{r.value}</span>
+          <span className="text-right tabular-nums text-muted">{r.value}</span>
         </li>
       ))}
     </ul>
@@ -43,15 +43,15 @@ function BarList({ rows, max, unit }: { rows: BarRow[]; max: number; unit: strin
 
 function Tile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 p-3">
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">{value}</div>
-      {hint && <div className="text-[11px] text-slate-500">{hint}</div>}
+    <div className="rounded-xl border border-line bg-panel-2/60 p-3">
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-subtle">{label}</div>
+      <div className="mt-1 text-2xl font-semibold tabular-nums text-fg">{value}</div>
+      {hint && <div className="text-[11px] text-subtle">{hint}</div>}
     </div>
   );
 }
 
-const SINGLE_SERIES = '#334155'; // slate-700: one series, one neutral hue (no legend needed)
+const SINGLE_SERIES = 'var(--accent)'; // one series, one hue (no legend needed)
 
 export default function InsightsModal({ facilities, isFiltered, onClose }: InsightsModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -76,20 +76,20 @@ export default function InsightsModal({ facilities, isFiltered, onClose }: Insig
   const pct = (n: number) => (summary.total ? `${Math.round((n / summary.total) * 100)}%` : '0%');
 
   return (
-    <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-2 sm:p-4" onClick={onClose}>
+    <div className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-2 backdrop-blur-sm sm:p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="insights-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xl"
+        className="flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden glass rounded-2xl"
       >
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 p-4">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line p-4">
           <h2 id="insights-title" className="flex items-center gap-2 text-base font-semibold sm:text-lg">
-            <BarChart3 size={20} className="text-amber-600" /> Ecosystem insights
-            {isFiltered && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">filtered view</span>}
+            <BarChart3 size={20} className="text-accent" /> Ecosystem insights
+            {isFiltered && <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent">filtered view</span>}
           </h2>
-          <button ref={closeRef} type="button" onClick={onClose} className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close">
+          <button ref={closeRef} type="button" onClick={onClose} className="rounded-md p-1.5 text-subtle hover:bg-panel-2 hover:text-fg" aria-label="Close">
             <X size={18} />
           </button>
         </header>

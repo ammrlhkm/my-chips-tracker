@@ -48,15 +48,15 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
 
   return (
     <>
-      <div className="animate-fade-in fixed inset-0 z-40 bg-slate-900/25" onClick={onClose} aria-hidden="true" />
+      <div className="animate-fade-in fixed inset-0 z-40 bg-black/55 lg:hidden" onClick={onClose} aria-hidden="true" />
       <aside
         role="dialog"
         aria-modal="true"
         aria-labelledby="facility-title"
-        className="animate-slide-in-right fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col overflow-y-auto border-l border-slate-200 bg-white shadow-2xl"
+        className="glass glass-strong animate-slide-in-right fixed inset-2 z-50 flex flex-col overflow-y-auto rounded-2xl sm:left-auto sm:w-[28rem] lg:top-[8.5rem] lg:right-3 lg:bottom-12"
       >
-        <div className="h-1 shrink-0" style={{ background: segment.color }} />
-        <div className="flex flex-1 flex-col gap-5 p-5 sm:p-6">
+        <div className="h-24 shrink-0" style={{ background: `radial-gradient(120% 140% at 0% 0%, ${segment.color}55, transparent 60%), linear-gradient(90deg, ${segment.color}22, transparent)` }} />
+        <div className="-mt-20 flex flex-1 flex-col gap-5 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
               <span
@@ -65,15 +65,15 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
               >
                 {segment.label}
               </span>
-              <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              <span className="rounded-full border border-line bg-panel-2 px-2.5 py-0.5 text-xs font-medium text-muted">
                 {OWNERSHIP_LABELS[facility.ownership_type]}
               </span>
             </div>
             <div className="flex items-center gap-1">
-              <button type="button" onClick={copyLink} className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Copy link to this facility" title="Copy link">
-                {copied ? <Check size={18} className="text-emerald-600" /> : <Link2 size={18} />}
+              <button type="button" onClick={copyLink} className="rounded-md p-1.5 text-subtle hover:bg-panel-2 hover:text-fg" aria-label="Copy link to this facility" title="Copy link">
+                {copied ? <Check size={18} className="text-good" /> : <Link2 size={18} />}
               </button>
-              <button ref={closeRef} type="button" onClick={onClose} className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close details">
+              <button ref={closeRef} type="button" onClick={onClose} className="rounded-md p-1.5 text-subtle hover:bg-panel-2 hover:text-fg" aria-label="Close details">
                 <X size={20} />
               </button>
             </div>
@@ -84,44 +84,44 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
               {facility.name}
             </h2>
             {facility.parent_company && facility.parent_company !== facility.name && (
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-subtle">
                 <Building2 size={14} /> {facility.parent_company}
               </p>
             )}
           </div>
 
           {facility.is_nss_champion && (
-            <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-              <Award size={18} className="mt-0.5 shrink-0 text-emerald-700" />
+            <div className="flex items-start gap-3 rounded-lg border border-good/30 bg-good/10 p-3">
+              <Award size={18} className="mt-0.5 shrink-0 text-good" />
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-900">NSS champion</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-emerald-800">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-good">NSS champion</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-good">
                   Contributes to one or more National Semiconductor Strategy headline targets.
                 </p>
               </div>
             </div>
           )}
 
-          <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs">
+          <div className="space-y-3 rounded-lg border border-line bg-panel-2 p-4 text-xs">
             <a href={facility.google_maps_url} target="_blank" rel="noopener noreferrer" className="group flex items-start gap-2.5">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-amber-600" />
+              <MapPin size={16} className="mt-0.5 shrink-0 text-accent" />
               <span>
-                <span className="flex items-center gap-1 font-semibold text-slate-900 group-hover:text-amber-700 group-hover:underline">
-                  {place} <ExternalLink size={11} className="text-slate-400" />
+                <span className="flex items-center gap-1 font-semibold text-fg group-hover:text-accent group-hover:underline">
+                  {place} <ExternalLink size={11} className="text-subtle" />
                 </span>
-                {facility.address && <span className="mt-0.5 block leading-relaxed text-slate-600">{facility.address}</span>}
+                {facility.address && <span className="mt-0.5 block leading-relaxed text-muted">{facility.address}</span>}
               </span>
             </a>
             {(facility.estimated_workforce || facility.year_established) && (
-              <div className="flex flex-wrap items-center gap-4 border-t border-slate-200 pt-2 text-slate-600">
+              <div className="flex flex-wrap items-center gap-4 border-t border-line pt-2 text-muted">
                 {facility.estimated_workforce && (
                   <span className="flex items-center gap-1.5">
-                    <Users size={14} className="text-slate-400" /> ~{facility.estimated_workforce.toLocaleString('en-MY')} employees
+                    <Users size={14} className="text-subtle" /> ~{facility.estimated_workforce.toLocaleString('en-MY')} employees
                   </span>
                 )}
                 {facility.year_established && (
                   <span className="flex items-center gap-1.5">
-                    <Calendar size={14} className="text-slate-400" /> Est. {facility.year_established}
+                    <Calendar size={14} className="text-subtle" /> Est. {facility.year_established}
                   </span>
                 )}
               </div>
@@ -130,19 +130,19 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
 
           {facility.description && (
             <section className="space-y-1.5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Overview</h3>
-              <p className="text-sm leading-relaxed text-slate-700">{facility.description}</p>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-subtle">Overview</h3>
+              <p className="text-sm leading-relaxed text-muted">{facility.description}</p>
             </section>
           )}
 
           {facility.capabilities.length > 0 && (
             <section className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <Cpu size={14} className="text-amber-600" /> Capabilities
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+                <Cpu size={14} className="text-accent" /> Capabilities
               </h3>
               <ul className="flex flex-wrap gap-1.5">
                 {facility.capabilities.map((cap) => (
-                  <li key={cap} className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-800">
+                  <li key={cap} className="rounded-md border border-line bg-panel-2 px-2 py-0.5 font-mono text-xs text-fg">
                     {cap}
                   </li>
                 ))}
@@ -152,17 +152,17 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
 
           {relatedNews.length > 0 && (
             <section className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <Newspaper size={14} className="text-amber-600" /> NSS news ({relatedNews.length})
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+                <Newspaper size={14} className="text-accent" /> NSS news ({relatedNews.length})
               </h3>
-              <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+              <ul className="divide-y divide-line rounded-lg border border-line">
                 {relatedNews.map((n) => (
                   <li key={n.id} className="space-y-1 p-3 text-xs">
-                    <div className="font-semibold text-amber-700">{n.date}</div>
-                    <a href={n.source_url} target="_blank" rel="noopener noreferrer" className="block font-semibold leading-snug text-slate-900 hover:underline">
+                    <div className="font-semibold text-accent">{n.date}</div>
+                    <a href={n.source_url} target="_blank" rel="noopener noreferrer" className="block font-semibold leading-snug text-fg hover:underline">
                       {n.title}
                     </a>
-                    <div className="text-slate-500">{n.source_name}</div>
+                    <div className="text-subtle">{n.source_name}</div>
                   </li>
                 ))}
               </ul>
@@ -170,17 +170,17 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
           )}
           {nearby.length > 0 && (
             <section className="space-y-2">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <Navigation size={14} className="text-amber-600" /> Nearby (within 10 km)
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
+                <Navigation size={14} className="text-accent" /> Nearby (within 10 km)
               </h3>
-              <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+              <ul className="divide-y divide-line rounded-lg border border-line">
                 {nearby.map(({ facility: n, km }) => (
                   <li key={n.slug}>
-                    <button type="button" onClick={() => onSelectFacility(n.slug)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-slate-50">
+                    <button type="button" onClick={() => onSelectFacility(n.slug)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-panel-2">
                       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SEGMENTS[n.segment].color }} />
-                      <span className="flex-1 truncate font-medium text-slate-800">{n.name}</span>
-                      <span className="shrink-0 text-slate-500">{SEGMENTS[n.segment].label}</span>
-                      <span className="w-12 shrink-0 text-right tabular-nums text-slate-500">{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>
+                      <span className="flex-1 truncate font-medium text-fg">{n.name}</span>
+                      <span className="shrink-0 text-subtle">{SEGMENTS[n.segment].label}</span>
+                      <span className="w-12 shrink-0 text-right tabular-nums text-subtle">{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>
                     </button>
                   </li>
                 ))}
@@ -190,12 +190,12 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
         </div>
 
         {facility.website_url && (
-          <div className="sticky bottom-0 border-t border-slate-200 bg-white p-4">
+          <div className="sticky bottom-0 border-t border-line bg-glass p-4 backdrop-blur-md">
             <a
               href={facility.website_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-md bg-amber-600 px-4 py-2.5 text-xs font-medium text-white hover:bg-amber-700"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-xs font-semibold text-accent-fg hover:brightness-110"
             >
               <Globe size={15} /> Company website <ExternalLink size={13} />
             </a>

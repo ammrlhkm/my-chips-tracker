@@ -189,6 +189,16 @@ def _clean(text: str | None) -> str:
     return " ".join(html.unescape(_TAG.sub(" ", text or "")).split())
 
 
+_BOILERPLATE = re.compile(r"\bThe post .{0,300}? appeared first on [^.]+\.?\s*$", re.S)
+_TITLE_PREFIX = re.compile(r"^\s*\[(press release|media release|news)\]\s*", re.I)
+
+
+def _clean_summary(text: str, title: str) -> str:
+    text = _BOILERPLATE.sub("", text).strip()
+    text = re.sub(r"^\d{1,2}\s+\w{3}\s+\w+\s+['‘’]?\d{2,4}\s*", "", text)  # leading "25 Wed November '26"
+    return "" if text.lower().startswith(title.lower()[:40]) and len(text) < len(title) + 20 else text
+
+
 def _rss_date(raw: str) -> str:
     try:
         return parsedate_to_datetime(raw).strftime("%d %B %Y").lstrip("0")
@@ -222,10 +232,10 @@ def fetch_rss(fetcher: Fetcher, source: dict) -> list[NewsItem]:
         return []
     items = []
     for e in _parse_feed(res.content):
-        link, title = _clean(e.get("link")), _clean(e.get("title"))
+        link, title = _clean(e.get("link")), _TITLE_PREFIX.sub("", _clean(e.get("title")))
         if not link.startswith("http") or not title:
             continue
-        items.append(NewsItem(title=title, link=link, snippet=_clean(e.get("summary"))[:SUMMARY_CHARS],
+        items.append(NewsItem(title=title, link=link, snippet=_clean_summary(_clean(e.get("summary")), title)[:SUMMARY_CHARS],
                               source=source["name"], date=_rss_date(e.get("date") or ""), nss_target="GENERAL"))
     log.info("RSS %s -> %d items", source["id"], len(items))
     return items

@@ -77,6 +77,9 @@ supabase/migrations/           reference schema; supabase/seeds/ = historical se
   - R&D / Academia (`R_AND_D_ACADEMIA`): Indigo `#4f46e5`
   - Data Center & AI (`DATA_CENTER_AI`): Cyan `#0891b2`
 - Escape any database text before injecting it into Mapbox popup HTML (`escapeHtml` in `MapView.tsx`).
+- **Design system:** dark-first "glass over full-bleed map" UI with a light theme toggle. Use the semantic theme tokens from `globals.css` (`bg-app`, `bg-panel`, `bg-panel-2`, `text-fg`, `text-muted`, `text-subtle`, `border-line`, `bg-accent`/`text-accent-fg`, `text-good`, plus the `.glass` / `.glass-strong` classes). **Never** use raw `slate-*`/`white`/`amber-*` classes; they break the other theme.
+- Segment colours are never the only cue (IC Design vs Wafer Fab fail the deuteranopia check), so always pair them with the segment name.
+- Verify UI changes visually: screenshot with Playwright (headless Chromium with `--use-angle=swiftshader`). Windows Chrome headless can't render WebGL from WSL and shows a stuck map.
 
 ## Coding standards
 

@@ -76,6 +76,39 @@ except ImportError:  # pragma: no cover
 # --- HELPERS ---------------------------------------------------------------
 
 
+def summarize_text(text: str, title: str, limit: int = 320) -> str:
+    """Short display summary: drop a repeated headline, cut at a sentence boundary."""
+    text = " ".join(text.split())
+    if text.lower().startswith(title.lower()):
+        text = text[len(title):].lstrip(" .:-–")
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return (cut[: end + 1] if end > limit * 0.5 else cut.rsplit(" ", 1)[0] + "…").strip()
+
+
+def relink_local_news(store: "LocalStore", gaz: Gazetteer) -> int:
+    """Re-run facility matching on stored news (after rule or facility changes)."""
+    from nss_pipeline.sources import _TITLE_PREFIX, _clean_summary  # same cleaners as ingestion
+
+    changed = 0
+    for row in store._news:
+        title = _TITLE_PREFIX.sub("", row.get("title", ""))
+        summary = summarize_text(_clean_summary(row.get("summary") or "", title), title)
+        if (title, summary) != (row.get("title"), row.get("summary")):
+            row["title"], row["summary"] = title, summary
+            changed += 1
+        m = gaz.match_article(row.get("title", ""), row.get("summary", ""))
+        slug, entity = (m.facility_slug, m.entity_name) if m else (None, row.get("entity_linked") or FALLBACK_ENTITY)
+        if row.get("facility_slug") != slug or (m and row.get("entity_linked") != entity):
+            row["facility_slug"], row["entity_linked"] = slug, entity
+            changed += 1
+    if changed and not store.dry_run:
+        store._write("nss_news.json", store._news)
+    return changed
+
+
 def slugify(name: str) -> str:
     return re.sub(r"[\W_]+", "-", name.lower()).strip("-")
 
@@ -366,6 +399,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                    help="Comma list of source ids from config/news-sources.json, 'rss' (all feeds), 'serper'")
     p.add_argument("--new-facilities", choices=("review", "insert", "skip"), default="review",
                    help="What to do with LLM-proposed facilities not yet in the DB (default: review file).")
+    p.add_argument("--relink", action="store_true", help="Only re-match stored news to facilities (local backend), then exit.")
     p.add_argument("--verbose", "-v", action="store_true")
     args = p.parse_args(argv)
     if args.limit < 1:
@@ -389,6 +423,11 @@ def run(args: argparse.Namespace) -> int:
         log.warning("Could not read Supabase (%s); dry run continues without existing data.", str(exc)[:120])
         facilities, known = [], set()
     gaz = Gazetteer(facilities)
+    if args.relink:
+        if not isinstance(store, LocalStore):
+            raise SystemExit("--relink is only supported for the local backend.")
+        log.info("Relinked %d news rows.", relink_local_news(store, gaz))
+        return 0
     skip = known | seen.urls
     log.info("Provider=%s sources=%s; %d facilities in gazetteer, %d URLs to skip.",
              auditor.name if auditor else "rules", ",".join(args.sources), len(gaz.facilities), len(skip))
@@ -404,7 +443,7 @@ def run(args: argparse.Namespace) -> int:
             item = item.model_copy(update={"nss_target": classify_nss_target(item.title, item.snippet)})
         log.info("[%d] (%s) %s", idx, item.nss_target, item.title[:90])
 
-        match: Match | None = gaz.match(text)
+        match: Match | None = gaz.match_article(item.title, item.snippet)
         if not (match or is_semiconductor_related(text)):
             stats["irrelevant"] += 1
             seen.add(item.link)
@@ -440,7 +479,7 @@ def run(args: argparse.Namespace) -> int:
             "nss_target": item.nss_target,
             "date": item.date,
             "title": item.title,
-            "summary": (item.snippet or item.title)[:600],
+            "summary": summarize_text(item.snippet or item.title, item.title),
             "source_name": item.source,
             "source_url": item.link,
             "entity_linked": entity,

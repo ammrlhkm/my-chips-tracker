@@ -10,7 +10,7 @@ export default function MalaysiaFlag({ className = 'w-6 h-4' }: MalaysiaFlagProp
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 28 14"
-      className={cn('inline-block shrink-0 rounded-xs border border-slate-200 shadow-2xs', className)}
+      className={cn('inline-block shrink-0 rounded-xs border border-line shadow-2xs', className)}
       role="img"
       aria-label="Flag of Malaysia"
     >

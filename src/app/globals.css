@@ -1,45 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+/* Theme tokens. Dark is the default; [data-theme="light"] overrides.
+   Components use the semantic utilities (bg-app, bg-panel, text-fg, text-muted,
+   border-line, bg-accent...) instead of raw palette classes. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --app: #060a13;
+  --panel: #0c1220;
+  --panel-2: #141c2f;
+  --line: #222d45;
+  --fg: #e9eef8;
+  --muted: #a3afc4;
+  --subtle: #7c89a3;
+  --accent: #fbbf24;
+  --accent-fg: #1a1203;
+  --good: #34d399;
+  --glass: rgb(12 18 32 / 0.72);
+  --glass-strong: rgb(12 18 32 / 0.94);
+  --shadow: 0 10px 40px -12px rgb(0 0 0 / 0.65);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --app: #e9eef6;
+  --panel: #ffffff;
+  --panel-2: #f3f6fb;
+  --line: #e0e6ef;
+  --fg: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+  --accent: #d97706;
+  --accent-fg: #ffffff;
+  --good: #047857;
+  --glass: rgb(255 255 255 / 0.82);
+  --glass-strong: rgb(255 255 255 / 0.96);
+  --shadow: 0 10px 40px -16px rgb(15 23 42 / 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-app: var(--app);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-good: var(--good);
+  --color-glass: var(--glass);
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --shadow-float: var(--shadow);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--app);
+  color: var(--fg);
   font-family: var(--font-sans);
 }
 
-/* Mapbox hover tooltip: the card itself is styled inline by MapView. */
-.facility-tooltip .mapboxgl-popup-content {
-  background: transparent;
-  box-shadow: none;
-  padding: 0;
-  border-radius: 0;
-}
-.facility-tooltip .mapboxgl-popup-tip {
-  display: none;
+/* Frosted floating panel. */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
-@keyframes slide-in-right {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.animate-slide-in-right { animation: slide-in-right 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.animate-fade-in { animation: fade-in 180ms ease-out; }
+.glass-strong { background: var(--glass-strong); }
+
+/* Thin themed scrollbars. */
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* Mapbox overrides */
+.facility-tooltip .mapboxgl-popup-content { background: transparent; box-shadow: none; padding: 0; border-radius: 0; }
+.facility-tooltip .mapboxgl-popup-tip { display: none; }
+.mapboxgl-ctrl-group { background: var(--glass) !important; border: 1px solid var(--line); box-shadow: var(--shadow) !important; backdrop-filter: blur(14px); }
+.mapboxgl-ctrl-group button + button { border-top-color: var(--line) !important; }
+[data-theme="dark"] .mapboxgl-ctrl-icon, :root:not([data-theme="light"]) .mapboxgl-ctrl-icon { filter: invert(1) brightness(1.4); }
+.mapboxgl-ctrl-scale { background: var(--glass) !important; color: var(--muted) !important; border-color: var(--muted) !important; }
+
+@keyframes slide-in-right { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-slide-in-right { animation: slide-in-right 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.animate-fade-in { animation: fade-in 200ms ease-out; }
+.animate-rise { animation: rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-slide-in-right, .animate-fade-in { animation: none; }
+  .animate-slide-in-right, .animate-fade-in, .animate-rise { animation: none; }
+}
+
+/* Phones pinch-zoom; hide the +/- buttons so they don't collide with the chip bar. */
+@media (max-width: 639px) {
+  .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl-group { display: none; }
 }
