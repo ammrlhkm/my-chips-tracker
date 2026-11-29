@@ -48,13 +48,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Ingestion pipeline local state
-/agents/.cache/
+# Ingestion pipeline local state (data/*.json and agents/.cache/seen_urls.json ARE committed: the cloud agent updates them)
 /agents/output/
 __pycache__/
 
 # Local agent output (regenerated)
-/data/nss_news.json
 /data/.*.tmp
 /data/replay-store.json
-/data/agent_status.json

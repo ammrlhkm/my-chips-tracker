@@ -52,7 +52,9 @@ src/components/ui/             AppHeader, FilterSidebar, FacilityDetailDrawer, N
 src/lib/                       types, segments (colours), facilities (normalise), filters, csv, data (server)
 src/data/nss-targets.ts        curated NSS baseline
 data/facilities.json           local facility snapshot; data/nss_news.json = agent output
-deploy/                        systemd units + install-local-agent.sh (24/7 local agent)
+deploy/                        systemd units + install-local-agent.sh (local site; local agent timer disabled)
+.github/workflows/             ingestion-cron.yml = production news agent (commits data every 6 h); ci.yml
+(hosting)                      Vercel builds `main`; env: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, DATA_BACKEND=local, NEXT_PUBLIC_SITE_URL
 config/news-sources.json       news sources for the agent; also the website's trusted-host list
 agents/automated_pipeline.py   ingestion entry point; agents/nss_pipeline/ = sources, gazetteer, auditors; agents/scripts/ = one-off scripts
 supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL

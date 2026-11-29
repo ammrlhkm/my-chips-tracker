@@ -43,3 +43,4 @@ Change the schedule: edit `deploy/systemd/chips-agent.timer`, re-run the install
 - 2026-11-29: Created. Supabase was gone; added the local JSON backend, recovered the 105-facility snapshot via replay, and installed systemd services, linger and the Windows Startup keep-alive.
 - 2026-11-29: The agent now also reads the RSS feeds and writes `data/agent_status.json` (header freshness). After code changes run `systemctl --user restart chips-web` (it rebuilds).
 - 2026-11-29: After editing `data/facilities.json` or the gazetteer, run `venv/bin/python agents/automated_pipeline.py --relink` so stored news points at the right facilities.
+- 2026-11-29: **The cloud agent (GitHub Actions) is now the writer of `data/nss_news.json`.** The local `chips-agent.timer` is disabled to avoid git conflicts; `chips-web` still runs. Run `git pull` to refresh local data. Re-enable the local agent only if you stop the cloud job: `systemctl --user enable --now chips-agent.timer`.

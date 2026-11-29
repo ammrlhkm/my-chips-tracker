@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/**'
+      - 'agents/.cache/**'
 
 jobs:
   web:

@@ -70,6 +70,12 @@ npm run dev                  # http://localhost:3000
 
 Data: by default the site reads `data/facilities.json` (105 facilities) and `data/nss_news.json` (written by the agent), with no database needed. To use Supabase instead, apply `supabase/migrations/0001_reference_schema.sql` (reconstructed from code; diff it before applying to an existing DB) and set `DATA_BACKEND=supabase`.
 
+### Deploy (free): Vercel + GitHub Actions
+
+- **Website:** Vercel builds `main` on every push. It needs `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`, `DATA_BACKEND=local` and `NEXT_PUBLIC_SITE_URL` (the public URL, used for LinkedIn previews).
+- **News agent:** `.github/workflows/ingestion-cron.yml` runs every 6 h, commits `data/nss_news.json` + `data/agent_status.json`, and that push triggers a Vercel redeploy. No secrets are required.
+- After the agent runs, `git pull` locally to get the latest data.
+
 ### Run it 24/7 locally (WSL2)
 
 ```bash

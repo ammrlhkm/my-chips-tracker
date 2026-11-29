@@ -1,28 +1,29 @@
-name: Continuous Semiconductor Ecosystem Crawler
+name: News agent (cloud)
 
+# Free cloud agent: every 6 h, collect news (MIDA + RSS, rule-based matching),
+# commit data/*.json back to the repo. The push triggers a Vercel redeploy.
 on:
   schedule:
-    - cron: '0 0 * * 0' # Every Sunday at midnight UTC
+    - cron: '17 */6 * * *' # every 6 hours (off the hour to avoid peak load)
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: 'Dry run (no database writes; print payloads)'
-        type: boolean
-        default: false
       limit:
-        description: 'Max new articles to audit (blank = no limit)'
+        description: 'Max new articles (blank = default 40)'
         type: string
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 concurrency:
-  group: ingestion-pipeline
+  group: news-agent
   cancel-in-progress: false
 
 jobs:
-  run-pipeline:
+  run-agent:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -39,33 +40,25 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-      # Remembers URLs already judged irrelevant so each run looks further back.
-      - name: Restore seen-URL cache
-        uses: actions/cache@v4
-        with:
-          path: agents/.cache
-          key: nss-seen-urls-${{ github.run_id }}
-          restore-keys: nss-seen-urls-
-
-      # Free by default: MIDA releases + rule-based matching. Adding the optional
-      # ANTHROPIC_API_KEY / SERPER_API_KEY secrets enables the paid extras.
-      - name: Run ingestion pipeline
+      - name: Run agent
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DATA_BACKEND: local
+          AUDIT_PROVIDER: ${{ vars.AUDIT_PROVIDER || 'auto' }}
+          NEWS_SOURCES: ${{ vars.NEWS_SOURCES || 'rss,mida' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
-          AUDIT_PROVIDER: ${{ vars.AUDIT_PROVIDER || 'auto' }}
-          NEWS_SOURCES: ${{ vars.NEWS_SOURCES || 'mida' }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
-          NOMINATIM_USER_AGENT: ${{ vars.NOMINATIM_USER_AGENT }}
-          DRY_RUN: ${{ inputs.dry_run }}
           LIMIT: ${{ inputs.limit }}
+        run: python agents/automated_pipeline.py --limit "${LIMIT:-40}" --new-facilities review
+
+      - name: Commit updated data
         run: |
-          args=()
-          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
-          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
-          python agents/automated_pipeline.py "${args[@]}"
+          git config user.name "news-agent[bot]"
+          git config user.email "news-agent[bot]@users.noreply.github.com"
+          git add data/nss_news.json data/agent_status.json agents/.cache/seen_urls.json
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git commit -m "chore(data): news agent update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload new-facility candidates for review
         if: always()
