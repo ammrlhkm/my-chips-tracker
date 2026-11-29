@@ -1,7 +1,8 @@
 // src/components/ui/AppHeader.tsx
 'use client';
 
-import { Award, BarChart3, Download, ListFilter, Moon, RefreshCw, Sun } from 'lucide-react';
+import { Award, BarChart3, Download, ListFilter, Moon, RefreshCw, Sun, GraduationCap } from 'lucide-react';
+import Link from 'next/link';
 import MalaysiaFlag from '@/components/ui/MalaysiaFlag';
 import type { EcosystemSummary } from '@/lib/filters';
 import { useCountUp, type Theme } from '@/lib/theme';
@@ -100,6 +101,15 @@ export default function AppHeader({
         </div>
 
         <div className="flex shrink-0 items-center gap-0.5">
+          <Link
+            href="/careers"
+            title="Career roadmap and salaries"
+            aria-label="Career roadmap and salaries"
+            className="flex h-9 items-center gap-2 rounded-xl px-2 text-sm font-medium text-muted transition-colors hover:bg-panel-2 hover:text-fg sm:px-2.5"
+          >
+            <GraduationCap size={17} />
+            <span className="hidden xl:inline">Careers</span>
+          </Link>
           <IconButton onClick={onOpenInsights} label="Insights">
             <BarChart3 size={17} />
             <span className="hidden xl:inline">Insights</span>

@@ -16,6 +16,7 @@ that captures the conventions, commands and lessons for one area of the codebase
 | `ingestion-pipeline` | `agents/automated_pipeline.py` + `agents/nss_pipeline/` (MIDA source, gazetteer, Ollama/Claude audit) and its cron |
 | `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
 | `jobs-agent` | Careers links + daily Malaysian job openings (`agents/jobs_pipeline.py`, `config/job-sources.json`, `data/jobs.json`), drawer Careers section, Jobs tab |
+| `careers-roadmap` | `/careers` page: career stages, skills and sourced salary statistics per sector (`src/data/careers.ts`) |
 | `local-agent` | Always-on WSL setup: systemd services (site :3000, agent every 6 h, Ollama), keep-alive, local JSON data backend |
 
 **Every time you finish a task, before you report back:**
