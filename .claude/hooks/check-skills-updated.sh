@@ -16,8 +16,15 @@ cd "$root"
 newest_skill="$(ls -t .claude/skills/*/SKILL.md 2>/dev/null | head -n 1 || true)"
 [ -z "$newest_skill" ] && exit 0
 
-changed="$(find src agents supabase .github CLAUDE.md package.json -type f -newer "$newest_skill" \
-  -not -path '*/node_modules/*' -not -path '*/__pycache__/*' -not -name '*.pyc' 2>/dev/null | head -n 8 || true)"
+# Only files with uncommitted changes count: a checkout/pull rewrites files
+# (new mtime) without changing what the skills describe.
+dirty="$(git status --porcelain --untracked-files=all -- src agents supabase .github CLAUDE.md package.json 2>/dev/null \
+  | sed -E 's/^.{3}//; s/.* -> //' | grep -vE '(__pycache__|\.pyc$|^data/|^agents/\.cache/|^agents/output/)' || true)"
+changed=""
+while IFS= read -r f; do
+  [ -n "$f" ] && [ -f "$f" ] && [ "$f" -nt "$newest_skill" ] && changed="$changed$f"$'\n'
+done <<< "$dirty"
+changed="$(printf '%s' "$changed" | head -n 8)"
 [ -z "$changed" ] && exit 0
 
 files="$(printf '%s' "$changed" | tr '\n' ' ')"
