@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Building2, Calendar, Check, Cpu, ExternalLink, Globe, Link2, MapPin, Navigation, Newspaper, Users, X } from 'lucide-react';
 import { nearbyFacilities } from '@/lib/geo';
+import { suggestCompanyUrl } from '@/lib/site';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
 import type { NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
 
@@ -196,6 +197,15 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
               </ul>
             </section>
           )}
+
+          <a
+            href={suggestCompanyUrl(facility)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="self-start text-[11px] text-subtle underline-offset-2 hover:text-accent hover:underline"
+          >
+            Something wrong or missing here? Suggest a correction
+          </a>
         </div>
 
         {facility.website_url && (

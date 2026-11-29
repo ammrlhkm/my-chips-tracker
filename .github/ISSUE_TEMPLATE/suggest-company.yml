@@ -1,0 +1,51 @@
+name: Suggest a company or correction
+description: A semiconductor company missing from the map, or a fix to an existing facility.
+title: "[Company] "
+labels: ["company-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping map Malaysia's semiconductor ecosystem. Every suggestion is checked before it goes on the map.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      placeholder: e.g. Example Semiconductor Sdn Bhd
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Malaysian site address or area
+      description: As precise as you know (building, industrial park, city).
+      placeholder: e.g. Bayan Lepas Free Industrial Zone, Penang
+    validations:
+      required: true
+  - type: dropdown
+    id: segment
+    attributes:
+      label: What does the site do?
+      options:
+        - IC Design
+        - Wafer Fab
+        - OSAT / Packaging & Test
+        - ATE / Equipment
+        - Materials & Chemicals
+        - R&D / Academia
+        - Data Center & AI
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Company website
+      placeholder: https://
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and source
+      description: What you know, plus a link that confirms it (company page, news article, job post). For a correction, say what is wrong.
+    validations:
+      required: true

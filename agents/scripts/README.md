@@ -22,4 +22,6 @@ Run from the repo root, e.g. `node agents/scripts/seed_database.js` or
 | `fix_xfab_sarawak.py` | Consolidates duplicate X-FAB Sarawak rows into one canonical site. |
 | `backfill_gmaps_urls.py` | Relocates NXP to Petaling Jaya, de-duplicates facilities, and backfills `google_maps_url`. |
 | `seed_news_companies_2026_11.py` | Adds 9 sites named in MIDA/InvestPenang news (SPIL, Neural Semiconductor, ESTEK, RIGOL, DENSO Bangi, NTT, Bridge, GDS, YTL) directly to `data/facilities.json`. |
+| `seed_directory_companies_2026_11.py` | Adds 5 MSIA charter members (Lam Research, Indium, Celestica Johor, Plexus, Tokyo Electron) from their own locations pages. |
+| `missing_companies_report.py` | Markdown list of companies possibly missing from the map (unlinked news + directory members); used by the weekly `missing-companies.yml` workflow. |
 | `replay/replay.sh` + `replay/build_snapshot.py` | (Retired: would drop later JSON edits.) Rebuild `data/facilities.json` by replaying the scripts above (historical order) against a recording fake Supabase. Used to recover the data after the Supabase project disappeared. |

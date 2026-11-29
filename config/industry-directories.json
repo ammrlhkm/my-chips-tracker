@@ -1,0 +1,3581 @@
+{
+  "fetched": "2026-11-29",
+  "sources": {
+    "MSIA": "https://www.msia.org.my/members_directory",
+    "CREST": "https://crest.my/membership/current-members/"
+  },
+  "note": "Names only (the directories list no addresses). Used by agents/scripts/missing_companies_report.py to find companies not on the map.",
+  "not_same_company": [
+    "Applied Engineering Technology (M) Sdn Bhd",
+    "Bosch Rexroth Sdn Bhd",
+    "HONG LEONG BANK BERHAD",
+    "SAS The Power To Know",
+    "SWIFT BRIDGE TECHNOLOGIES (M) SDN BHD"
+  ],
+  "members": [
+    {
+      "name": "Advanced Energy Industries (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Alliance Contract Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Applied Materials SEA Pte Ltd (Malaysia)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "AT&S Austria Technologie & Systemtechnik (Malaysia) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Besi APac Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Bitdeer Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Celestica Electronics (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Coherent Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Deloitte Malaysia Tax Services Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "ENGIE Services Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "FASONS HOLDINGS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "First Solar Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "GlobalFoundries Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "IBM Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Indium Corporation (Malaysia) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Intel Microelectronics (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "JABIL CIRCUIT SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Keysight Technologies Malaysia Sdn. Bhd.",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Lam Research International Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Lumileds Malaysia Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Micron Memory Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "NationGate Holdings Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "NI Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Penguin Solutions (Smart Modular) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Plexus Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "Roncelli Plastics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "SUSTIO Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "TOKYO ELECTRON (MALAYSIA) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Charter"
+    },
+    {
+      "name": "ABB Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ABW Technologies Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ACA Vision Technology Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AccoTEST Technology (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Accretech (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ace Gases Marketing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Advanced Micro Devices Global Services (M) Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Advantech Co Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Advantest Sales and Support (M) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Aemulus Corporation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AGC Flat Glass (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Agilent Technologies LDA Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AI Pixel Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AIC Semiconductor Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Alex Corporation (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Alimex ACP Asia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ALTERA SEMICONDUCTOR TECHNOLOGY (M) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AMETEK Engineered Materials Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Amkor Technology Malaysia",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Amlex Technology Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "AngkasaX Innovation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Anires Tech Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "APP Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Applied Engineering Technology (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Appscard Global Research & Innovation Center Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Apulsar Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ASE Electronics (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ASE SEMICONDUCTOR (PENANG) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ashisuto Global Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Atheracore Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ATX Semiconductor (Melaka) Sdn. Bhd (Formerly UTAC)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Avago Technologies (M) Sdn. Bhd, (Broadcom)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Beckhoff Automation Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Benchmark Electronics (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Bioenergy Projects Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Bizlink Technology (S.E.A) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Bondztek Equipment Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Bosch Rexroth Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "BPE Synergy Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Brooks Instrument Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Bry-Air (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "C-Pak Cergas Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "CADFEM MALAYSIA SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Camfil Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Carsem M Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "CHIN TECH EC SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "China Electronics System Engineering No.2 Construction CO,.LTD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "CODETRACE SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Cohu Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Comet Technologies Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Control Automation Technology Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Coraza Systems Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Cortex Robotics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "CREST Systems (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Critical Manufacturing Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Cryogas Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Daeko Tech Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "DEAXO Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Dell Global Business Center Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "DEVICE DYNAMICS ASIA (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Dexcom (Malaysia) Sdn. Bhd. (Trinity)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "DF Automation & Robotics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "DIGIHUA INTELLIGENT SYSTEMS MALAYSIA SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ditrolic Energy Holdings Sdn Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Dominant Opto Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "DPSTAR THERMO CONTROL ELECTRIC (PENANG) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ECTrons Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Elliance Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Eng Teknologi Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Enovix Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Escatec Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ESTEK AUTOMATION SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Exis Tech Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Exyte Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "FANCO PRECISION (M) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Fastrain Technology Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Festo Sdn. Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "FILPAL (M) SDN BHD",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Flexi Versa Group Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Flextronics Technology (Penang) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Frencken International Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "FSBM MES Elite Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "FUJI ELECTRIC (MALAYSIA) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "FusionAP Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "GDT Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Globetronics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "GRAND INNOSYS (MALAYSIA) SDN. BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "GREATASIC TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "GSH PRECISION TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Gtrontec Technology Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HASILWAN (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Heraeus Materials Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Hermes-Epitek Corporation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HIROSE ELECTRIC (M) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Hittech Wemac Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Honeywell Aerospace Avionics Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HOTAYI ELECTRONIC(M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HOYA ELECTRONICS MALAYSIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HP Malaysia Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "HQ Pack Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Huawei Technologies (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ichor Systems Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ideal Vision Integration Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ideasparq Robotics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "IME TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "INARI AMERTRON BERHAD",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "INFINECS SYSTEMS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Infineon Technologies ( Kulim ) Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Infineon Technologies (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Infineon Technologies (Penang) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Infinisem Solutions (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Innowave Tech",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "inTEST SE Asia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Intotest Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "INVENTEC PERFORMANCE CHEMICALS SOUTH EAST ASIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "iPasslabs Technology (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ITW MERITEX SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Iwatani Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JCU MALAYSIA SDN.BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JENNYOW ELECTROMECHANICAL TECHNOLOGY (MALAYSIA)SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JF Technology Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JHM Consolidation Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JHT Semiconductor Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JKS Engineering (M) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "JLL Appraisal & Property Services Sdn. Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KALTECH SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Kardex Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Kelington Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KESM Industries Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Khazanah Nasional Berhad",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KISCO (M) Sdn.Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Kistler Instruments (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KNOWLES ELECTRONICS (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Koh Young SE Asia Pte Ltd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Konix Holdings Sdn Bhd (formerly Texchem Polymer Engineering Sdn. Bhd.)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Koseido Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KYOCERA AVX Components (Penang) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "KYZEN Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "LIGHTHOUSE WORLDWIDE SOLUTIONS (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MACTRONIX ENGINEERING SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Malaysia Digital Economy Corporation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "March16 Equipment Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Markerry Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MARQUEE SEMICONDUCTOR (M) SDN.BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MARUWA (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Maxtrax Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MClean Technologies Berhad (Tricor Johor)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MDS Advance Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Medhini Group Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Melexis (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MEMC Electronic Materials Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Mettler Toledo (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MFMY Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Mi Equipment (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MIMOS Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Mini-Circuits Technologies (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Mitsubishi Electric Sales Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MK HUAKANG CLEAN TECHNOLOGY SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MK MACHINE KIZAI SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Monitor ERP System Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Morglory International Sdn.Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Motorola Solutions Malaysia Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "MPLEX TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "NEFAB (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Neways Electronics Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "NEXPERIA MALAYSIA SDN. BHD.",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "NEXUSTEST TECHNOLOGY SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ngeam Engineering Works Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Nich Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Nitto Denko Materials Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "North Metal Industrial Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "NSW Automation",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "NXP MALAYSIA SDN BHD",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Omron Electronics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ON SEMICONDUCTOR (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Oppstar Technology Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Optimum Capacity Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ORIENTAL FASTECH MANUFACTURING SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ORIENTAL MOTOR (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "OSRAM Opto Semiconductors (M) Sdn. Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Pensolar Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Pentamaster Corporation Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Pintarmas Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "PixArt Imaging (Penang) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "PLUS XNERGY SERVICES SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "POSSEHL ELECTRONICS (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "PowerTech Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Precede Precision Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Professional Plastics Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Projet Technology Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Prospek Lestari Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Proterial Asia Pacific Pte Ltd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Qdos Interconnect Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "QES (Asia-Pacific) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Radiant Advanced Devices Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RADYSIS ASIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RAPID GROWTH TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Ray Tech (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Renesas Electronics (Penang) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RENESAS INTERNATIONAL OPERATIONS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RENESAS SEMICONDUCTOR (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RENESAS SEMICONDUCTOR KL SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Riken Keiki (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Robert Bosch Semiconductor Manufacturing Penang Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Rockwell Automation (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Rohde & Schwarz Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Rotowell Industry Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "RPD MFG CONNECTIVITY SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SAM Engineering & Equipment Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SanDisk Storage Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sanmina-SCI Systems (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Saxon Renewable Energy Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SC Engineering Packing & Machinery Moving Solutions Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SEMTECH SEMICONDUCTOR MALAYSIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sensata Technologies Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SERMAX Cryogenics Sdn Bhd (909810-P)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SFP TECHNOLOGY SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SGS Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Shan Poornam Metals Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Siemens Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sigenic (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Silicon Creation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SilTerra Malaysia Sdn Bhd",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SKN Industrial Supplies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Skud Technical Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sky-Tag Robotics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SkyeChip Berhad",
+      "sources": [
+        "CREST",
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SL Metals (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SL PRECISION TOOLS & DIES SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Smartrac Technology (M) Sdn Bhd (an Avery Dennison Company)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SMIF Automation Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Solarvest Energy Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sonictron Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Sophic Automation Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "St. Jude Medical Operations (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "STARFIVE TECHNOLOGY INTERNATIONAL SDN. BHD. (formerly Tenasic Technology Sdn. Bhd)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Steerix Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "STMicroelectronics Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Super Starnix Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Swagelok Malaysia Fluid Systems Technologies Sdn Bhd (SMFST) formerly AVF (M) Solutions Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "SWIFT BRIDGE TECHNOLOGIES (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Symphony Engineering Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Syntiant Malaysia Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "T S Electrical Marketing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Tekmark Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Tektronix Instruments Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TERA VA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Tessolve Semiconductor Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TESTHUB SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Texas Instruments Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TF AMD MICROELECTRONICS (PENANG) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TREND TECHNOLOGIES MALAYSIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Trinosys Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TRIO-TECH (MALAYSIA) SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TT Vision Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "TÜV Rheinland Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Tycoll High Tech Materials Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "UMW Industries (1985) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Unisem (M) Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "United BC Team Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "USAINS Holding Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "UWC Holdings Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "VAT Manufacturing Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Venture Electronics Services (M) Sdn.Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Vishay Semiconductor Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Vitek Technologies Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ViTrox Technologies Sdn.Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Waftech Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "WAREDREAM SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "WENGLOR SENSORIC MALAYSIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Western Digital Tech and Regional Center (M) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "WOLFSPEED MALAYSIA SDN. BHD.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Wonway Manufacturing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "X-FAB Sarawak Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "XIN HWA SUPPLY CHAIN SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "XingR Technologies (M) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Xlent Innovator Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "Zestron Precision Cleaning Sdn.Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ZI LIAN (MALAYSIA) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Ordinary"
+    },
+    {
+      "name": "ABX Express (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Accenture Solutions Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Agensi Pekerjaan JAC Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "AREA Real Estate Advsiory Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "ASP Medical Clinic Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "AXROSS Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Bank of America Malaysia Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Berjayapak Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "BIKAR METALS ASIA SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "CGS International Securities Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "CIMB Bank Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Commitvest Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Concepts Group",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Convergence GBS Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "CW Cresent Tech Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Dai Suwon Packaging Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Darco Water Systems Sdn.Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "DOU YEE MANUFACTURING SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "DSC CONSULTING SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Dymon Asia Private Equity Management Consulting (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Efficient Frontier Consulting Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Ernst & Young Consulting Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Federal Express Services (M) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "FOCUS BIZ-LINK SOLUTIONS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Free The Seed Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Fusheng Compressor (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "GREENPAC (PACKAGING) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "GXPO Logistics (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Hikvision (Malaysia) Sdn Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "HONG LEONG BANK BERHAD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "HSBC Bank Malaysia Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "InterManpower.Com Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "International SOS (Malaysia) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Kanken Techno (M) Sdn.Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "KCLA Engineers Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "KEJURUTERAAN METECH SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "KL ENVIRONMENTAL TECHNOLOGIES SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Knight Frank Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Knightsbridge Resources Sdn Bhd (Change of entity Intelligent PIE Consulting Sdn Bhd)",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "KONTRON ASIA PACIFIC DESIGN SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "LBSF ENERGY SOLUTION SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "M Summit 191 Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "M/S CHUNG CHAMBERS",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "MACROVENTION SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Masverse Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Meinhardt EPCM Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "MINOX VALVES AND FITTINGS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "MIT Academy Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Mitsui Copper Foil (Malaysia) Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Moneysave (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "MRT Solutions Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "MY CO2 Group Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "myStrategists Consulting Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "NCT Land Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "NNR Global Logistics (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "OCBC Bank (Malaysia) Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Organo (Asia) sdn. bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "PERSOL Workforce Solutions Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "POLYCHEM CONSULTANTS SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "S P Setia Berhad",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Silicon Island Development Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Sing Mah Marketing Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Sodexo Malaysia Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Tata Consultancy Services Malaysia Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Turner & Townsend Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "UNITED OVERSEAS BANK (MALAYSIA) BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "United Parcel Service (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "United Technology (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Universiti Malaysia Perlis",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Veolia Water (Malaysia) Holding Sdn. Bhd.",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Wong & Loh",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "WORK CONNECT (M) SDN BHD",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Zaid Ibrahim & Co",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Zubedy (M) Sdn Bhd",
+      "sources": [
+        "MSIA"
+      ],
+      "msia_tier": "Affiliate"
+    },
+    {
+      "name": "Broadcom",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Clarion",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Flex",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Intel",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "NL Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "TF AMD",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Universiti Kebangsaan Malaysia",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "University of Malaya",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Universiti Putra Malaysia",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "USM Apex",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Universiti Teknologi Malaysia",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "MIDA",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "HP",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Micron",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Renesas",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "The University of Nottingham",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "University Teknologi Petronas",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Kementerian Sains Teknologi dan Innovasi",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Unimap",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UTHM",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "DRB-Hicom",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "International Islamic University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "University Malaysia PAHANG",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "MARA",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Delloyd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Kontron",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "TNB Engineering Corporation",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "SAS The Power To Know",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Dyson",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Alcon",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Renexus",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "APU",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Aerodyne",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Western Digital",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "JCORP",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Xiamen University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Nolato",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Yes",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UST Global",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Murata",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Continental",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Jabil",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Bosch",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Nihon Superior",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Analog Devices",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "FSR Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "MDT",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Vitrox",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "CNN",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Recogine Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Araken",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Detrac",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Chulia Facilities Management",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "QDOS",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "FlexT Tech",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Reneon Technologies",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Nanorian Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Go Auto",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "P-Plus Manufacture",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Penchem",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "National Heart Institute",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "One Point Health Lab",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Ifcon Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "E-Prolink",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Itramas",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Multimedia University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Tech Care",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Wawasan Open University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UTEM",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UTAR",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Syn Vue",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "AIMST",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Monash University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Curtin University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Uni KL",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "SYMMID",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UMCH",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "DF Automation and Robotic",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Datmeltech",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "CL Solution",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Freedom Med International",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "QRF Solutions",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "inLAZER Dynamics",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Ideal Visions",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Top Empire",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Furutec Busduct System",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Infinecs",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Advancetc",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "SK Innovation",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "EITA",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "ETI",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "iCEE International",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Prestige Geomatic Resources",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "ECMS Resources",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Meso Morph",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Umorie",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Terra Phoenix Group",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Incus",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "RC Bumi Niaga",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "IR Four",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "NCER Malaysia",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "ACO Tech",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "International Battery Center",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "CreativeBliss",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Ledigami",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Biogenes",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Genius Wisdom",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Havva",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "IPS Technology",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "iPasslabs",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Sunway",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "AT&S",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "A2Tech Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "A Green Energy Consultancy Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Exiatec Technology Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "JF Testsense Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "NAY Biosensor Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "E Voyze Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Teksoft SEA",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "HelloWorld Robotics",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "VirtualTech Frontier",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "MPlex",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "MITI",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Silicon X Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "UCSI University",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    },
+    {
+      "name": "Great Asic Technology Sdn Bhd",
+      "sources": [
+        "CREST"
+      ],
+      "msia_tier": null
+    }
+  ]
+}

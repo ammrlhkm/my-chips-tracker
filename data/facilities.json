@@ -2792,5 +2792,122 @@
     "is_nss_champion": false,
     "longitude": 103.51808,
     "latitude": 1.61593
+  },
+  {
+    "id": "005f5d65-fd01-5468-806a-3bace87d2aa7",
+    "slug": "lam-research-batu-kawan",
+    "name": "Lam Research Malaysia (Batu Kawan)",
+    "parent_company": "Lam Research Corporation",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "PMT 789, Persiaran Cassia Selatan 1, Batu Kawan Industrial Park, 14110 Penang",
+    "state": "Penang",
+    "industrial_zone": "Batu Kawan Industrial Park",
+    "description": "Wafer-fabrication equipment manufacturing plant opened Aug 2021; Lam's largest manufacturing site. Lam also has offices in Bayan Lepas and Kulim.",
+    "website_url": "https://www.lamresearch.com",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.23025,100.45154",
+    "year_established": 2021,
+    "estimated_workforce": null,
+    "capabilities": [
+      "wafer-fab-equipment",
+      "etch-deposition-systems",
+      "precision-manufacturing"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.45154,
+    "latitude": 5.23025
+  },
+  {
+    "id": "9297fb33-be95-5ab7-ba03-325ee960bf4c",
+    "slug": "indium-corporation-batu-kawan",
+    "name": "Indium Corporation Penang (Batu Kawan)",
+    "parent_company": "Indium Corporation",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "MATERIALS_CHEMICALS",
+    "address": "PMT 795, Jalan Cassia Selatan 3/11, Batu Kawan Industrial Park, 14110 Penang",
+    "state": "Penang",
+    "industrial_zone": "Batu Kawan Industrial Park",
+    "description": "Manufacturing site of Indium Corporation, a supplier of solders, fluxes and thermal materials for electronics and semiconductor assembly. Map pin at industrial-park level.",
+    "website_url": "https://www.indium.com",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.22667,100.44613",
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "solder-materials",
+      "fluxes",
+      "thermal-interface-materials"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.44613,
+    "latitude": 5.22667
+  },
+  {
+    "id": "9c2d0f8a-76ee-52b0-9b58-cebd1705cc13",
+    "slug": "celestica-johor-senai",
+    "name": "Celestica Johor (Senai)",
+    "parent_company": "Celestica Inc.",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "Lot 01, Airport Logistics Park, Senai International Airport, 81250 Johor",
+    "state": "Johor",
+    "industrial_zone": "Senai Airport Logistics Park",
+    "description": "Electronics manufacturing services site whose markets include semiconductor equipment, enterprise and industrial. Celestica also runs sites in Tampoi, Senai and Kulim.",
+    "website_url": "https://www.celestica.com",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=1.63168,103.66475",
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "electronics-manufacturing-services",
+      "semiconductor-equipment-assembly"
+    ],
+    "is_nss_champion": false,
+    "longitude": 103.66475,
+    "latitude": 1.63168
+  },
+  {
+    "id": "7d764756-3951-5f38-915d-0f5f96127833",
+    "slug": "plexus-penang",
+    "name": "Plexus Penang (Bayan Lepas)",
+    "parent_company": "Plexus Corp.",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "Plot 40, Hilir Sungai Keluang 4, Bayan Lepas Free Industrial Zone Phase IV, 11900 Penang",
+    "state": "Penang",
+    "industrial_zone": "Bayan Lepas Free Industrial Zone",
+    "description": "Product design centre and manufacturing (Islandview) of Plexus, an electronics design and manufacturing services company; it runs five sites in Bayan Lepas.",
+    "website_url": "https://www.plexus.com",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.30511,100.2964",
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "product-design",
+      "electronics-manufacturing-services"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.2964,
+    "latitude": 5.30511
+  },
+  {
+    "id": "eae82963-fb6e-52a2-b1a4-9fc2dbba7867",
+    "slug": "tokyo-electron-malaysia-penang",
+    "name": "Tokyo Electron Malaysia (Penang)",
+    "parent_company": "Tokyo Electron Limited",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "Unit 1-1-5 to 1-1-10, Queens Waterfront Q1, Jalan Bayan Indah, 11900 Bayan Lepas, Penang",
+    "state": "Penang",
+    "industrial_zone": "Bayan Lepas",
+    "description": "Service and sales support for Tokyo Electron's wafer-fab equipment, with satellite offices in Kulim and Kuching.",
+    "website_url": "https://www.tel.com",
+    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.33432,100.30975",
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "fab-equipment-service",
+      "field-support"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.30975,
+    "latitude": 5.33432
   }
 ]

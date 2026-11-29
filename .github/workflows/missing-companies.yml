@@ -1,0 +1,48 @@
+name: Missing companies report
+
+# Weekly: open a GitHub issue listing companies named in the past week's news
+# that aren't on the map (and, when run by hand, industry-directory members
+# that aren't either). Free; reads repo files only, changes no data.
+on:
+  schedule:
+    - cron: '0 1 * * 1' # Mondays 01:00 UTC (09:00 Malaysia)
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Look at news collected in the last N days'
+        type: string
+        default: '7'
+      directory:
+        description: 'Also list MSIA / CREST members not on the map'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build report
+        env:
+          DAYS: ${{ inputs.days || '7' }}
+          DIRECTORY: ${{ inputs.directory && '--directory' || '' }}
+        run: python agents/scripts/missing_companies_report.py --days "$DAYS" $DIRECTORY > report.md
+
+      - name: Open issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s report.md ]; then echo "Nothing to report."; exit 0; fi
+          gh label create missing-company --color FBCA04 --description "Possibly missing from the map" --force
+          gh issue create --title "Possibly missing companies ($(date -u +%Y-%m-%d))" \
+            --label missing-company --body-file report.md

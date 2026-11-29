@@ -2,10 +2,11 @@
 'use client';
 
 import { useMemo, useState, type ReactNode, type RefObject } from 'react';
-import { Award, Building2, ChevronLeft, ChevronRight, Filter, Newspaper, Search, X } from 'lucide-react';
+import { Award, Building2, ChevronLeft, ChevronRight, Filter, Newspaper, Plus, Search, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { activeFilterCount, applyFilters, countBy, EMPTY_FILTERS, isFiltered, toggle, type FacilityFilters } from '@/lib/filters';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
+import { suggestCompanyUrl } from '@/lib/site';
 import { COMPANY_OWNERSHIPS, INDUSTRY_SEGMENTS, type SemiconductorFacility } from '@/lib/types';
 
 interface FilterSidebarProps {
@@ -226,6 +227,16 @@ export default function FilterSidebar({
                     );
                   })
                 )}
+                <li className="px-3 py-3">
+                  <a
+                    href={suggestCompanyUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 rounded-md border border-dashed border-line px-3 py-2 text-[11px] font-medium text-muted hover:border-accent hover:text-accent"
+                  >
+                    <Plus size={13} /> Know a company that&rsquo;s missing? Suggest it
+                  </a>
+                </li>
               </ul>
             ) : (
               <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-3">

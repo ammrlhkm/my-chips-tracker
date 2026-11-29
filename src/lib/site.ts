@@ -10,3 +10,17 @@ export const SITE_URL = (
 export const SITE_NAME = 'MY Chips Tracker';
 
 export const facilityPath = (slug: string) => `/facility/${encodeURIComponent(slug)}`;
+
+/** Public GitHub repo; suggestions arrive as issues from the "suggest-company" form. */
+export const REPO_URL = 'https://github.com/ammrlhkm/my-chips-tracker';
+
+/** Link to the suggestion form, optionally pre-filled for a correction to an existing facility. */
+export function suggestCompanyUrl(facility?: { name: string; slug: string }): string {
+  const params = new URLSearchParams({ template: 'suggest-company.yml' });
+  if (facility) {
+    params.set('title', `[Correction] ${facility.name}`);
+    params.set('company', facility.name);
+    params.set('details', `Correction for ${SITE_URL}${facilityPath(facility.slug)}\n\nWhat is wrong / what should it say:\n`);
+  }
+  return `${REPO_URL}/issues/new?${params.toString()}`;
+}
