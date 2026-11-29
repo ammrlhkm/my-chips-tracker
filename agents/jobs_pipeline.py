@@ -185,7 +185,7 @@ READERS = {"oracle": oracle, "workday": workday, "greenhouse": greenhouse, "leve
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", help="run a single company key")
+    ap.add_argument("--only", help="refresh a single company key (merged into the existing data/jobs.json)")
     ap.add_argument("--dry-run", action="store_true", help="print counts, don't write data/jobs.json")
     ap.add_argument("-v", "--verbose", action="store_true")
     args = ap.parse_args()
@@ -222,9 +222,11 @@ def main() -> int:
         if ats:
             time.sleep(1.5)  # spread requests across companies
 
-    if args.dry_run or args.only:
+    if args.dry_run:
         print(json.dumps({k: v["total"] for k, v in out.items()}, indent=1))
         return 0
+    if args.only:  # refresh one company, keep everyone else's listing as is
+        out = {**previous, **out}
     payload = {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "companies": out}
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")

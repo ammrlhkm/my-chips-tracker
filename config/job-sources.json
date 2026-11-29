@@ -525,6 +525,42 @@
         "st.com"
       ],
       "careers_url": "https://stmicroelectronics.eightfold.ai/careers"
+    },
+    "altera": {
+      "name": "Altera Corporation",
+      "domains": [
+        "altera.com"
+      ],
+      "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
+      "ats": {
+        "type": "workday",
+        "tenant": "altera",
+        "wd": "wd1",
+        "site": "Altera",
+        "facets": {
+          "locations": [
+            "7a5690ab19831000af4c4eb8a6230000"
+          ]
+        }
+      }
+    },
+    "nexperia": {
+      "name": "Nexperia",
+      "domains": [
+        "nexperia.com"
+      ],
+      "careers_url": "https://nexperia.wd3.myworkdayjobs.com/careers?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
+      "ats": {
+        "type": "workday",
+        "tenant": "nexperia",
+        "wd": "wd3",
+        "site": "careers",
+        "facets": {
+          "locationCountry": [
+            "972dc4ba8d454bc0b893ff84b1529077"
+          ]
+        }
+      }
     }
   }
 }
