@@ -344,8 +344,8 @@
     "summary": "GDS and MIDA highlight key partnerships to accelerate the growth of Malaysia’s data centre supply chain ecosystem Key Highlights of the Data Centre Supply Chain Ecosystem Summit: MOU Exchange between GDS and SIRIM to boost quality and standards of data centre industry MOU Exchange with global suppliers forging…",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/setting-the-stage-gds-summit-showcases-data-centre-supply-chain-ecosystem-further-strengthening-malaysias-digital-infrastructure/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "GDS Nusajaya Data Centre Campus",
+    "facility_slug": "gds-nusajaya-tech-park"
   },
   {
     "id": "https://www.mida.gov.my/media-release/rigol-strengthens-global-presence-with-rm100-million-investment-in-its-first-manufacturing-facility-and-rd-centre-in-penang-malaysia/",
@@ -356,8 +356,8 @@
     "summary": "Penang, 26 August 2024 – RIGOL Technologies Co., Ltd., a company specialising in design, development, production, and sales of electronic test and measurement instruments.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/rigol-strengthens-global-presence-with-rm100-million-investment-in-its-first-manufacturing-facility-and-rd-centre-in-penang-malaysia/",
-    "entity_linked": "MIMOS Berhad National Wafer R&D Fab",
-    "facility_slug": null
+    "entity_linked": "RIGOL Technologies Penang",
+    "facility_slug": "rigol-penang"
   },
   {
     "id": "https://www.mida.gov.my/media-release/infineons-e7-billion-worlds-largest-resource-efficient-200mm-sic-power-fab-in-kulim-to-create-1500-high-value-jobs/",
@@ -392,8 +392,8 @@
     "summary": "Pulau Pinang, Malaysia, 24 May 2024 – Siliconware Precision Industries Co., Ltd. (SPIL), a major global semiconductor packaging and testing company, celebrated a significant milestone today with the ground-breaking ceremony of its Malaysia P1 plant at Bandar Cassia Technology Park, Pulau Pinang.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/spil-breaks-ground-on-new-rm6-billion-semiconductor-packaging-and-testing-facility/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "SPIL Malaysia P1 (Bandar Cassia)",
+    "facility_slug": "spil-malaysia-bandar-cassia"
   },
   {
     "id": "https://www.mida.gov.my/media-release/mou-kerjasama-strategik-kpt-mida-dan-portal-tenaga-kerja-ee-perkasa-daya-saing-industri-melalui-pembangunan-bakat-tempatan/",
@@ -452,8 +452,8 @@
     "summary": "This paves the way for Malaysia to become a formidable ‘Asian Digital Tiger’ by 2025 with an additional investment of RM234 million (USD 50 million) Malaysia, 10 October 2023 – NTT Ltd.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/ntt-strengthens-commitment-to-malaysia-with-the-launch-of-cyberjaya-6-cbj6-data-center/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "NTT Cyberjaya Data Center Campus (CBJ6)",
+    "facility_slug": "ntt-cyberjaya-data-center"
   },
   {
     "id": "https://www.mida.gov.my/media-release/malaysian-investment-development-authority-mida-and-ams-osram-continue-mutual-support-for-advanced-led-manufacturing-in-malaysia/",
@@ -560,8 +560,8 @@
     "summary": "Johor, 20 October 2022 – Bridge Data Centres (BDC) (Chindata Group- NASDAQ: CD), a leading data centre provider across Malaysia, India and Thailand together with ByteDance, celebrate a significant milestone today with the grand opening of BDC’s first phase hyperscale data centre (MY06) in Sedenak, Johor.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/bridge-data-centres-and-bytedance-celebrate-grand-opening-of-the-first-phase-hyperscale-data-centre-my06-in-johor-malaysia/",
-    "entity_linked": "Selangor IC Design Park Puchong",
-    "facility_slug": null
+    "entity_linked": "Bridge Data Centres MY06 (Sedenak)",
+    "facility_slug": "bridge-data-centres-my06-sedenak"
   },
   {
     "id": "https://www.mida.gov.my/media-release/ntt-launches-its-cyberjaya-6-cbj6-data-center-in-malaysia/",
@@ -572,8 +572,8 @@
     "summary": "NTT expands its hyperscaler footprint in Malaysia with its sixth data center facility, supporting the growing digital economy. Cyberjaya, Malaysia – 05 September 2022 – NTT Ltd.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/ntt-launches-its-cyberjaya-6-cbj6-data-center-in-malaysia/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "NTT Cyberjaya Data Center Campus (CBJ6)",
+    "facility_slug": "ntt-cyberjaya-data-center"
   },
   {
     "id": "https://investpenang.gov.my/press-release-coherent-expands-penang-operations-with-new-global-shared-services-hub/",
@@ -596,8 +596,8 @@
     "summary": "",
     "source_name": "InvestPenang",
     "source_url": "https://investpenang.gov.my/press-release-neural-semiconductor-opens-vlsi-design-centre-in-penang/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "Neural Semiconductor VLSI Design Centre",
+    "facility_slug": "neural-semiconductor-penang"
   },
   {
     "id": "https://investpenang.gov.my/press-release-estek-automation-unveils-rm20-million-manufacturing-facility-in-penang-strengthening-semiconductor-automation-and-ai-capabilities/",
@@ -608,8 +608,8 @@
     "summary": "",
     "source_name": "InvestPenang",
     "source_url": "https://investpenang.gov.my/press-release-estek-automation-unveils-rm20-million-manufacturing-facility-in-penang-strengthening-semiconductor-automation-and-ai-capabilities/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "ESTEK Automation Batu Kawan",
+    "facility_slug": "estek-automation-batu-kawan"
   },
   {
     "id": "https://investpenang.gov.my/press-release-pen-s-j-announces-new-advanced-packaging-materials-facility-in-malaysia/",
@@ -692,8 +692,8 @@
     "summary": "Kulai, 25 August YTL Power International Berhad (‘YTL Power”), through its subsidiary, YTL Data Center Holdings Pte. Ltd. YTL DC and Sea Ltd. marked a milestone today with a ground breaking ceremony for the development of the Sea Data Center, the first phase of the 500MW YTL Green Data Center Park and a RM1.5bil…",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/ytl-data-centers-and-sea-break-ground-with-the-rm1-5bil-first-phase-of-the-500mw-ytl-green-data-center-park-in-johor/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "YTL Green Data Center Park (Kulai)",
+    "facility_slug": "ytl-green-data-center-park-kulai"
   },
   {
     "id": "https://www.mida.gov.my/media-release/ferrotec-holds-groundbreaking-ceremony-for-its-new-factory-in-kedah-malaysia/",
@@ -788,8 +788,8 @@
     "summary": "GDS Holdings ‘Breaks Ground’ On Hyperscale Data Centre Campus In Johor, Malaysia NUSAJAYA, 29 APRIL 2022 – GDS Holdings Ltd, a leading developer and operator of high-performance data centres in China, is pleased to announce the start of construction of its hyperscale data centre campus in Nusajaya, Johor.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/gds-holdings-breaks-ground-on-hyperscale-data-centre-campus-in-johor-malaysia/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "GDS Nusajaya Data Centre Campus",
+    "facility_slug": "gds-nusajaya-tech-park"
   },
   {
     "id": "https://www.mida.gov.my/media-release/rohm-wako-to-increase-production-capacity-in-rm910-million-new-kelantan-facility/",
@@ -860,8 +860,8 @@
     "summary": "Malaysia, Johor, 2 December 2021 – Bridge Data Centres, one of the region’s key data centre service providers headquartered in Singapore has announced the construction of its fourth hyperscale data centre (MY06), the largest of its kind in Johor, Malaysia.",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/bridge-data-centres-announces-construction-of-its-fourth-hyperscale-data-centre-campus-in-johor-malaysia/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "Bridge Data Centres MY06 (Sedenak)",
+    "facility_slug": "bridge-data-centres-my06-sedenak"
   },
   {
     "id": "https://www.mida.gov.my/media-release/intel-artificial-intelligence-for-universities-ai4u-programme-empowers-tertiary-students-with-future-ready-ai-capabilities/",
@@ -968,8 +968,8 @@
     "summary": "BANGI, Malaysia (Feb. 24, 2021) – DENSO MALAYSIA A Sdn. Bhd. a subsidiary of DENSO Corporation, Japan, a leading global mobility systems and components supplier will be expanding its production capacity in Selangor, Malaysia .",
     "source_name": "MIDA Media Release",
     "source_url": "https://www.mida.gov.my/media-release/denso-embarks-on-rm160-million-advanced-semiconductor-production-in-malaysia/",
-    "entity_linked": "Malaysian semiconductor ecosystem",
-    "facility_slug": null
+    "entity_linked": "DENSO Malaysia (Bangi)",
+    "facility_slug": "denso-malaysia-bangi"
   },
   {
     "id": "https://www.mida.gov.my/media-release/mida-and-intel-malaysia-continue-initiative-in-driving-malaysia-towards-industry-4-0/",

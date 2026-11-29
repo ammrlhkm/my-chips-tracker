@@ -22,11 +22,13 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - Don't invent `estimated_workforce` / `year_established`. Leave them null.
 
 ## How to write
-- Preferred: a small, idempotent script in `agents/scripts/` that calls the `agent_upsert_facility` RPC with the **service-role key** from `.env.local` (the RPC is not executable by anon). Name it `fix_<slug>.py` / `seed_<topic>.py` and add a line to `agents/scripts/README.md`.
-- The RPC upserts on `slug` and **overwrites** segment/address/location. Read the existing row first when correcting.
-- Deletions: by `slug`, never by name pattern. `update_accurate_coordinates.js` wipes the whole table. Do not run it casually.
-- Rebuild the snapshot from history: `agents/scripts/replay/replay.sh && venv/bin/python agents/scripts/replay/build_snapshot.py`. This replays every script listed in `agents/scripts/README.md` against a fake Supabase. If you add a new fix/seed script, append it to `replay.sh` in order, or the next rebuild loses the fix.
-- After writing, check the result: `GET /api/facilities` (or the RPC) shows the row with the expected coordinates.
+- **Source of truth: `data/facilities.json`** (local backend; Supabase is gone). Write a small idempotent script in `agents/scripts/` that edits the JSON (model: `seed_news_companies_2026_11.py`: skip existing slugs, `id` = uuid5 of the slug, `google_maps_url` from lat/lng, Malaysia bbox assert, `json.dumps(indent=2, ensure_ascii=False)`), add a line to `agents/scripts/README.md`, run it twice to prove idempotency.
+- Each fact must come from a citable source (put the release URL in a comment). Coordinates: OSM Nominatim (`countrycodes=my`, generic User-Agent, ≥1 s between calls), building level if OSM has the company, else industrial-park level with `Map pin at industrial-park level.` in the description. If only a state/city is known, don't map it.
+- After adding/renaming facilities run `venv/bin/python agents/automated_pipeline.py --relink` and diff `facility_slug` changes in `data/nss_news.json`.
+- Deletions: by `slug`, never by name pattern.
+- **Don't run the replay rebuild** (`agents/scripts/replay/`) any more: it only replays the old Supabase-era scripts and would drop every later JSON edit. Kept for history.
+- Supabase backend (`DATA_BACKEND=supabase`): the `agent_upsert_facility` RPC with the service-role key; it upserts on `slug` and overwrites segment/address/location.
+- After writing, check `GET /api/facilities` shows the row with the expected coordinates.
 
 ## Changelog
 - 2026-11-29: Skill created during the Claude rewrite; one-off scripts moved to `agents/scripts/`, SQL to `supabase/seeds/`.
@@ -34,3 +36,4 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - 2026-11-29: Documented the replay rebuild and the rule that new scripts must be appended to `replay.sh`.
 - 2026-11-29: `agents/scripts/cleanup_duplicates_and_news_sites.py` merged 8 duplicate pairs (kept the specific slug, unioned capabilities) and added 7 facilities from MIDA releases at industrial-park precision (description says so). Carsem Ipoh S/M plants are distinct; don't merge them. Unplaceable sites (MKS, AMD R&D, congatec, AEM, JF Technology, ELNA PCB) stay off the map until an address is found.
 - 2026-11-29: Filled year/workforce/website for Chipbond, Ferrotec, JHT, Sustio, Syntiant from their MIDA releases only (Ferrotec 2,200 = both Kulim plants; Sustio 1,400 = jobs per the Apr 2025 phase-2 release). AIXTRON (planned) and ROHM-Wako (release gives only new jobs) stay null. `estimated_workforce` also picks the flagship site for company-level news, so keep it accurate.
+- 2026-11-29: Added 9 news-named sites via `seed_news_companies_2026_11.py` (SPIL Bandar Cassia, Neural Semiconductor, ESTEK, RIGOL, DENSO Bangi, NTT Cyberjaya, Bridge MY06, GDS Nusajaya, YTL Green DC Park); data centres 1 → 6. Not mapped (no site in sources): MKS, congatec, Arm, Microsoft. Rewrote "How to write" for the JSON source of truth; retired the replay rebuild.
