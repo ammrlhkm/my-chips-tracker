@@ -1,0 +1,468 @@
+{
+  "note": "Company careers pages (from each company's own website) and, where verified, the public job board the jobs agent reads. Matched to facilities by website domain. Maintained with agents/scripts/discover_careers.py; see the jobs-agent skill.",
+  "companies": {
+    "aemulus": {
+      "name": "Aemulus Holdings Berhad",
+      "domains": [
+        "aemulus.com"
+      ],
+      "careers_url": "https://aemulus.com/career-opportunities/"
+    },
+    "amkor": {
+      "name": "Amkor Technology Inc.",
+      "domains": [
+        "amkor.com"
+      ],
+      "careers_url": "https://amkor.com/careers/"
+    },
+    "ams-osram": {
+      "name": "ams OSRAM AG",
+      "domains": [
+        "ams-osram.com"
+      ],
+      "careers_url": "https://careers.ams-osram.com/en"
+    },
+    "ats": {
+      "name": "AT&S Austria Technologie & Systemtechnik",
+      "domains": [
+        "ats.net"
+      ],
+      "careers_url": "https://career.ats.net/search"
+    },
+    "averydennison": {
+      "name": "Avery Dennison",
+      "domains": [
+        "averydennison.com"
+      ],
+      "careers_url": "https://www.averydennison.com/en/home/careers/overview.html"
+    },
+    "besi": {
+      "name": "BE Semiconductor Industries N.V.",
+      "domains": [
+        "besi.com"
+      ],
+      "careers_url": "https://www.besi.com/careers/a-career-at-besi/"
+    },
+    "bosch": {
+      "name": "Robert Bosch GmbH",
+      "domains": [
+        "bosch.com"
+      ],
+      "careers_url": "https://www.bosch.com/careers/"
+    },
+    "bridgedatacentres": {
+      "name": "Bridge Data Centres",
+      "domains": [
+        "bridgedatacentres.com"
+      ],
+      "careers_url": "https://www.bridgedatacentres.com/careers/"
+    },
+    "camfil": {
+      "name": "Camfil Group",
+      "domains": [
+        "camfil.com"
+      ],
+      "careers_url": "https://www.camfil.com/fr-fr/a-propos-de-nous/carrieres/nos-opportunites-d-emploi"
+    },
+    "carsem": {
+      "name": "Hong Leong Group",
+      "domains": [
+        "carsem.com"
+      ],
+      "careers_url": "https://carsem.com/careers/work-with-us/"
+    },
+    "celestica": {
+      "name": "Celestica Inc.",
+      "domains": [
+        "celestica.com"
+      ],
+      "careers_url": "https://www.celestica.com/careers/working-at-celestica"
+    },
+    "chipbond": {
+      "name": "Chipbond Technology Corporation",
+      "domains": [
+        "chipbond.com.tw"
+      ],
+      "careers_url": "https://www.chipbond.com.tw/en/html/career-development"
+    },
+    "coherent": {
+      "name": "Coherent Corp.",
+      "domains": [
+        "coherent.com"
+      ],
+      "careers_url": "https://www.coherent.com/company/careers"
+    },
+    "cohu": {
+      "name": "Cohu Inc.",
+      "domains": [
+        "cohu.com"
+      ],
+      "careers_url": "https://www.cohu.com/careers",
+      "ats": {
+        "type": "oracle",
+        "host": "hcbo.fa.us2.oraclecloud.com",
+        "site": "CX_1"
+      }
+    },
+    "entegris": {
+      "name": "Entegris Inc.",
+      "domains": [
+        "entegris.com"
+      ],
+      "careers_url": "https://www.entegris.com/careers"
+    },
+    "firstsolar": {
+      "name": "First Solar Inc.",
+      "domains": [
+        "firstsolar.com"
+      ],
+      "careers_url": "https://www.firstsolar.com/en-EMEA/Careers",
+      "ats": {
+        "type": "oracle",
+        "host": "fa-esbv-saasfaprod1.fa.ocs.oraclecloud.com",
+        "site": "CX_1"
+      }
+    },
+    "flex": {
+      "name": "Flex Ltd.",
+      "domains": [
+        "flex.com"
+      ],
+      "careers_url": "https://flex.com/careers",
+      "ats": {
+        "type": "workday",
+        "tenant": "flextronics",
+        "wd": "wd1",
+        "site": "Careers"
+      }
+    },
+    "globetronics": {
+      "name": "Globetronics Technology",
+      "domains": [
+        "globetronics.com.my"
+      ],
+      "careers_url": "https://www.globetronics.com.my/contact-us/careers/"
+    },
+    "greatasic": {
+      "name": "Great Asic",
+      "domains": [
+        "greatasic.com"
+      ],
+      "careers_url": "https://www.greatasic.com/career-opportunities"
+    },
+    "greatech-group": {
+      "name": "Greatech Technology",
+      "domains": [
+        "greatech-group.com"
+      ],
+      "careers_url": "https://www.careers-page.com/greatech-group-3"
+    },
+    "heraeus": {
+      "name": "Heraeus Holding GmbH",
+      "domains": [
+        "heraeus.com"
+      ],
+      "careers_url": "https://jobs.heraeus.com/en/"
+    },
+    "indium": {
+      "name": "Indium Corporation",
+      "domains": [
+        "indium.com"
+      ],
+      "careers_url": "https://www.indium.com/corporate/careers/"
+    },
+    "infinecs": {
+      "name": "Infinecs Systems Sdn. Bhd.",
+      "domains": [
+        "infinecs.com"
+      ],
+      "careers_url": "https://infinecs.com/career/"
+    },
+    "infineon": {
+      "name": "Infineon Technologies AG",
+      "domains": [
+        "infineon.com"
+      ],
+      "careers_url": "https://www.infineon.com/careers"
+    },
+    "jabil": {
+      "name": "Jabil Inc.",
+      "domains": [
+        "jabil.com"
+      ],
+      "careers_url": "https://careers.jabil.com/",
+      "ats": {
+        "type": "workday",
+        "tenant": "jabil",
+        "wd": "wd5",
+        "site": "Jabil_Careers"
+      }
+    },
+    "jhtsemiconductor": {
+      "name": "JHT Semiconductor",
+      "domains": [
+        "jhtsemiconductor.com"
+      ],
+      "careers_url": "https://jhtsemiconductor.com/jobs/"
+    },
+    "keysight": {
+      "name": "Keysight Technologies",
+      "domains": [
+        "keysight.com"
+      ],
+      "careers_url": "https://jobs.keysight.com/external"
+    },
+    "kns": {
+      "name": "Kulicke & Soffa Industries",
+      "domains": [
+        "kns.com"
+      ],
+      "careers_url": "https://www.kns.com/careers"
+    },
+    "lamresearch": {
+      "name": "Lam Research Corporation",
+      "domains": [
+        "lamresearch.com"
+      ],
+      "careers_url": "https://www.lamresearch.com/careers/careers-overview/"
+    },
+    "lumileds": {
+      "name": "Lumileds Holding B.V.",
+      "domains": [
+        "lumileds.com"
+      ],
+      "careers_url": "https://lumileds.com/company/careers/"
+    },
+    "mactronix": {
+      "name": "Mactronix Systems",
+      "domains": [
+        "mactronix.com"
+      ],
+      "careers_url": "https://mactronix.com/home/career-opportunities/"
+    },
+    "micron": {
+      "name": "Micron Technology Inc.",
+      "domains": [
+        "micron.com"
+      ],
+      "careers_url": "https://www.micron.com/about/careers"
+    },
+    "mimos": {
+      "name": "MIMOS Berhad",
+      "domains": [
+        "mimos.my"
+      ],
+      "careers_url": "https://www.mimos.my/career/"
+    },
+    "nationgate": {
+      "name": "NationGate Holdings Berhad",
+      "domains": [
+        "nationgate.com.my"
+      ],
+      "careers_url": "https://nationgate.com.my/join-us/"
+    },
+    "neural-semiconductor": {
+      "name": "Neural Semiconductor Inc.",
+      "domains": [
+        "neural-semiconductor.com"
+      ],
+      "careers_url": "https://www.neural-semiconductor.com/career"
+    },
+    "nswautomation": {
+      "name": "NSW Automation Sdn. Bhd.",
+      "domains": [
+        "nswautomation.com"
+      ],
+      "careers_url": "https://nswautomation.com/NSW/nsw-career-and-jobs/"
+    },
+    "onsemi": {
+      "name": "onsemi",
+      "domains": [
+        "onsemi.com"
+      ],
+      "careers_url": "https://www.onsemi.com/careers",
+      "ats": {
+        "type": "oracle",
+        "host": "hctz.fa.us2.oraclecloud.com",
+        "site": "CX_1001"
+      }
+    },
+    "oppstar": {
+      "name": "Oppstar Berhad",
+      "domains": [
+        "oppstar.com.my"
+      ],
+      "careers_url": "https://www.oppstar.com.my/careers"
+    },
+    "pentamaster": {
+      "name": "Pentamaster Corporation",
+      "domains": [
+        "pentamaster.com.my"
+      ],
+      "careers_url": "https://pentamaster.com/career/"
+    },
+    "phison": {
+      "name": "Phison Electronics",
+      "domains": [
+        "phison.com"
+      ],
+      "careers_url": "https://www.phison.com/careers/"
+    },
+    "plexus": {
+      "name": "Plexus Corp.",
+      "domains": [
+        "plexus.com"
+      ],
+      "careers_url": "https://www.plexus.com/careers/"
+    },
+    "quest-global": {
+      "name": "Quest Global Services",
+      "domains": [
+        "quest-global.com"
+      ],
+      "careers_url": "https://careers.quest-global.com/global/en"
+    },
+    "renesas": {
+      "name": "Renesas Electronics Corporation",
+      "domains": [
+        "renesas.com"
+      ],
+      "careers_url": "https://jobs.renesas.com/jobs",
+      "ats": {
+        "type": "smartrecruiters",
+        "board": "RenesasElectronics"
+      }
+    },
+    "rohm": {
+      "name": "ROHM Co., Ltd.",
+      "domains": [
+        "rohm.com"
+      ],
+      "careers_url": "https://www.rohm.com/careers"
+    },
+    "ntt": {
+      "name": "NTT Ltd.",
+      "domains": [
+        "services.global.ntt"
+      ],
+      "careers_url": "https://www.nttdata.com/en-us/careers",
+      "ats": {
+        "type": "workday",
+        "tenant": "nttglobaldatacenters",
+        "wd": "wd501",
+        "site": "External"
+      }
+    },
+    "sidec": {
+      "name": "MDEC",
+      "domains": [
+        "sidec.com.my"
+      ],
+      "careers_url": "https://www.sidec.com.my/careers/"
+    },
+    "silterra": {
+      "name": "DNeX",
+      "domains": [
+        "silterra.com"
+      ],
+      "careers_url": "https://myfab.silterra.com/web/career/Advertisement/Publish_Job.aspx"
+    },
+    "skyechip": {
+      "name": "SkyeChip Sdn Bhd",
+      "domains": [
+        "skyechip.com"
+      ],
+      "careers_url": "https://skyechip.com/career-benefits/"
+    },
+    "tel": {
+      "name": "Tokyo Electron Limited",
+      "domains": [
+        "tel.com"
+      ],
+      "careers_url": "https://www.tel.com/careers/",
+      "ats": {
+        "type": "workday",
+        "tenant": "tel",
+        "wd": "wd3",
+        "site": "TET_Career"
+      }
+    },
+    "tf-amd": {
+      "name": "TongFu Microelectronics",
+      "domains": [
+        "tf-amd.com.my"
+      ],
+      "careers_url": "https://tf-amd.com.my/careers/"
+    },
+    "ti": {
+      "name": "Texas Instruments Inc.",
+      "domains": [
+        "ti.com"
+      ],
+      "careers_url": "https://careers.ti.com/en/sites/CX",
+      "ats": {
+        "type": "oracle",
+        "host": "edbz.fa.us2.oraclecloud.com",
+        "site": "CX"
+      }
+    },
+    "utacgroup": {
+      "name": "UTAC Group",
+      "domains": [
+        "utacgroup.com"
+      ],
+      "careers_url": "https://utacgroup.com/careers/"
+    },
+    "vishay": {
+      "name": "Vishay Intertechnology, Inc.",
+      "domains": [
+        "vishay.com"
+      ],
+      "careers_url": "https://jobs.vishay.com/career-areas/",
+      "ats": {
+        "type": "workday",
+        "tenant": "vishay",
+        "wd": "wd3",
+        "site": "VishayCareers"
+      }
+    },
+    "vitrox": {
+      "name": "ViTrox Corporation Berhad",
+      "domains": [
+        "vitrox.com"
+      ],
+      "careers_url": "https://jobs.vitrox.com/"
+    },
+    "westerndigital": {
+      "name": "Western Digital Corp",
+      "domains": [
+        "westerndigital.com"
+      ],
+      "careers_url": "https://www.westerndigital.com/careers",
+      "ats": {
+        "type": "smartrecruiters",
+        "board": "WesternDigital"
+      }
+    },
+    "wolfspeed": {
+      "name": "Wolfspeed Inc.",
+      "domains": [
+        "wolfspeed.com"
+      ],
+      "careers_url": "https://www.wolfspeed.com/careers/",
+      "ats": {
+        "type": "workday",
+        "tenant": "cree",
+        "wd": "wd108",
+        "site": "EXT"
+      }
+    },
+    "xfab": {
+      "name": "X-FAB Silicon Foundries SE",
+      "domains": [
+        "xfab.com"
+      ],
+      "careers_url": "https://www.xfabulous.com/"
+    }
+  }
+}

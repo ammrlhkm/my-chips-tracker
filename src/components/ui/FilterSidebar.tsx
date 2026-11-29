@@ -2,7 +2,7 @@
 'use client';
 
 import { useMemo, useState, type ReactNode, type RefObject } from 'react';
-import { Award, Building2, ChevronLeft, ChevronRight, Filter, Newspaper, Plus, Search, X } from 'lucide-react';
+import { Award, Briefcase, Building2, ChevronLeft, ChevronRight, Filter, Newspaper, Plus, Search, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { activeFilterCount, applyFilters, countBy, EMPTY_FILTERS, isFiltered, toggle, type FacilityFilters } from '@/lib/filters';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
@@ -21,10 +21,12 @@ interface FilterSidebarProps {
   onMobileClose: () => void;
   /** Rendered in the News tab. */
   news: ReactNode;
+  /** Rendered in the Jobs tab. */
+  jobs: ReactNode;
   newsCountBySlug: Map<string, number>;
 }
 
-type Tab = 'directory' | 'filters' | 'news';
+type Tab = 'directory' | 'filters' | 'news' | 'jobs';
 
 interface CheckRowProps {
   label: string;
@@ -65,6 +67,7 @@ export default function FilterSidebar({
   mobileOpen,
   onMobileClose,
   news,
+  jobs,
   newsCountBySlug,
 }: FilterSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
@@ -109,6 +112,9 @@ export default function FilterSidebar({
             <button type="button" onClick={() => { setCollapsed(false); setTab('news'); }} className="rounded-md p-2 hover:bg-panel-2" title="News">
               <Newspaper size={16} />
             </button>
+            <button type="button" onClick={() => { setCollapsed(false); setTab('jobs'); }} className="rounded-md p-2 hover:bg-panel-2" title="Jobs">
+              <Briefcase size={16} />
+            </button>
           </div>
         ) : (
           <>
@@ -146,8 +152,8 @@ export default function FilterSidebar({
                 )}
               </div>
 
-              <div className="flex border-b border-line" role="tablist">
-                {(['directory', 'filters', 'news'] as const).map((t) => (
+              <div className="flex overflow-x-auto border-b border-line" role="tablist">
+                {(['directory', 'filters', 'news', 'jobs'] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -155,12 +161,12 @@ export default function FilterSidebar({
                     aria-selected={tab === t}
                     onClick={() => setTab(t)}
                     className={cn(
-                      '-mb-px flex items-center gap-1.5 border-b-2 px-2.5 pb-2 text-sm font-medium',
+                      '-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-2 pb-2 text-sm font-medium',
                       tab === t ? 'border-accent text-accent' : 'border-transparent text-subtle hover:text-fg',
                     )}
                   >
-                    {t === 'directory' ? <Building2 size={14} /> : t === 'filters' ? <Filter size={14} /> : <Newspaper size={14} />}
-                    <span>{t === 'directory' ? `Facilities (${filtered.length})` : t === 'filters' ? 'Filters' : 'News'}</span>
+                    {t === 'directory' ? <Building2 size={14} /> : t === 'filters' ? <Filter size={14} /> : t === 'news' ? <Newspaper size={14} /> : <Briefcase size={14} />}
+                    <span>{t === 'directory' ? `Facilities (${filtered.length})` : t === 'filters' ? 'Filters' : t === 'news' ? 'News' : 'Jobs'}</span>
                     {t === 'filters' && filterCount > 0 && (
                       <span className="rounded-full bg-accent px-1.5 text-[10px] font-semibold text-accent-fg">{filterCount}</span>
                     )}
@@ -171,6 +177,8 @@ export default function FilterSidebar({
 
             {tab === 'news' ? (
               news
+            ) : tab === 'jobs' ? (
+              jobs
             ) : tab === 'directory' ? (
               <ul className="flex-1 divide-y divide-line overflow-y-auto">
                 {filtered.length === 0 ? (

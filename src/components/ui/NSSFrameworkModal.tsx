@@ -77,7 +77,7 @@ export default function NSSFrameworkModal({ targets, onClose, onSelectFacility, 
                   <span className="flex w-full items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-wide text-accent">Target {t.target_number}</span>
                     <span className="font-mono text-muted">
-                      {t.progress_percent === null ? 'no official data' : `${t.progress_is_proxy ? '~' : ''}${t.progress_percent}%`}
+                      {t.progress_percent === null ? 'no data' : `${t.progress_is_proxy ? '~' : ''}${t.progress_percent}%`}
                     </span>
                   </span>
                   <span className="font-semibold leading-snug text-fg">{t.title.replace(/^Target \d+:\s*/, '')}</span>

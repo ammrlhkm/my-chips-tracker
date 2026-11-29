@@ -82,6 +82,32 @@ export interface NSSHeadlineTarget {
   updates: NSSGoalUpdate[];
 }
 
+/** One opening from a company's own job board (written daily by agents/jobs_pipeline.py). */
+export interface JobPosting {
+  title: string;
+  location: string;
+  /** ISO date, or Workday's relative text ("Posted 3 Days Ago"), or null. */
+  posted: string | null;
+  url: string;
+}
+
+export interface CompanyJobs {
+  name: string;
+  /** Website domains this entry covers (matched against facility.website_url). */
+  domains: string[];
+  careers_url: string;
+  jobs: JobPosting[];
+  /** Malaysian openings found (jobs[] is capped). */
+  total: number;
+  source?: string;
+  stale?: boolean;
+}
+
+export interface JobsData {
+  updated: string | null;
+  companies: Record<string, CompanyJobs>;
+}
+
 export interface ApiError {
   error: string;
 }

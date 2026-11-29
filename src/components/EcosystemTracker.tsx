@@ -9,6 +9,7 @@ import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
 import NSSFrameworkModal from '@/components/ui/NSSFrameworkModal';
 import InsightsModal from '@/components/ui/InsightsModal';
 import NewsFeed from '@/components/ui/NewsFeed';
+import JobsFeed from '@/components/ui/JobsFeed';
 import MapLegend from '@/components/map/MapLegend';
 import WelcomeCard from '@/components/ui/WelcomeCard';
 import { useTheme } from '@/lib/theme';
@@ -182,6 +183,15 @@ export default function EcosystemTracker({ initialFacilities, loadError, lastUpd
               <NewsFeed
                 targets={nssTargets}
                 knownSlugs={bySlug}
+                onSelectFacility={(slug) => {
+                  selectFacility(slug, { fly: true });
+                  setSidebarOpen(false);
+                }}
+              />
+            }
+            jobs={
+              <JobsFeed
+                facilities={facilities}
                 onSelectFacility={(slug) => {
                   selectFacility(slug, { fly: true });
                   setSidebarOpen(false);

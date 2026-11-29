@@ -113,15 +113,18 @@ export default function AppHeader({
           <button
             type="button"
             onClick={onOpenFramework}
+            aria-label="NSS targets"
+            title="National Semiconductor Strategy targets"
             className="ml-1 flex h-9 items-center gap-2 rounded-xl bg-accent px-3 text-sm font-semibold text-accent-fg shadow-[0_0_24px_-6px_var(--accent)] transition-transform hover:scale-[1.03]"
           >
-            <Award size={16} />
+            <Award size={16} aria-hidden="true" />
             <span className="hidden sm:inline">NSS targets</span>
           </button>
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto">
+      {/* Scrolls sideways on phones; the right-edge fade hints there is more. */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_80%,transparent)] sm:pr-0 sm:[mask-image:none]">
         <Stat label="facilities" value={summary.total} hint={summary.total !== totalFacilities ? `/ ${totalFacilities}` : undefined} />
         <Stat label="NSS champions" value={summary.nssChampions} />
         <Stat label="local-owned" value={summary.localShare} format={(n) => `${n}%`} />

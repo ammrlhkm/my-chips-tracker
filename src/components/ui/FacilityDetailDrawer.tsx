@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Building2, Calendar, Check, Cpu, ExternalLink, Globe, Link2, MapPin, Navigation, Newspaper, Users, X } from 'lucide-react';
 import { nearbyFacilities } from '@/lib/geo';
 import { suggestCompanyUrl } from '@/lib/site';
+import FacilityJobs from './FacilityJobs';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
 import type { NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
 
@@ -178,6 +179,7 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
               </ul>
             </section>
           )}
+          <FacilityJobs facility={facility} />
           {nearby.length > 0 && (
             <section className="space-y-2">
               <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-subtle">
@@ -188,8 +190,11 @@ export default function FacilityDetailDrawer({ facility, nssTargets, allFaciliti
                   <li key={n.slug}>
                     <button type="button" onClick={() => onSelectFacility(n.slug)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-panel-2">
                       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SEGMENTS[n.segment].color }} />
-                      <span className="flex-1 truncate font-medium text-fg">{n.name}</span>
-                      <span className="shrink-0 text-subtle">{SEGMENTS[n.segment].label}</span>
+                      <span className="line-clamp-2 flex-1 font-medium text-fg sm:truncate">{n.name}</span>
+                      <span className="shrink-0 text-subtle">
+                        <span className="sm:hidden">{SEGMENTS[n.segment].short}</span>
+                        <span className="hidden sm:inline">{SEGMENTS[n.segment].label}</span>
+                      </span>
                       <span className="w-12 shrink-0 text-right tabular-nums text-subtle">{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>
                     </button>
                   </li>

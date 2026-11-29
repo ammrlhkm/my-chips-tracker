@@ -6,7 +6,7 @@ import path from 'node:path';
 import { NSS_TARGETS } from '@/data/nss-targets';
 import newsSources from '../../config/news-sources.json';
 import { normalizeFacilityRow } from './facilities';
-import type { NSSGoalUpdate, NSSHeadlineTarget, SemiconductorFacility } from './types';
+import type { JobsData, NSSGoalUpdate, NSSHeadlineTarget, SemiconductorFacility } from './types';
 
 export type LoadResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
 
@@ -131,5 +131,14 @@ export async function loadAgentStatus(): Promise<AgentStatus | null> {
     return JSON.parse(await readFile(path.join(DATA_DIR, 'agent_status.json'), 'utf8')) as AgentStatus;
   } catch {
     return null;
+  }
+}
+
+/** Careers pages + Malaysian openings (data/jobs.json, refreshed daily by the jobs agent). */
+export async function loadJobs(): Promise<JobsData> {
+  try {
+    return JSON.parse(await readFile(path.join(DATA_DIR, 'jobs.json'), 'utf8')) as JobsData;
+  } catch {
+    return { updated: null, companies: {} };
   }
 }

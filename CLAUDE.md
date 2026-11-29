@@ -15,6 +15,7 @@ that captures the conventions, commands and lessons for one area of the codebase
 | `map-frontend` | Next.js UI, Mapbox canvas, components, `src/lib` helpers |
 | `ingestion-pipeline` | `agents/automated_pipeline.py` + `agents/nss_pipeline/` (MIDA source, gazetteer, Ollama/Claude audit) and its cron |
 | `nss-tracker` | NSS headline targets, news feed, `/api/nss-milestones` |
+| `jobs-agent` | Careers links + daily Malaysian job openings (`agents/jobs_pipeline.py`, `config/job-sources.json`, `data/jobs.json`), drawer Careers section, Jobs tab |
 | `local-agent` | Always-on WSL setup: systemd services (site :3000, agent every 6 h, Ollama), keep-alive, local JSON data backend |
 
 **Every time you finish a task, before you report back:**
@@ -53,7 +54,7 @@ src/lib/                       types, segments (colours), facilities (normalise)
 src/data/nss-targets.ts        curated NSS baseline
 data/facilities.json           local facility snapshot; data/nss_news.json = agent output
 deploy/                        systemd units + install-local-agent.sh (local site; local agent timer disabled)
-.github/workflows/             ingestion-cron.yml = production news agent (commits data every 6 h); missing-companies.yml = weekly "possibly missing companies" issue; ci.yml
+.github/workflows/             ingestion-cron.yml = production news agent (commits data every 6 h); jobs-cron.yml = daily jobs agent; missing-companies.yml = weekly "possibly missing companies" issue; ci.yml
 .github/ISSUE_TEMPLATE/        suggest-company.yml = visitor suggestions/corrections (linked from the sidebar and drawer)
 config/industry-directories.json  MSIA + CREST member names (snapshot) for the missing-companies report
 (hosting)                      Vercel builds `main`; env: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN, NEXT_PUBLIC_SITE_URL

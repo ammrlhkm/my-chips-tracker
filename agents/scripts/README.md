@@ -11,3 +11,4 @@ Run every script from the repo root with the project venv.
 | `seed_directory_companies_2026_11.py` | Adds 5 MSIA charter members (Lam Research, Indium, Celestica Johor, Plexus, Tokyo Electron) from their own locations pages. |
 | `fix_curated_nss_feed.py` | Rebuilds `data/nss_curated.json` (the hand-picked NSS press releases) from MIDA's listing: real titles, dates and summaries; drops unknown facility links. |
 | `missing_companies_report.py` | Markdown list of companies possibly missing from the map (unlinked news + directory members); used by the weekly `missing-companies.yml` workflow. |
+| `discover_careers.py` | Finds each company's careers page (from its own site) and job-board system; writes `agents/output/careers_discovery.json` for review before editing `config/job-sources.json`. |
