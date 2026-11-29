@@ -1,8 +1,8 @@
 // src/components/ui/FilterSidebar.tsx
 'use client';
 
-import { useMemo, useState, type RefObject } from 'react';
-import { Award, Building2, ChevronLeft, ChevronRight, Filter, Search, X } from 'lucide-react';
+import { useMemo, useState, type ReactNode, type RefObject } from 'react';
+import { Award, Building2, ChevronLeft, ChevronRight, Filter, Newspaper, Search, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { activeFilterCount, applyFilters, countBy, EMPTY_FILTERS, isFiltered, toggle, type FacilityFilters } from '@/lib/filters';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
@@ -18,9 +18,13 @@ interface FilterSidebarProps {
   searchRef: RefObject<HTMLInputElement | null>;
   mobileOpen: boolean;
   onMobileClose: () => void;
+  /** Rendered in the News tab; `onNewsOpen` fires when that tab is first shown. */
+  news: ReactNode;
+  onNewsOpen: () => void;
+  newsCountBySlug: Map<string, number>;
 }
 
-type Tab = 'directory' | 'filters';
+type Tab = 'directory' | 'filters' | 'news';
 
 interface CheckRowProps {
   label: string;
@@ -60,9 +64,16 @@ export default function FilterSidebar({
   searchRef,
   mobileOpen,
   onMobileClose,
+  news,
+  onNewsOpen,
+  newsCountBySlug,
 }: FilterSidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const [tab, setTab] = useState<Tab>('directory');
+  const [tab, setTabState] = useState<Tab>('directory');
+  const setTab = (t: Tab) => {
+    if (t === 'news') onNewsOpen();
+    setTabState(t);
+  };
   const filterCount = activeFilterCount(filters);
 
   // Facet counts: each dimension is counted with the *other* filters applied.
@@ -99,6 +110,9 @@ export default function FilterSidebar({
             <button type="button" onClick={() => { setCollapsed(false); setTab('filters'); }} className="relative rounded-md p-2 hover:bg-slate-100" title="Filters">
               <Filter size={16} />
               {filterCount > 0 && <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-amber-600" />}
+            </button>
+            <button type="button" onClick={() => { setCollapsed(false); setTab('news'); }} className="rounded-md p-2 hover:bg-slate-100" title="News">
+              <Newspaper size={16} />
             </button>
           </div>
         ) : (
@@ -138,7 +152,7 @@ export default function FilterSidebar({
               </div>
 
               <div className="flex border-b border-slate-200" role="tablist">
-                {(['directory', 'filters'] as const).map((t) => (
+                {(['directory', 'filters', 'news'] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
@@ -146,12 +160,12 @@ export default function FilterSidebar({
                     aria-selected={tab === t}
                     onClick={() => setTab(t)}
                     className={cn(
-                      '-mb-px flex items-center gap-1.5 border-b-2 px-3 pb-2 text-sm font-medium',
+                      '-mb-px flex items-center gap-1.5 border-b-2 px-2.5 pb-2 text-sm font-medium',
                       tab === t ? 'border-amber-600 text-amber-700' : 'border-transparent text-slate-500 hover:text-slate-800',
                     )}
                   >
-                    {t === 'directory' ? <Building2 size={14} /> : <Filter size={14} />}
-                    <span>{t === 'directory' ? `Facilities (${filtered.length})` : 'Filters'}</span>
+                    {t === 'directory' ? <Building2 size={14} /> : t === 'filters' ? <Filter size={14} /> : <Newspaper size={14} />}
+                    <span>{t === 'directory' ? `Facilities (${filtered.length})` : t === 'filters' ? 'Filters' : 'News'}</span>
                     {t === 'filters' && filterCount > 0 && (
                       <span className="rounded-full bg-amber-600 px-1.5 text-[10px] font-semibold text-white">{filterCount}</span>
                     )}
@@ -160,7 +174,9 @@ export default function FilterSidebar({
               </div>
             </div>
 
-            {tab === 'directory' ? (
+            {tab === 'news' ? (
+              news
+            ) : tab === 'directory' ? (
               <ul className="flex-1 divide-y divide-slate-100 overflow-y-auto">
                 {filtered.length === 0 ? (
                   <li className="flex flex-col items-center gap-2 px-4 py-12 text-center text-xs text-slate-500">
@@ -186,7 +202,14 @@ export default function FilterSidebar({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span className="text-xs font-semibold leading-snug text-slate-900">{f.name}</span>
-                            {f.is_nss_champion && <Award size={13} className="mt-0.5 shrink-0 text-emerald-600" aria-label="NSS champion" />}
+                            <span className="flex shrink-0 items-center gap-1.5">
+                              {(newsCountBySlug.get(f.slug) ?? 0) > 0 && (
+                                <span className="flex items-center gap-0.5 text-[10px] text-slate-500" title="Linked news items">
+                                  <Newspaper size={11} /> {newsCountBySlug.get(f.slug)}
+                                </span>
+                              )}
+                              {f.is_nss_champion && <Award size={13} className="mt-0.5 text-emerald-600" aria-label="NSS champion" />}
+                            </span>
                           </div>
                           {f.parent_company && f.parent_company !== f.name && (
                             <div className="mt-0.5 truncate text-[11px] text-slate-500">{f.parent_company}</div>

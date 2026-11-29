@@ -53,6 +53,7 @@ src/lib/                       types, segments (colours), facilities (normalise)
 src/data/nss-targets.ts        curated NSS baseline
 data/facilities.json           local facility snapshot; data/nss_news.json = agent output
 deploy/                        systemd units + install-local-agent.sh (24/7 local agent)
+config/news-sources.json       news sources for the agent; also the website's trusted-host list
 agents/automated_pipeline.py   ingestion entry point; agents/nss_pipeline/ = sources, gazetteer, auditors; agents/scripts/ = one-off scripts
 supabase/migrations/           reference schema; supabase/seeds/ = historical seed SQL
 ```

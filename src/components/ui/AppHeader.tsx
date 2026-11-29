@@ -1,9 +1,10 @@
 // src/components/ui/AppHeader.tsx
 'use client';
 
-import { Award, Download, ListFilter } from 'lucide-react';
+import { Award, BarChart3, Download, ListFilter, RefreshCw } from 'lucide-react';
 import MalaysiaFlag from '@/components/ui/MalaysiaFlag';
 import type { EcosystemSummary } from '@/lib/filters';
+import { timeAgo } from '@/lib/time';
 
 interface AppHeaderProps {
   summary: EcosystemSummary;
@@ -11,6 +12,9 @@ interface AppHeaderProps {
   onOpenFramework: () => void;
   onExportCsv: () => void;
   onToggleSidebar: () => void;
+  onOpenInsights: () => void;
+  /** ISO time of the last agent run, if known. */
+  lastUpdated: string | null;
 }
 
 interface StatProps {
@@ -33,7 +37,15 @@ function Stat({ label, value, hint }: StatProps) {
 
 const compact = new Intl.NumberFormat('en-MY', { notation: 'compact', maximumFractionDigits: 1 });
 
-export default function AppHeader({ summary, totalFacilities, onOpenFramework, onExportCsv, onToggleSidebar }: AppHeaderProps) {
+export default function AppHeader({
+  summary,
+  totalFacilities,
+  onOpenFramework,
+  onExportCsv,
+  onToggleSidebar,
+  onOpenInsights,
+  lastUpdated,
+}: AppHeaderProps) {
   return (
     <header className="shrink-0 border-b border-slate-200 bg-white px-3 py-3 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -58,6 +70,14 @@ export default function AppHeader({ summary, totalFacilities, onOpenFramework, o
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenInsights}
+            className="flex h-9 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 sm:text-sm"
+          >
+            <BarChart3 size={15} />
+            <span className="hidden sm:inline">Insights</span>
+          </button>
           <button
             type="button"
             onClick={onOpenFramework}
@@ -89,6 +109,13 @@ export default function AppHeader({ summary, totalFacilities, onOpenFramework, o
         <Stat label="Local ownership" value={`${summary.localShare}%`} />
         <Stat label="States" value={String(summary.states)} />
         {summary.workforce > 0 && <Stat label="Est. workforce" value={compact.format(summary.workforce)} />}
+        {lastUpdated && (
+          <div className="ml-auto hidden shrink-0 items-end pl-5 text-[11px] text-slate-500 md:flex" title={`Last agent run: ${new Date(lastUpdated).toLocaleString()}`}>
+            <span className="flex items-center gap-1" suppressHydrationWarning>
+              <RefreshCw size={11} /> News updated {timeAgo(lastUpdated)}
+            </span>
+          </div>
+        )}
       </dl>
     </header>
   );

@@ -1,7 +1,8 @@
-"""News sources.
+"""News sources (configured in config/news-sources.json).
 
-- ``mida``   (default, free): MIDA's first-party media-release listing. These URLs
-                               (``/media-release/``) are exactly what the web app shows.
+- ``mida``   (free): MIDA's first-party media-release listing.
+- ``rss``    (free): publisher RSS feeds (InvestPenang, Malaysian business press,
+                     EE Times Asia). Headline + short summary + link only.
 - ``serper`` (optional, paid after the free quota): Serper.dev Google News search.
 
 Google News RSS was removed: its feed terms restrict use to personal,
@@ -10,9 +11,14 @@ non-commercial feed readers, and its links are opaque redirects.
 
 from __future__ import annotations
 
+import html
+import json
 import logging
 import re
 import time
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
@@ -27,6 +33,12 @@ POLITE_DELAY_S = 1.0  # between page fetches on the same site
 MIDA_LISTING_URL = "https://www.mida.gov.my/media-release/"
 SERPER_URL = "https://google.serper.dev/news"
 BODY_CHARS = 3000  # excerpt passed to matchers / LLMs
+SUMMARY_CHARS = 400
+SOURCES_FILE = Path(__file__).resolve().parents[2] / "config" / "news-sources.json"
+
+
+def load_source_config() -> list[dict]:
+    return json.loads(SOURCES_FILE.read_text())["sources"]
 
 BROWSER_HEADERS = {
     "User-Agent": (
@@ -151,9 +163,9 @@ def list_mida_releases(fetcher: Fetcher) -> list[NewsItem]:
 
 
 def _mida_date(raw: str) -> str:
-    """'12 Nov 2026' -> 'November 2026' (matches the curated feed's style, Date.parse-able)."""
+    """'12 Nov 2026' -> '12 November 2026' (Date.parse-able in the web app)."""
     try:
-        return time.strftime("%B %Y", time.strptime(raw.strip(), "%d %b %Y"))
+        return time.strftime("%d %B %Y", time.strptime(raw.strip(), "%d %b %Y")).lstrip("0")
     except ValueError:
         return raw.strip() or "Recent"
 
@@ -165,6 +177,58 @@ def fetch_mida_body(fetcher: Fetcher, url: str) -> str:
     soup = BeautifulSoup(res.text, "html.parser")
     el = soup.select_one("div.financity-single-article-content") or soup.select_one("article")
     return el.get_text(" ", strip=True)[:BODY_CHARS] if el else ""
+
+
+# --- RSS -------------------------------------------------------------------
+
+_TAG = re.compile(r"<[^>]+>")
+_ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def _clean(text: str | None) -> str:
+    return " ".join(html.unescape(_TAG.sub(" ", text or "")).split())
+
+
+def _rss_date(raw: str) -> str:
+    try:
+        return parsedate_to_datetime(raw).strftime("%d %B %Y").lstrip("0")
+    except (TypeError, ValueError):
+        return raw[:16] if raw else "Recent"
+
+
+def _parse_feed(content: bytes) -> list[dict]:
+    """RSS 2.0 / Atom via ElementTree; regex fallback for slightly malformed feeds."""
+    try:
+        root = ET.fromstring(content)
+        out = []
+        for it in root.iter("item"):
+            out.append({"title": it.findtext("title"), "link": it.findtext("link"),
+                        "summary": it.findtext("description"), "date": it.findtext("pubDate")})
+        for it in root.iter(f"{_ATOM}entry"):
+            link = it.find(f"{_ATOM}link")
+            out.append({"title": it.findtext(f"{_ATOM}title"), "link": link.get("href") if link is not None else None,
+                        "summary": it.findtext(f"{_ATOM}summary"), "date": it.findtext(f"{_ATOM}updated")})
+        return out
+    except ET.ParseError:
+        text = content.decode("utf-8", "replace")
+        field = lambda block, tag: (m.group(1) if (m := re.search(rf"<{tag}[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</{tag}>", block, re.S)) else None)
+        return [{"title": field(b, "title"), "link": field(b, "link"), "summary": field(b, "description"),
+                 "date": field(b, "pubDate")} for b in re.findall(r"<item\b.*?</item>", text, re.S)]
+
+
+def fetch_rss(fetcher: Fetcher, source: dict) -> list[NewsItem]:
+    res = fetcher.get(source["url"])
+    if res is None:
+        return []
+    items = []
+    for e in _parse_feed(res.content):
+        link, title = _clean(e.get("link")), _clean(e.get("title"))
+        if not link.startswith("http") or not title:
+            continue
+        items.append(NewsItem(title=title, link=link, snippet=_clean(e.get("summary"))[:SUMMARY_CHARS],
+                              source=source["name"], date=_rss_date(e.get("date") or ""), nss_target="GENERAL"))
+    log.info("RSS %s -> %d items", source["id"], len(items))
+    return items
 
 
 # --- SERPER ----------------------------------------------------------------

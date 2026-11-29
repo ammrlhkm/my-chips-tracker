@@ -4,6 +4,7 @@ import 'server-only';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { NSS_TARGETS } from '@/data/nss-targets';
+import newsSources from '../../config/news-sources.json';
 import { normalizeFacilityRow } from './facilities';
 import { getSupabase } from './supabase/server';
 import type { NSSGoalUpdate, NSSHeadlineTarget, SemiconductorFacility } from './types';
@@ -65,10 +66,20 @@ export async function loadFacilities(): Promise<LoadResult<SemiconductorFacility
 }
 
 /**
- * Only first-party government press releases are merged automatically from
- * the pipeline's `nss_news_updates` table; everything else needs curation.
+ * Live news is shown only from hosts configured in config/news-sources.json
+ * (official agencies + vetted press feeds), never arbitrary URLs.
  */
-const VERIFIED_SOURCE_PATTERN = /\/media-release\//;
+const TRUSTED_HOSTS = new Set(
+  newsSources.sources.map((s) => new URL(s.url).hostname.replace(/^www\./, '')),
+);
+
+function isTrustedSource(url: string): boolean {
+  try {
+    return TRUSTED_HOSTS.has(new URL(url).hostname.replace(/^www\./, ''));
+  } catch {
+    return false;
+  }
+}
 
 function dateValue(d: string): number {
   const t = Date.parse(d);
@@ -119,18 +130,35 @@ export async function loadNssTargets(): Promise<NSSHeadlineTarget[]> {
 
   return baseline.map((target) => {
     const live: NSSGoalUpdate[] = data
-      .filter((row) => row.nss_target === target.category && row.source_url && VERIFIED_SOURCE_PATTERN.test(row.source_url))
+      .filter((row) => row.nss_target === target.category && row.source_url && isTrustedSource(row.source_url))
       .filter((row) => isNew(row.source_url))
       .map((row) => ({
         id: String(row.id ?? row.source_url),
         date: row.date || 'Recent',
         title: row.title,
         summary: row.summary ?? '',
-        source_name: row.source_name || 'MIDA Media Release',
+        source_name: row.source_name || 'News',
         source_url: row.source_url,
         entity_linked: row.entity_linked ?? undefined,
         facility_slug: row.facility_slug ?? undefined,
       }));
     return { ...target, updates: [...live, ...target.updates].sort(byDateDesc) };
   });
+}
+
+export interface AgentStatus {
+  last_run: string;
+  provider: string;
+  news: number;
+  linked: number;
+  new_by_source?: Record<string, number>;
+}
+
+/** Written by the local agent after each run (local backend only). */
+export async function loadAgentStatus(): Promise<AgentStatus | null> {
+  try {
+    return JSON.parse(await readFile(path.join(DATA_DIR, 'agent_status.json'), 'utf8')) as AgentStatus;
+  } catch {
+    return null;
+  }
 }

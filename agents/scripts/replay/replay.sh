@@ -11,7 +11,7 @@ mkdir -p "$(dirname "$REPLAY_STORE")"
 rm -f "$REPLAY_STORE"
 
 run_js() { echo "▶ $1"; (cd "$ROOT" && node -r "$HERE/fake_supabase.js" "agents/scripts/$1" >/dev/null); }
-run_py() { echo "▶ $1"; (cd "$ROOT" && PYTHONPATH="$HERE" "$PY" "agents/scripts/$1" >/dev/null); }
+run_py() { echo "▶ $1"; (cd "$ROOT" && PYTHONPATH="$HERE" "$PY" "agents/scripts/$1" | grep -E "^(merged|added)" || true); }
 
 run_js seed_database.js
 run_js update_accurate_coordinates.js
@@ -23,4 +23,5 @@ run_py seed_stm_sites.py
 run_py fix_melexis_kuching.py
 run_py fix_xfab_sarawak.py
 run_py backfill_gmaps_urls.py
+run_py cleanup_duplicates_and_news_sites.py
 echo "✔ store: $REPLAY_STORE"

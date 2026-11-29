@@ -2,7 +2,8 @@
 """NSS news ingestion pipeline. Runs free by default (no paid API keys).
 
 Flow:
-  1. Collect news: MIDA media releases (free, default) and optionally Serper.dev.
+  1. Collect news: publisher RSS feeds + MIDA media releases (free, see
+     config/news-sources.json) and optionally Serper.dev.
      Skip URLs already in `nss_news_updates` or previously rejected (local cache).
   2. Relevance + linking: keyword filter and a gazetteer of existing facilities
      (no LLM), plus NSS-target keyword classification.
@@ -21,7 +22,7 @@ Environment (from <repo>/.env.local when present):
   DATA_BACKEND     local | supabase (default: local unless Supabase credentials are set)
   NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   only for the supabase backend
   AUDIT_PROVIDER   auto | rules | ollama | claude   (default auto)
-  NEWS_SOURCES     comma list: mida, serper         (default mida)
+  NEWS_SOURCES     comma list of ids in config/news-sources.json, rss, serper  (default rss,mida)
   OLLAMA_HOST, OLLAMA_MODEL                          (default localhost, qwen2.5:7b)
   ANTHROPIC_API_KEY, CLAUDE_MODEL                    only for provider claude
   SERPER_API_KEY                                     only for source serper
@@ -43,9 +44,11 @@ import requests
 from dotenv import load_dotenv
 
 from nss_pipeline.auditors import PROVIDERS, select_auditor
-from nss_pipeline.gazetteer import Facility, Gazetteer, Match, classify_nss_target, is_semiconductor_related
+from nss_pipeline.gazetteer import (Facility, Gazetteer, Match, classify_nss_target, is_semiconductor_related,
+                                   mentions_malaysia)
 from nss_pipeline.schema import NewsItem, SemiconductorEntityAudit
-from nss_pipeline.sources import Fetcher, canonical_url, fetch_mida_body, list_mida_releases, search_serper
+from nss_pipeline.sources import (Fetcher, canonical_url, fetch_mida_body, fetch_rss, list_mida_releases,
+                                  load_source_config, search_serper)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(REPO_ROOT / ".env.local")
@@ -53,6 +56,7 @@ load_dotenv(REPO_ROOT / ".env.local")
 DATA_DIR = REPO_ROOT / "data"
 CACHE_FILE = REPO_ROOT / "agents" / ".cache" / "seen_urls.json"
 CANDIDATES_FILE = REPO_ROOT / "agents" / "output" / "new_facility_candidates.json"
+STATUS_FILE = DATA_DIR / "agent_status.json"
 DEFAULT_LIMIT = 30
 DEFAULT_NOMINATIM_USER_AGENT = "my-chips-tracker-ingestion/2.0"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
@@ -274,26 +278,46 @@ def connect(dry_run: bool) -> Client | None:
 
 
 def collect(sources: list[str], fetcher: Fetcher, gaz: Gazetteer, skip: set[str], seen: SeenCache,
-            limit: int) -> list[NewsItem]:
+            limit: int) -> tuple[list[NewsItem], dict[str, int]]:
+    """Gather new candidate articles. `sources` holds source ids from config/news-sources.json,
+    "rss" (= every RSS source) and/or "serper". Returns items plus per-source counts."""
+    config = load_source_config()
+    wanted = [c for c in config if c["id"] in sources or (c["kind"] == "rss" and "rss" in sources)]
     items: list[NewsItem] = []
+    per_source: dict[str, int] = {}
 
-    if "mida" in sources:
-        for item in list_mida_releases(fetcher):
+    def relevant_title(item: NewsItem, official: bool) -> bool:
+        text = f"{item.title} {item.snippet}"
+        if official:
+            return bool(gaz.match(text)) or is_semiconductor_related(text)
+        # Press/global feeds: must be about Malaysia, and about chips or a mapped company.
+        return mentions_malaysia(text) and (bool(gaz.match(text)) or is_semiconductor_related(text))
+
+    # RSS first: newest news from many outlets; MIDA backfills older official releases.
+    for src in sorted(wanted, key=lambda c: c["kind"] != "rss"):
+        found = 0
+        raw = list_mida_releases(fetcher) if src["kind"] == "mida" else fetch_rss(fetcher, src)
+        for item in raw:
             if len(items) >= limit:
                 break
             if item.link in skip:
                 continue
-            # Cheap title prefilter before fetching the body.
-            if not (is_semiconductor_related(item.title) or gaz.match(item.title)):
+            if not relevant_title(item, src.get("official", False)):
                 seen.add(item.link)
                 continue
-            items.append(item.model_copy(update={"snippet": fetch_mida_body(fetcher, item.link)}))
+            skip.add(item.link)
+            if src["kind"] == "mida":
+                item = item.model_copy(update={"snippet": fetch_mida_body(fetcher, item.link)})
+            items.append(item)
+            found += 1
+        per_source[src["id"]] = found
 
     if "serper" in sources:
         key = os.environ.get("SERPER_API_KEY")
         if not key:
-            log.warning("NEWS_SOURCES includes serper but SERPER_API_KEY is not set; skipping Serper.")
+            log.warning("Sources include serper but SERPER_API_KEY is not set; skipping Serper.")
         else:
+            found = 0
             for item in search_serper(fetcher, key):
                 if len(items) >= limit:
                     break
@@ -304,9 +328,11 @@ def collect(sources: list[str], fetcher: Fetcher, gaz: Gazetteer, skip: set[str]
                     continue
                 skip.add(link)
                 items.append(item.model_copy(update={"link": link}))
+                found += 1
+            per_source["serper"] = found
 
-    log.info("Collected %d new candidate articles.", len(items))
-    return items
+    log.info("Collected %d new candidate articles: %s", len(items), per_source)
+    return items, per_source
 
 
 # --- ORCHESTRATION ---------------------------------------------------------
@@ -336,7 +362,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--dry-run", action="store_true", help="No database or cache writes; print payloads.")
     p.add_argument("--limit", type=int, default=DEFAULT_LIMIT, metavar="N", help=f"Max new articles (default {DEFAULT_LIMIT}).")
     p.add_argument("--provider", choices=PROVIDERS, default=os.environ.get("AUDIT_PROVIDER") or "auto")
-    p.add_argument("--sources", default=os.environ.get("NEWS_SOURCES") or "mida", help="Comma list: mida,serper")
+    p.add_argument("--sources", default=os.environ.get("NEWS_SOURCES") or "rss,mida",
+                   help="Comma list of source ids from config/news-sources.json, 'rss' (all feeds), 'serper'")
     p.add_argument("--new-facilities", choices=("review", "insert", "skip"), default="review",
                    help="What to do with LLM-proposed facilities not yet in the DB (default: review file).")
     p.add_argument("--verbose", "-v", action="store_true")
@@ -369,7 +396,8 @@ def run(args: argparse.Namespace) -> int:
     candidates: list[dict] = []
     stats = dict.fromkeys(("articles", "irrelevant", "linked", "unlinked", "new_proposed", "new_inserted", "news"), 0)
 
-    for idx, item in enumerate(collect(args.sources, fetcher, gaz, skip, seen, args.limit), 1):
+    articles, per_source = collect(args.sources, fetcher, gaz, skip, seen, args.limit)
+    for idx, item in enumerate(articles, 1):
         stats["articles"] += 1
         text = f"{item.title}\n{item.snippet}"
         if item.nss_target == "GENERAL":
@@ -427,6 +455,13 @@ def run(args: argparse.Namespace) -> int:
         log.info("Wrote %d new-facility candidates for review: %s", len(candidates), CANDIDATES_FILE)
     if not args.dry_run:
         seen.save()
+        if isinstance(store, LocalStore):
+            STATUS_FILE.write_text(json.dumps({
+                "last_run": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "provider": auditor.name if auditor else "rules",
+                "new_by_source": per_source,
+                **stats,
+            }, indent=2) + "\n")
 
     log.info("Done: %s, db_errors=%d", ", ".join(f"{k}={v}" for k, v in stats.items()), store.errors)
     return 1 if store.errors else 0

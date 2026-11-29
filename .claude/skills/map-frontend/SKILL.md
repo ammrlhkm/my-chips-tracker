@@ -20,6 +20,9 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 | `components/ui/FilterSidebar.tsx` | Search, directory list, faceted filters. Off-canvas below `lg`, collapsible at `lg` and wider |
 | `components/ui/FacilityDetailDrawer.tsx` | Right drawer; related NSS news matched by `facility_slug` |
 | `components/ui/NSSFrameworkModal.tsx` | NSS phases, targets, press releases; links to facilities |
+| `components/ui/NewsFeed.tsx` | Sidebar **News** tab: all news newest-first, NSS-target chips, link to facility |
+| `components/ui/InsightsModal.tsx` | Stat tiles + ranked bar lists (by state: one neutral hue; by segment: segment colours with names) + ownership tiles. Reflects the current filters. |
+| `lib/geo.ts`, `lib/time.ts` | `nearbyFacilities` (drawer "Nearby within 10 km"), `timeAgo` (header freshness from `data/agent_status.json`) |
 
 ## Rules
 - Segment colours/labels come only from `SEGMENTS` in `src/lib/segments.ts` (mandated in CLAUDE.md). Don't hard-code hex values in components.
@@ -36,3 +39,4 @@ description: Conventions for the Next.js + Mapbox UI of the tracker. Use when ch
 ## Changelog
 - 2026-11-29: Full rewrite. Single server fetch, shared lib (`segments`, `facilities`, `filters`, `csv`, `data`), legend, faceted filters, deep links, XSS-safe tooltip, mobile layout. Removed StatsBar, HeaderNavigation, EditorialHeader, LeftSidebar, NSSProgressBanner.
 - 2026-11-29: `src/lib/data.ts` gained `dataBackend()`. `local` reads `data/facilities.json` + `data/nss_news.json` via fs; `supabase` keeps the RPC path. NSS live news is de-duplicated across all targets (curated entries win).
+- 2026-11-29: Added the News tab, Insights modal, nearby facilities, per-facility news badges and a "News updated X ago" header. NSS news is fetched on mount. Live news is filtered by the hosts in `config/news-sources.json`. The segment palette fails the deuteranopia check (IC Design purple vs Wafer Fab blue, ΔE 1.3); colours are mandated, so always pair them with text labels.

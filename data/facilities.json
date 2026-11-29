@@ -1,30 +1,6 @@
 [
   {
-    "id": "e54860a7-08f6-45a4-8750-283758147e25",
-    "slug": "aemulus-corporation",
-    "name": "Aemulus Corporation",
-    "parent_company": "Aemulus Holdings Berhad",
-    "ownership_type": "LOCAL_SME_STARTUP",
-    "segment": "ATE_EQUIPMENT",
-    "address": "Bayan Lepas FIZ Phase 3, 11900 Bayan Lepas, Penang",
-    "state": "Penang",
-    "industrial_zone": "Bayan Lepas FIZ",
-    "description": "Design and manufacture of automated test equipment (ATE) for RF & CMOS chips.",
-    "website_url": "https://www.aemulus.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.318,100.2865",
-    "year_established": 2004,
-    "estimated_workforce": 320,
-    "capabilities": [
-      "ate-tester-design",
-      "rf-testing",
-      "cmos-test-systems"
-    ],
-    "is_nss_champion": true,
-    "longitude": 100.2865,
-    "latitude": 5.318
-  },
-  {
-    "id": "7337e9df-ff5f-4757-a1f0-7c277393e4aa",
+    "id": "0974d325-e866-448d-a905-f2ee3743906d",
     "slug": "aemulus-corporation-berhad",
     "name": "Aemulus Corporation Berhad",
     "parent_company": "Aemulus Holdings Berhad",
@@ -41,14 +17,17 @@
     "capabilities": [
       "rf-tester-design",
       "cmos-sensor-test",
-      "power-semiconductor-tester"
+      "power-semiconductor-tester",
+      "ate-tester-design",
+      "rf-testing",
+      "cmos-test-systems"
     ],
-    "is_nss_champion": false,
+    "is_nss_champion": true,
     "longitude": 100.282,
     "latitude": 5.293
   },
   {
-    "id": "a6a2e2aa-3bc7-40c6-857d-39613ef2af3e",
+    "id": "81c5fbf3-ac00-4da2-a190-2514597c6291",
     "slug": "aic-semiconductor",
     "name": "AIC Semiconductor",
     "parent_company": "AIC Corporation",
@@ -72,7 +51,31 @@
     "latitude": 5.426
   },
   {
-    "id": "b37f5d63-24ab-45df-8b93-160e454ba301",
+    "id": "4a85d679-aeb7-4961-8e89-529a22d807c9",
+    "slug": "aixtron-penang",
+    "name": "AIXTRON Penang",
+    "parent_company": "AIXTRON SE",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "Bandar Cassia Technology Park, Batu Kawan, 14110 Penang",
+    "state": "Penang",
+    "industrial_zone": "Bandar Cassia Technology Park",
+    "description": "Greenfield plant for MOCVD/deposition equipment agreed with MIDA in May 2026 (planned). Map pin at industrial-park level.",
+    "website_url": "https://www.aixtron.com",
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "mocvd-systems",
+      "deposition-equipment",
+      "sic-gan-epitaxy-tools"
+    ],
+    "is_nss_champion": true,
+    "longitude": 100.439585,
+    "latitude": 5.244103
+  },
+  {
+    "id": "65a21d8f-8839-49f0-979b-304967c006d6",
     "slug": "altera-intel-psg-malaysia",
     "name": "Altera (Intel PSG) Malaysia",
     "parent_company": "Altera Corporation / Intel",
@@ -98,7 +101,7 @@
     "latitude": 5.2955
   },
   {
-    "id": "41b8b548-d40e-4d1f-a386-413b9ee2d267",
+    "id": "a13cb269-221f-4f22-b572-ade96b7e8e7b",
     "slug": "amkor-technology-malaysia",
     "name": "Amkor Technology Malaysia",
     "parent_company": "Amkor Technology Inc.",
@@ -122,7 +125,7 @@
     "latitude": 5.291
   },
   {
-    "id": "217b7edc-b84e-409d-be47-c3c5f9fc4596",
+    "id": "3cf4a8d4-67bf-408c-8d19-3feb352efc97",
     "slug": "amkor-technology-selangor",
     "name": "Amkor Technology Selangor",
     "parent_company": "Amkor Technology Inc.",
@@ -146,7 +149,7 @@
     "latitude": 2.918
   },
   {
-    "id": "eb60b41c-3272-4bd4-8c9d-ad3c00ec3937",
+    "id": "4f1d0f14-a48e-418d-9c25-4492eb5b6a4d",
     "slug": "ams-osram-kulim",
     "name": "ams OSRAM Kulim",
     "parent_company": "ams OSRAM AG",
@@ -155,7 +158,7 @@
     "address": "Kulim Hi-Tech Park Phase 1, 09000 Kulim, Kedah",
     "state": "Kedah",
     "industrial_zone": "Kulim Hi-Tech Park",
-    "description": "World premier 200mm LED and MicroLED optical wafer fabrication plant.",
+    "description": "Advanced 200mm LED and micro-LED optoelectronic semiconductor wafer fabrication plant.",
     "website_url": "https://ams-osram.com",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.424,100.591",
     "year_established": 2017,
@@ -164,39 +167,17 @@
       "200mm-wafer-fab",
       "micro-led",
       "optoelectronics",
-      "epitaxial-growth"
+      "epitaxial-growth",
+      "micro-led-fab",
+      "gan-on-si",
+      "sensor-wafer-processing"
     ],
     "is_nss_champion": true,
     "longitude": 100.591,
     "latitude": 5.424
   },
   {
-    "id": "709026e7-4a04-4a11-8965-639b5784c666",
-    "slug": "ams-osram-opto-semiconductors",
-    "name": "ams OSRAM Opto Semiconductors",
-    "parent_company": "ams OSRAM AG",
-    "ownership_type": "FOREIGN_MNC",
-    "segment": "WAFER_FAB",
-    "address": "Kulim Hi-Tech Park, Phase 1, 09000 Kulim, Kedah",
-    "state": "Kedah",
-    "industrial_zone": "Kulim Hi-Tech Park",
-    "description": "Advanced 200mm LED and micro-LED optoelectronic semiconductor wafer fabrication plant.",
-    "website_url": "https://ams-osram.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.419,100.598",
-    "year_established": 2017,
-    "estimated_workforce": 5000,
-    "capabilities": [
-      "optoelectronics",
-      "micro-led-fab",
-      "gan-on-si",
-      "sensor-wafer-processing"
-    ],
-    "is_nss_champion": true,
-    "longitude": 100.598,
-    "latitude": 5.419
-  },
-  {
-    "id": "c40cc3ae-dba4-4c04-b39f-fc39937ffc67",
+    "id": "e6ec6e8f-956f-4cbc-933a-2466ac2af7b4",
     "slug": "analog-devices-malaysia",
     "name": "Analog Devices Malaysia",
     "parent_company": "Analog Devices, Inc. (ADI)",
@@ -222,7 +203,7 @@
     "latitude": 5.2935
   },
   {
-    "id": "4dad06ac-6687-433c-adad-8195995a52c1",
+    "id": "100a3dcd-c17a-42ed-a8d5-0c1549bf1897",
     "slug": "applied-materials-sea-kulim",
     "name": "Applied Materials SEA Kulim",
     "parent_company": "Applied Materials Inc.",
@@ -246,7 +227,7 @@
     "latitude": 5.435
   },
   {
-    "id": "06d6413e-57d2-4375-ae01-c7ee77ade752",
+    "id": "681eff66-4dd8-4863-9ff4-e0aeee244035",
     "slug": "ase-electronics-malaysia",
     "name": "ASE Electronics Malaysia",
     "parent_company": "ASE Technology Holding Co.",
@@ -271,7 +252,7 @@
     "latitude": 5.289
   },
   {
-    "id": "6d29005d-8f47-4a51-b246-842baf74e2dc",
+    "id": "d992a486-af4c-4dfe-b1b5-cfe8e4a9d9c1",
     "slug": "at-and-s-kulim",
     "name": "AT&S Kulim",
     "parent_company": "AT&S Austria Technologie & Systemtechnik",
@@ -295,7 +276,7 @@
     "latitude": 5.432
   },
   {
-    "id": "5413853e-8e43-4316-a9a8-c4d67e258a58",
+    "id": "9c9c0dba-6063-4460-8099-d3b4ccc047dd",
     "slug": "atx-semiconductor-malaysia",
     "name": "ATX Semiconductor Malaysia",
     "parent_company": "ATX Semiconductor Group",
@@ -320,7 +301,7 @@
     "latitude": 2.2465
   },
   {
-    "id": "364e55f7-7ada-4b0e-b09e-a5888c234060",
+    "id": "81cf3886-e166-41c9-a0ff-6bb3fcc0c600",
     "slug": "avery-dennison-kulim",
     "name": "Avery Dennison Kulim",
     "parent_company": "Avery Dennison",
@@ -343,7 +324,7 @@
     "latitude": 5.429
   },
   {
-    "id": "63917235-ff07-41ee-9742-8b8708f78f7d",
+    "id": "38ff2a8b-2f5c-4d27-b90c-f75daa865f80",
     "slug": "besi-apac-shah-alam",
     "name": "BESI APac Shah Alam",
     "parent_company": "BE Semiconductor Industries N.V.",
@@ -367,7 +348,7 @@
     "latitude": 3.072
   },
   {
-    "id": "845445a8-9231-4240-9e45-b81586385409",
+    "id": "89453134-47c0-4d1e-850f-c5ff0fe7a774",
     "slug": "bosch-semiconductor-batu-kawan",
     "name": "Bosch Semiconductor Batu Kawan",
     "parent_company": "Robert Bosch GmbH",
@@ -391,7 +372,7 @@
     "latitude": 5.239
   },
   {
-    "id": "19bf13a5-e80f-4193-8453-ba2ee7fd7230",
+    "id": "fa579142-7b45-4409-be79-6078cc7873e0",
     "slug": "camfil-taiping",
     "name": "Camfil Taiping",
     "parent_company": "Camfil Group",
@@ -415,7 +396,7 @@
     "latitude": 4.861
   },
   {
-    "id": "ffaab022-3bb1-46e2-a5ab-07391ee9e1ce",
+    "id": "f2a7b53f-8691-4bc4-8d54-ad747a228043",
     "slug": "carsem-ipoh",
     "name": "Carsem Ipoh",
     "parent_company": "Hong Leong Group",
@@ -440,7 +421,7 @@
     "latitude": 4.629
   },
   {
-    "id": "5d0512e0-ba7f-4361-adc8-887a035ded85",
+    "id": "b7014b28-09b8-4af6-9248-2991c63278e3",
     "slug": "carsem-ipoh-m-plant",
     "name": "Carsem Ipoh (M-Plant Jelapang)",
     "parent_company": "Hong Leong Group",
@@ -464,7 +445,7 @@
     "latitude": 4.641
   },
   {
-    "id": "aa6ac8db-3522-479b-ab4c-ba387801fe0b",
+    "id": "ec51e05b-c1c4-4d76-8358-36d41782aada",
     "slug": "carsem-ipoh-s-plant",
     "name": "Carsem Ipoh (S-Plant)",
     "parent_company": "Hong Leong Group",
@@ -489,7 +470,31 @@
     "latitude": 4.571
   },
   {
-    "id": "29e36073-9a9e-4d50-87dc-e560c67aaae1",
+    "id": "c1e58b79-284f-4a9a-ad78-367185e40178",
+    "slug": "chipbond-technology-penang",
+    "name": "Chipbond Technology Penang",
+    "parent_company": "Chipbond Technology Corporation",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "OSAT_ATP",
+    "address": "Valdor Industrial Park, Batu Kawan, 14100 Penang",
+    "state": "Penang",
+    "industrial_zone": "Valdor Industrial Park",
+    "description": "Chipbond's first facility outside Taiwan: semiconductor bumping, packaging and testing services (announced Feb 2026). Map pin at industrial-park level.",
+    "website_url": "https://www.chipbond.com.tw",
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "gold-bumping",
+      "wafer-level-packaging",
+      "display-driver-ic-test"
+    ],
+    "is_nss_champion": true,
+    "longitude": 100.492663,
+    "latitude": 5.23988
+  },
+  {
+    "id": "176f8717-f423-4bb1-a142-9d74f4242838",
     "slug": "coherent-malaysia",
     "name": "Coherent Malaysia",
     "parent_company": "Coherent Corp.",
@@ -513,7 +518,7 @@
     "latitude": 4.615
   },
   {
-    "id": "4e16226d-9a32-4340-b8ae-c8a7a27eb91a",
+    "id": "96f077b3-8050-451a-97d2-64371a8d91ea",
     "slug": "cohu-senai-johor",
     "name": "Cohu Senai Johor",
     "parent_company": "Cohu Inc.",
@@ -537,7 +542,7 @@
     "latitude": 1.601
   },
   {
-    "id": "dc32990f-da2e-4965-8e0e-8fda6ea2fe5f",
+    "id": "33ed0bb2-49a4-4d97-a67f-a051dbc2961e",
     "slug": "cortical-labs-bio-compute-puchong",
     "name": "Cortical Labs Bio-Compute",
     "parent_company": "Cortical Labs",
@@ -562,7 +567,7 @@
     "latitude": 3.0255
   },
   {
-    "id": "86cafe34-9041-4aef-827d-1202c3f89c89",
+    "id": "b7cdd402-0d53-4834-a1a5-a838f262e572",
     "slug": "dominant-opto-melaka",
     "name": "Dominant Opto Technologies Melaka",
     "parent_company": "Dominant Opto Technologies Sdn Bhd",
@@ -571,7 +576,7 @@
     "address": "Batu Berendam FTZ, 75350 Melaka",
     "state": "Melaka",
     "industrial_zone": "Batu Berendam FTZ",
-    "description": "World-leading automotive LED surface-mount packaging house.",
+    "description": "Leading automotive LED packaging and optoelectronic component manufacturer.",
     "website_url": "https://www.dominant-semi.com",
     "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.247,102.251",
     "year_established": 2000,
@@ -579,38 +584,16 @@
     "capabilities": [
       "automotive-led",
       "smt-led-packaging",
-      "optical-sensors"
+      "optical-sensors",
+      "optoelectronic-packaging",
+      "surface-mount-led"
     ],
     "is_nss_champion": true,
     "longitude": 102.251,
     "latitude": 2.247
   },
   {
-    "id": "c98b125f-1f97-4138-bb61-cca2cfcfeb1d",
-    "slug": "dominant-opto-technologies",
-    "name": "Dominant Opto Technologies",
-    "parent_company": "Dominant Opto",
-    "ownership_type": "LOCAL_MNC",
-    "segment": "OSAT_ATP",
-    "address": "Batu Berendam Free Trade Zone, 75350 Melaka",
-    "state": "Melaka",
-    "industrial_zone": "Batu Berendam Free Trade Zone",
-    "description": "Leading automotive LED packaging and optoelectronic component manufacturer.",
-    "website_url": "https://www.dominant-semi.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.246,102.254",
-    "year_established": 2000,
-    "estimated_workforce": 2800,
-    "capabilities": [
-      "automotive-led",
-      "optoelectronic-packaging",
-      "surface-mount-led"
-    ],
-    "is_nss_champion": true,
-    "longitude": 102.254,
-    "latitude": 2.246
-  },
-  {
-    "id": "31e852da-1dee-49a6-b226-539531330f78",
+    "id": "dbc2a46f-c38c-43d0-a48c-283edffd3ddf",
     "slug": "dynacraft-industries-penang",
     "name": "Dynacraft Industries",
     "parent_company": "Dynacraft Industries Sdn. Bhd.",
@@ -634,7 +617,7 @@
     "latitude": 5.2905
   },
   {
-    "id": "9a784b35-1d00-41d8-a740-0d4057e00ea7",
+    "id": "f2dba94e-dd4d-4af9-937b-89dddf0fd284",
     "slug": "efinix-technology-penang",
     "name": "Efinix Technology (Penang Site)",
     "parent_company": "Efinix, Inc.",
@@ -658,7 +641,7 @@
     "latitude": 5.294
   },
   {
-    "id": "960192fa-403a-4df8-990c-0af5f8577e97",
+    "id": "f08815d1-5e3f-40b1-83d0-5eb97a44e166",
     "slug": "efinix-technology-selangor",
     "name": "Efinix Technology (Selangor Site)",
     "parent_company": "Efinix, Inc.",
@@ -683,7 +666,7 @@
     "latitude": 3.0247
   },
   {
-    "id": "5520e816-e36c-463a-bd23-f9cfe047d8af",
+    "id": "497184f0-cd5d-4f60-a6d0-945c51bb6369",
     "slug": "entegris-malaysia",
     "name": "Entegris Malaysia",
     "parent_company": "Entegris Inc.",
@@ -707,7 +690,31 @@
     "latitude": 5.438
   },
   {
-    "id": "f5ada3a5-e1d0-4446-8b03-8821f0ef4182",
+    "id": "c8b187b2-3bd7-45da-a227-ad6a36691215",
+    "slug": "ferrotec-kulim",
+    "name": "Ferrotec Kulim",
+    "parent_company": "Ferrotec Holdings Corporation",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "MATERIALS_CHEMICALS",
+    "address": "Kulim Hi-Tech Park Phase 3, 09000 Kulim, Kedah",
+    "state": "Kedah",
+    "industrial_zone": "Kulim Hi-Tech Park",
+    "description": "Materials and precision components plant for semiconductor equipment; groundbreaking Aug 2022. Map pin at industrial-park level.",
+    "website_url": "https://www.ferrotec-global.com",
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "quartz-ceramics",
+      "equipment-parts-cleaning",
+      "silicon-parts"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.57088,
+    "latitude": 5.431268
+  },
+  {
+    "id": "c39c7105-ce46-4bee-935b-2470f346ce11",
     "slug": "first-solar-malaysia",
     "name": "First Solar Malaysia",
     "parent_company": "First Solar Inc.",
@@ -731,7 +738,7 @@
     "latitude": 5.428
   },
   {
-    "id": "06537deb-f329-4d42-85ab-df9439e1f4d4",
+    "id": "152ff498-5b9d-4181-a4b2-1698052d36a5",
     "slug": "flex-kulim",
     "name": "Flex Kulim",
     "parent_company": "Flex Ltd.",
@@ -755,31 +762,7 @@
     "latitude": 5.436
   },
   {
-    "id": "8c2f1122-c513-4769-b9e1-f90d797a5438",
-    "slug": "fuji-electric-semiconductor",
-    "name": "Fuji Electric Semiconductor",
-    "parent_company": "Fuji Electric Co., Ltd.",
-    "ownership_type": "FOREIGN_MNC",
-    "segment": "WAFER_FAB",
-    "address": "Kulim Hi-Tech Park, 09000 Kulim, Kedah",
-    "state": "Kedah",
-    "industrial_zone": "Kulim Hi-Tech Park",
-    "description": "Industrial IGBT power semiconductor wafer fabrication plant.",
-    "website_url": "https://www.fujielectric.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.433,100.582",
-    "year_established": 1998,
-    "estimated_workforce": 1200,
-    "capabilities": [
-      "power-semiconductors",
-      "igbt-wafers",
-      "silicon-diode"
-    ],
-    "is_nss_champion": false,
-    "longitude": 100.582,
-    "latitude": 5.433
-  },
-  {
-    "id": "79519a82-c8f6-4f68-9b80-d67ed41111a5",
+    "id": "9e8862c8-ff7d-491a-9063-62408afd9ca0",
     "slug": "fuji-electric-semiconductor-malaysia",
     "name": "Fuji Electric Semiconductor Malaysia",
     "parent_company": "Fuji Electric Co., Ltd.",
@@ -797,14 +780,16 @@
       "power-semiconductors",
       "igbt-fabrication",
       "sic-devices",
-      "automotive-wafer-fab"
+      "automotive-wafer-fab",
+      "igbt-wafers",
+      "silicon-diode"
     ],
     "is_nss_champion": true,
     "longitude": 100.591,
     "latitude": 5.431
   },
   {
-    "id": "395f9574-b335-44cd-a49a-aa856a082db9",
+    "id": "aad89ca0-d592-478b-9b03-a64706725fd7",
     "slug": "globetronics-technology-berhad",
     "name": "Globetronics Technology Berhad",
     "parent_company": "Globetronics Technology",
@@ -828,7 +813,7 @@
     "latitude": 5.296
   },
   {
-    "id": "8d27f60e-320e-45a0-8b38-d56cb9c1755e",
+    "id": "11072627-88f2-4ad5-b488-994bb162d7d0",
     "slug": "great-asic-technology",
     "name": "Great Asic Technology",
     "parent_company": "Great Asic",
@@ -853,7 +838,7 @@
     "latitude": 3.0248
   },
   {
-    "id": "f845c680-ffea-4258-9bf9-607f4249926f",
+    "id": "c5d65696-cb1d-4218-ac7b-bf54b7ea9791",
     "slug": "greatech-technology-berhad",
     "name": "Greatech Technology Berhad",
     "parent_company": "Greatech Technology",
@@ -877,7 +862,7 @@
     "latitude": 5.262
   },
   {
-    "id": "a93fcba0-e838-434e-aa02-6d1e237046b9",
+    "id": "feede07d-d1be-4272-ac28-2eaff95205a2",
     "slug": "hanberry-manufacturing",
     "name": "Hanberry Manufacturing",
     "parent_company": "Hanberry Corp",
@@ -900,7 +885,7 @@
     "latitude": 5.431
   },
   {
-    "id": "dee76e60-1675-42ab-b43b-b210400cf473",
+    "id": "8f53d6dd-0e56-46e3-9755-56485d2930c2",
     "slug": "heraeus-materials-malaysia",
     "name": "Heraeus Materials Malaysia",
     "parent_company": "Heraeus Holding GmbH",
@@ -925,7 +910,7 @@
     "latitude": 2.058
   },
   {
-    "id": "2ca73e43-e78e-40dc-a700-1d36b15ac514",
+    "id": "65619802-c737-401c-bbfe-95848710dea3",
     "slug": "hoya-electronics-malaysia",
     "name": "Hoya Electronics Malaysia",
     "parent_company": "Hoya Corporation",
@@ -949,7 +934,7 @@
     "latitude": 5.441
   },
   {
-    "id": "ba96d222-c2df-4cb8-932e-b05e47f19bdf",
+    "id": "853392a3-7dcf-4897-89cd-dcc3c99b91a6",
     "slug": "inari-amertron-plant-34",
     "name": "Inari Amertron Plant 34 (Batu Kawan)",
     "parent_company": "Inari Amertron Berhad",
@@ -974,7 +959,7 @@
     "latitude": 5.261
   },
   {
-    "id": "e6514c2f-fdf1-411d-aa4d-5aad55aa00ab",
+    "id": "5c722c4e-6a0d-46f2-9d74-89ea55a38b48",
     "slug": "inari-amertron-plant-5",
     "name": "Inari Amertron Plant 5",
     "parent_company": "Inari Amertron Berhad",
@@ -999,7 +984,7 @@
     "latitude": 5.298
   },
   {
-    "id": "dfdfe8ae-d2a1-4e82-8b50-86272de3b581",
+    "id": "30df7599-21e2-43fa-bb69-f2faf9ab9f56",
     "slug": "inari-amertron-senawang-plant",
     "name": "Inari Amertron Senawang Plant",
     "parent_company": "Inari Amertron Berhad",
@@ -1024,7 +1009,7 @@
     "latitude": 2.705
   },
   {
-    "id": "3428e8a0-6a7c-430f-ab00-25b13fae419a",
+    "id": "b4bea9af-54b3-4e61-a5df-905a176d3c66",
     "slug": "infinecs-systems-penang",
     "name": "Infinecs Systems",
     "parent_company": "Infinecs Systems Sdn. Bhd.",
@@ -1050,7 +1035,7 @@
     "latitude": 5.3237
   },
   {
-    "id": "81dd7193-c697-449c-9fc2-c9f64c1bbc0a",
+    "id": "899bd889-1fa3-418d-aba8-ac0aa2cb652a",
     "slug": "infineon-technologies-kulim-fab1-2",
     "name": "Infineon Technologies Kulim (Fab 1 & 2)",
     "parent_company": "Infineon Technologies AG",
@@ -1075,7 +1060,7 @@
     "latitude": 5.4215
   },
   {
-    "id": "7044e0a8-0e11-4db1-b2a1-1070ae1f661f",
+    "id": "48810dfc-0423-4553-b1c3-102021bfdfea",
     "slug": "infineon-technologies-kulim-fab3",
     "name": "Infineon Technologies Kulim (Fab 3 SiC/GaN Mega Fab)",
     "parent_company": "Infineon Technologies AG",
@@ -1100,7 +1085,7 @@
     "latitude": 5.429
   },
   {
-    "id": "4e3603c0-45f7-4752-a4f1-fe099887e751",
+    "id": "6a9d2749-6c8a-4f7e-8e70-1a1cf06ec559",
     "slug": "infineon-technologies-melaka",
     "name": "Infineon Technologies Melaka",
     "parent_company": "Infineon Technologies AG",
@@ -1125,7 +1110,7 @@
     "latitude": 2.249
   },
   {
-    "id": "32de63d7-c9fb-4b24-8a87-5e882b87b95e",
+    "id": "7ca4b23d-c192-40f8-a549-520fe0a1aa17",
     "slug": "intel-batu-kawan-km9",
     "name": "Intel Batu Kawan (KM9 Foveros 3D Packaging)",
     "parent_company": "Intel Corporation",
@@ -1150,32 +1135,7 @@
     "latitude": 5.265
   },
   {
-    "id": "8741012e-b175-4341-a07a-8de34a979cf1",
-    "slug": "intel-design-ipdc",
-    "name": "Intel Design IPDC",
-    "parent_company": "Intel Corporation",
-    "ownership_type": "FOREIGN_MNC",
-    "segment": "IC_DESIGN",
-    "address": "Bayan Lepas FIZ Phase 3, 11900 Bayan Lepas, Penang",
-    "state": "Penang",
-    "industrial_zone": "Bayan Lepas FIZ",
-    "description": "Intel premier microarchitecture design, SoC development, and IP design center.",
-    "website_url": "https://www.intel.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.295,100.289",
-    "year_established": 1995,
-    "estimated_workforce": 2500,
-    "capabilities": [
-      "soc-design",
-      "microarchitecture",
-      "ip-core-design",
-      "pvt-verification"
-    ],
-    "is_nss_champion": true,
-    "longitude": 100.289,
-    "latitude": 5.295
-  },
-  {
-    "id": "665615c8-040e-4c6f-9b29-add97266d46b",
+    "id": "eaed4431-1bde-4147-bad2-9c51c552aaf8",
     "slug": "intel-kulim-campus",
     "name": "Intel Kulim Campus (KCK)",
     "parent_company": "Intel Corporation",
@@ -1200,7 +1160,7 @@
     "latitude": 5.424
   },
   {
-    "id": "4cef69c7-d9bc-463d-9689-74ea1017f9b6",
+    "id": "30417bf2-de93-40ea-b069-f122f33c3112",
     "slug": "intel-penang-assembly-test",
     "name": "Intel Penang Assembly & Test (PG1/PG2/PG7)",
     "parent_company": "Intel Corporation",
@@ -1218,14 +1178,17 @@
       "system-in-package",
       "processor-testing",
       "chiplet-assembly",
-      "high-volume-test"
+      "high-volume-test",
+      "advanced-packaging",
+      "foveros-3d",
+      "silicon-testing"
     ],
     "is_nss_champion": true,
     "longitude": 100.2859,
     "latitude": 5.2923
   },
   {
-    "id": "6d485372-8694-4614-90ab-58a999838e98",
+    "id": "847a76b4-e898-4fbe-bf73-5f769fbb4719",
     "slug": "intel-penang-design-center",
     "name": "Intel Penang Design Center (IPDC)",
     "parent_company": "Intel Corporation",
@@ -1244,39 +1207,17 @@
       "ip-validation",
       "logic-design",
       "fpga-architecture",
-      "post-silicon-validation"
+      "post-silicon-validation",
+      "microarchitecture",
+      "ip-core-design",
+      "pvt-verification"
     ],
     "is_nss_champion": true,
     "longitude": 100.288,
     "latitude": 5.294
   },
   {
-    "id": "b9e1c6aa-973e-4fc9-aeaf-386c5068a115",
-    "slug": "intel-technology-penang",
-    "name": "Intel Technology Penang",
-    "parent_company": "Intel Corporation",
-    "ownership_type": "FOREIGN_MNC",
-    "segment": "OSAT_ATP",
-    "address": "Bayan Lepas Free Industrial Zone, Phase 3, 11900 Bayan Lepas, Penang",
-    "state": "Penang",
-    "industrial_zone": "Bayan Lepas FIZ",
-    "description": "Intel landmark advanced packaging (Foveros 3D) and high-volume test facility.",
-    "website_url": "https://www.intel.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=5.2923,100.2859",
-    "year_established": 1972,
-    "estimated_workforce": 14000,
-    "capabilities": [
-      "advanced-packaging",
-      "foveros-3d",
-      "chiplet-assembly",
-      "silicon-testing"
-    ],
-    "is_nss_champion": true,
-    "longitude": 100.2859,
-    "latitude": 5.2923
-  },
-  {
-    "id": "59225289-0a3c-4bdf-a736-2da01b984e21",
+    "id": "b9a7228f-55df-424e-ad5c-c73045c825fa",
     "slug": "jabil-circuit-batu-kawan",
     "name": "Jabil Circuit (Batu Kawan)",
     "parent_company": "Jabil Inc.",
@@ -1300,7 +1241,7 @@
     "latitude": 5.2645
   },
   {
-    "id": "7e0b780b-85fb-406d-af8f-2725ae48b290",
+    "id": "9c3555d9-f939-47c5-bd83-9b0887cf008c",
     "slug": "jabil-circuit-bayan-lepas",
     "name": "Jabil Circuit (Bayan Lepas)",
     "parent_company": "Jabil Inc.",
@@ -1324,7 +1265,30 @@
     "latitude": 5.2925
   },
   {
-    "id": "6bb4865e-dc09-4c42-9fff-7410c2ba7c73",
+    "id": "6b8cccc4-b9a6-4b78-8b56-f3091800f7fb",
+    "slug": "jht-semiconductor-penang",
+    "name": "JHT Semiconductor Batu Kawan",
+    "parent_company": "JHT Semiconductor",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "ATE_EQUIPMENT",
+    "address": "Batu Kawan Industrial Park, 14110 Penang",
+    "state": "Penang",
+    "industrial_zone": "Batu Kawan Industrial Park",
+    "description": "Manufacturing facility opened Feb 2025 for semiconductor equipment assembly. Map pin at industrial-park level.",
+    "website_url": null,
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "equipment-assembly",
+      "precision-manufacturing"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.43907,
+    "latitude": 5.221659
+  },
+  {
+    "id": "f2d49265-9cba-47ba-bf0e-a23930a86daa",
     "slug": "keysight-technologies-malaysia",
     "name": "Keysight Technologies Malaysia (Bayan Lepas)",
     "parent_company": "Keysight Technologies",
@@ -1349,7 +1313,7 @@
     "latitude": 5.298
   },
   {
-    "id": "2e67e99a-692e-470c-a661-fbba8e9818c7",
+    "id": "deea0a55-3d3d-44c4-8721-b880ef33df6e",
     "slug": "kulicke-soffa-johor",
     "name": "Kulicke & Soffa Johor",
     "parent_company": "Kulicke & Soffa Industries",
@@ -1373,7 +1337,7 @@
     "latitude": 1.595
   },
   {
-    "id": "d6a06094-bb97-4cd8-bdc8-8bf2656964b2",
+    "id": "c812f821-fd90-47f8-af9e-88cefc91208b",
     "slug": "lumileds-malaysia",
     "name": "Lumileds Malaysia",
     "parent_company": "Lumileds Holding B.V.",
@@ -1398,7 +1362,7 @@
     "latitude": 5.2915
   },
   {
-    "id": "56a2cea8-4586-492e-9d4c-708249a6857c",
+    "id": "9e27ffde-9b48-4516-b5a4-735ad359eb15",
     "slug": "mactronix-perak",
     "name": "Mactronix Perak",
     "parent_company": "Mactronix Systems",
@@ -1421,7 +1385,7 @@
     "latitude": 4.634
   },
   {
-    "id": "dfcc7ed9-7d8d-45ec-907b-c65155b9a773",
+    "id": "1fb8e8d4-3bb3-42e2-9525-a7f2d7fea27f",
     "slug": "maistorage-phison-malaysia",
     "name": "MaiStorage / Phison Malaysia",
     "parent_company": "Phison Electronics / MAI Storage",
@@ -1446,7 +1410,7 @@
     "latitude": 3.0252
   },
   {
-    "id": "4ecd0bc6-ffd3-493a-9119-0885ca346a4a",
+    "id": "bac6a747-eba6-4121-a4ee-bbe8007a59c0",
     "slug": "melexis-malaysia-kuching",
     "name": "Melexis (Malaysia) Sdn. Bhd.",
     "parent_company": "Melexis N.V.",
@@ -1471,7 +1435,7 @@
     "latitude": 1.52177
   },
   {
-    "id": "c42f8a5c-2817-4e52-8bba-99855cb34f0c",
+    "id": "b8a5ba52-72a5-4aa3-a4da-9c85d88b6ba6",
     "slug": "micron-memory-malaysia",
     "name": "Micron Memory Malaysia",
     "parent_company": "Micron Technology Inc.",
@@ -1496,7 +1460,7 @@
     "latitude": 5.2375
   },
   {
-    "id": "51e570af-e0c0-464c-ab76-76d6f9e43e4d",
+    "id": "8ffa28ef-3abc-4e5a-ae4e-9caacc576c56",
     "slug": "micron-memory-malaysia-batu-kawan-1",
     "name": "Micron Memory Malaysia (Batu Kawan Site 1)",
     "parent_company": "Micron Technology, Inc.",
@@ -1521,7 +1485,7 @@
     "latitude": 5.263
   },
   {
-    "id": "95517cc8-47f4-42ce-9c84-220209eea332",
+    "id": "9bc2d5e6-7e22-445d-b462-c172e4dfdfde",
     "slug": "micron-memory-malaysia-batu-kawan-2",
     "name": "Micron Memory Malaysia (Batu Kawan Site 2 Expansion)",
     "parent_company": "Micron Technology, Inc.",
@@ -1545,7 +1509,7 @@
     "latitude": 5.268
   },
   {
-    "id": "503ee318-abf4-4a6f-ad0d-cc4e60580d47",
+    "id": "5c636757-f23b-41c9-aaa2-7e4eef33bcb3",
     "slug": "mimos-berhad-national-wafer-fab",
     "name": "MIMOS Berhad National Wafer R&D Fab",
     "parent_company": "MIMOS Berhad",
@@ -1570,7 +1534,7 @@
     "latitude": 3.048
   },
   {
-    "id": "0489a4a6-e658-4a56-89dd-f7ee55bf2d37",
+    "id": "c49b56e3-c3d4-4886-a973-0615bcacdb7b",
     "slug": "nationgate-solution",
     "name": "NationGate Solution",
     "parent_company": "NationGate Holdings Berhad",
@@ -1594,7 +1558,7 @@
     "latitude": 5.319
   },
   {
-    "id": "537a8f46-e84e-4c3c-9bd3-c6db876303c8",
+    "id": "00d64bf5-3114-4a55-8a39-79fdc868094b",
     "slug": "nexperia-seremban",
     "name": "Nexperia Seremban",
     "parent_company": "Nexperia B.V.",
@@ -1618,7 +1582,7 @@
     "latitude": 2.682
   },
   {
-    "id": "bcad0188-2930-4388-8d9d-3d7cc0008b48",
+    "id": "f54c7ec6-a686-4067-8c2c-2e51aa667771",
     "slug": "nsw-automation-puchong",
     "name": "NSW Automation",
     "parent_company": "NSW Automation Sdn. Bhd.",
@@ -1642,7 +1606,7 @@
     "latitude": 3.024
   },
   {
-    "id": "07650e0c-ee11-42ac-85ab-6edefdeb7cf8",
+    "id": "ab6f7d65-c2e1-47eb-96b3-34720ed94d34",
     "slug": "nxp-semiconductors-malaysia-atkl",
     "name": "NXP Semiconductors Malaysia Sdn Bhd (ATKL)",
     "parent_company": "NXP Semiconductors N.V.",
@@ -1667,7 +1631,7 @@
     "latitude": 3.0886
   },
   {
-    "id": "ebce1251-e8d4-4efb-8f16-57f59e262543",
+    "id": "cc9ebcd2-a443-4031-8aa5-458d57bda5bc",
     "slug": "on-semiconductor-seremban",
     "name": "ON Semiconductor Seremban",
     "parent_company": "onsemi",
@@ -1692,7 +1656,7 @@
     "latitude": 2.678
   },
   {
-    "id": "5de73737-2f62-43ce-b92b-cc1c8f058cfe",
+    "id": "afbe9d21-94ec-4280-a73c-aa12b9a01610",
     "slug": "onsemi-seremban",
     "name": "Onsemi Seremban",
     "parent_company": "ON Semiconductor Corp.",
@@ -1716,7 +1680,7 @@
     "latitude": 2.708
   },
   {
-    "id": "324dca5e-78c3-4fef-a7c1-dfc2a1ad16fd",
+    "id": "50d45d70-aec7-431a-95b4-538ed1371bf3",
     "slug": "oppstar-technology",
     "name": "Oppstar Technology",
     "parent_company": "Oppstar Berhad",
@@ -1744,7 +1708,7 @@
     "latitude": 3.026
   },
   {
-    "id": "2f2bfc13-25f4-4a7a-9e10-c92fab4c7f63",
+    "id": "41f30dc1-de0f-408a-9788-b180af1613f3",
     "slug": "pentamaster-corporation-berhad",
     "name": "Pentamaster Corporation Berhad",
     "parent_company": "Pentamaster Corporation",
@@ -1769,7 +1733,7 @@
     "latitude": 5.295
   },
   {
-    "id": "275cc233-6cee-459d-a11e-3a547a3d87bb",
+    "id": "da00c264-9c93-457d-bc86-6b8778e6c711",
     "slug": "quest-global-penang",
     "name": "Quest Global",
     "parent_company": "Quest Global Services",
@@ -1793,7 +1757,7 @@
     "latitude": 5.296
   },
   {
-    "id": "5dc4ba91-7dc0-411a-88a8-8078baf9f43b",
+    "id": "82d80349-a175-48e3-925a-d615a012d9d3",
     "slug": "renesas-semiconductor-design-penang",
     "name": "Renesas Semiconductor Design Penang",
     "parent_company": "Renesas Electronics Corporation",
@@ -1819,7 +1783,7 @@
     "latitude": 5.2945
   },
   {
-    "id": "1e073dff-74d4-4c5c-b9b3-bf5b9edf629a",
+    "id": "2a003458-e6ac-4b63-ac18-9113caed7477",
     "slug": "renesas-semiconductor-kl",
     "name": "Renesas Semiconductor KL",
     "parent_company": "Renesas Electronics Corporation",
@@ -1844,7 +1808,7 @@
     "latitude": 2.912
   },
   {
-    "id": "52ec5fa4-aefe-4afd-82c0-74cf5da7b46d",
+    "id": "96e19f55-bc58-4e31-b5ff-25f8b333004f",
     "slug": "renesas-semiconductor-kulim",
     "name": "Renesas Semiconductor Kulim",
     "parent_company": "Renesas Electronics Corporation",
@@ -1869,7 +1833,31 @@
     "latitude": 5.423
   },
   {
-    "id": "d9e87517-272c-49e0-90c5-71972a6ac437",
+    "id": "d7e5b9d9-fcc1-47f2-995a-4baefbedaf51",
+    "slug": "rohm-wako-kelantan",
+    "name": "ROHM-Wako Electronics Kelantan",
+    "parent_company": "ROHM Co., Ltd.",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "OSAT_ATP",
+    "address": "Pengkalan Chepa Industrial Area, Kota Bharu, Kelantan",
+    "state": "Kelantan",
+    "industrial_zone": "Pengkalan Chepa Industrial Area",
+    "description": "Discrete and power semiconductor components plant; RM910M capacity expansion announced Mar 2022. Map pin at industrial-park level.",
+    "website_url": "https://www.rohm.com",
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "diodes",
+      "power-transistors",
+      "discrete-assembly"
+    ],
+    "is_nss_champion": false,
+    "longitude": 102.29993,
+    "latitude": 6.151456
+  },
+  {
+    "id": "918c1523-378a-41bd-b986-9b3b248cea5b",
     "slug": "selangor-ic-design-park",
     "name": "Selangor IC Design Park Puchong",
     "parent_company": "MDEC / Selangor Information Technology (SIDEC)",
@@ -1894,7 +1882,7 @@
     "latitude": 3.038
   },
   {
-    "id": "aced2e0d-904d-4a31-8593-3a9ff1164f51",
+    "id": "bbb79485-0e0d-46ee-a629-2981ac11e28b",
     "slug": "selangor-ic-design-park-hub",
     "name": "Selangor IC Design Park Hub (PFCC Puchong)",
     "parent_company": "SIDEC",
@@ -1919,7 +1907,7 @@
     "latitude": 3.0251
   },
   {
-    "id": "fba0963a-cc0c-4fb5-8279-6eeab4109711",
+    "id": "f8a15781-21e0-4b71-99f4-482a0af8971e",
     "slug": "sentech-perak",
     "name": "Sentech Perak",
     "parent_company": "Sentech Corp",
@@ -1942,7 +1930,7 @@
     "latitude": 4.632
   },
   {
-    "id": "d8e5bd35-31dd-4a5c-97bf-57186e99b01c",
+    "id": "dd4fdab2-7063-4585-a944-70422f82d9de",
     "slug": "sgl-carbon-malaysia",
     "name": "SGL Carbon Malaysia",
     "parent_company": "SGL Carbon SE",
@@ -1966,7 +1954,7 @@
     "latitude": 5.439
   },
   {
-    "id": "f9b0ca84-a7bb-4b29-bb30-e461f9b984ef",
+    "id": "b58fd2a3-c486-4ddd-8b36-21b32bb2ee32",
     "slug": "silterra-malaysia",
     "name": "SilTerra Malaysia",
     "parent_company": "DNeX / CGP Fund",
@@ -1991,7 +1979,7 @@
     "latitude": 5.43
   },
   {
-    "id": "47579a9f-0fce-432e-9426-bbeb2fd6657d",
+    "id": "fc2027e0-0f9a-4875-ba19-69c559fd1276",
     "slug": "skyechip-semi-selangor",
     "name": "SkyeChip Semi Sdn Bhd (Selangor Site)",
     "parent_company": "SkyeChip Sdn Bhd",
@@ -2017,7 +2005,7 @@
     "latitude": 3.025
   },
   {
-    "id": "70f603df-9370-4238-be8c-33d543bc2a63",
+    "id": "3a74702d-8b0e-4549-b2f3-289a59977a21",
     "slug": "skyechip-technology",
     "name": "SkyeChip Technology",
     "parent_company": "SkyeChip Sdn Bhd",
@@ -2042,7 +2030,7 @@
     "latitude": 5.3045
   },
   {
-    "id": "db65e866-135e-4943-b926-fd882c5b7f87",
+    "id": "ea398ced-d20d-4946-a4d2-df309b4462f8",
     "slug": "skyechip-technology-penang",
     "name": "SkyeChip Technology Sdn Bhd (Penang Site)",
     "parent_company": "SkyeChip Sdn Bhd",
@@ -2067,7 +2055,7 @@
     "latitude": 5.3235
   },
   {
-    "id": "bb0ae14b-8f21-48cb-afef-37117c86eb39",
+    "id": "7b9fa467-4c35-47ac-af0c-076f49c1b60f",
     "slug": "stmicroelectronics-kuala-lumpur",
     "name": "STMicroelectronics Marketing Sdn Bhd (Kuala Lumpur)",
     "parent_company": "STMicroelectronics N.V.",
@@ -2091,7 +2079,7 @@
     "latitude": 3.1185
   },
   {
-    "id": "d73f2048-5fa3-448d-86f6-c0b29672655c",
+    "id": "cd26b88d-6e55-49a8-af97-1d53670a9997",
     "slug": "stmicroelectronics-muar",
     "name": "STMicroelectronics Muar (Industrial Center)",
     "parent_company": "STMicroelectronics N.V.",
@@ -2109,39 +2097,18 @@
       "automotive-mcu",
       "stm32-testing",
       "power-discrete-packaging",
-      "wafersort-and-bump"
-    ],
-    "is_nss_champion": true,
-    "longitude": 102.558,
-    "latitude": 2.062
-  },
-  {
-    "id": "c9a210fa-8e20-4c54-8c40-53123d318c5b",
-    "slug": "stmicroelectronics-muar-site",
-    "name": "STMicroelectronics Muar Site",
-    "parent_company": "STMicroelectronics N.V.",
-    "ownership_type": "FOREIGN_MNC",
-    "segment": "OSAT_ATP",
-    "address": "Tanjung Agas Industrial Complex, 84000 Muar, Johor",
-    "state": "Johor",
-    "industrial_zone": "Tanjung Agas Industrial Complex",
-    "description": "STMicroelectronics' largest automotive & power semiconductor IC packaging and test facility in Asia-Pacific.",
-    "website_url": "https://www.st.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=2.0573,102.5658",
-    "year_established": 1974,
-    "estimated_workforce": 4200,
-    "capabilities": [
+      "wafersort-and-bump",
       "power-semiconductor-packaging",
       "automotive-ic-testing",
       "leadframe-bga",
       "microcontroller-assembly"
     ],
     "is_nss_champion": true,
-    "longitude": 102.5658,
-    "latitude": 2.0573
+    "longitude": 102.558,
+    "latitude": 2.062
   },
   {
-    "id": "314ea471-5bed-4109-a251-771f4ad0a646",
+    "id": "cf7b6d5a-93bd-4bec-b336-9cd2114ee972",
     "slug": "stmicroelectronics-penang",
     "name": "STMicroelectronics Marketing Sdn Bhd (Penang)",
     "parent_company": "STMicroelectronics N.V.",
@@ -2166,7 +2133,7 @@
     "latitude": 5.334
   },
   {
-    "id": "a9608b67-e0b7-465e-9976-ff3244be2190",
+    "id": "06c52467-9bca-49b0-af3b-46f446f425c8",
     "slug": "stmicroelectronics-penang-technical-office",
     "name": "STMicroelectronics Penang Technical Office",
     "parent_company": "STMicroelectronics N.V.",
@@ -2191,31 +2158,54 @@
     "latitude": 5.295
   },
   {
-    "id": "b7938755-f991-4f0d-9d0e-ee3ba939e670",
-    "slug": "texas-instruments-ampang",
-    "name": "Texas Instruments Ampang",
-    "parent_company": "Texas Instruments Inc.",
+    "id": "c1be1fc2-335c-438a-9778-c2b79de32bee",
+    "slug": "sustio-simmtech-batu-kawan",
+    "name": "Sustio (SIMMTECH) Batu Kawan",
+    "parent_company": "SIMMTECH",
     "ownership_type": "FOREIGN_MNC",
-    "segment": "OSAT_ATP",
-    "address": "Jalan Ampang, 55000 Kuala Lumpur",
-    "state": "Kuala Lumpur",
-    "industrial_zone": "Ampang Industrial Area",
-    "description": "TI legacy assembly and high-reliability analog chip test facility.",
-    "website_url": "https://www.ti.com",
-    "google_maps_url": "https://www.google.com/maps/search/?api=1&query=3.161,101.738",
-    "year_established": 1972,
-    "estimated_workforce": 3200,
+    "segment": "MATERIALS_CHEMICALS",
+    "address": "Batu Kawan Industrial Park, 14110 Penang",
+    "state": "Penang",
+    "industrial_zone": "Batu Kawan Industrial Park",
+    "description": "HDI PCB and substrate manufacturer; second facility (RM326M phase 2) opened Apr 2025. Map pin at industrial-park level.",
+    "website_url": null,
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
     "capabilities": [
-      "analog-testing",
-      "dfn-packaging",
-      "high-reliability-test"
+      "hdi-pcb",
+      "memory-module-substrates"
     ],
-    "is_nss_champion": true,
-    "longitude": 101.738,
-    "latitude": 3.161
+    "is_nss_champion": false,
+    "longitude": 100.430455,
+    "latitude": 5.262596
   },
   {
-    "id": "5f227ae0-76cb-4731-a765-f1b31f5930c7",
+    "id": "fc5aae55-eafe-45df-96fa-5b9aee869434",
+    "slug": "syntiant-penang",
+    "name": "Syntiant Penang Campus",
+    "parent_company": "Syntiant Corp.",
+    "ownership_type": "FOREIGN_MNC",
+    "segment": "OSAT_ATP",
+    "address": "Perai Industrial Estate, Seberang Perai, Penang",
+    "state": "Penang",
+    "industrial_zone": "Perai Industrial Estate",
+    "description": "Manufacturing and R&D campus for low-power edge-AI and MEMS devices opened Jan 2026 (~220,000 sq ft). Map pin at industrial-park level.",
+    "website_url": "https://www.syntiant.com",
+    "google_maps_url": null,
+    "year_established": null,
+    "estimated_workforce": null,
+    "capabilities": [
+      "mems-microphones",
+      "edge-ai-chips",
+      "sensor-assembly"
+    ],
+    "is_nss_champion": false,
+    "longitude": 100.38895,
+    "latitude": 5.363815
+  },
+  {
+    "id": "48460d89-04e3-4e33-9ea2-13958c24183a",
     "slug": "texas-instruments-kuala-lumpur",
     "name": "Texas Instruments Kuala Lumpur (Ampang)",
     "parent_company": "Texas Instruments Inc.",
@@ -2232,14 +2222,17 @@
     "capabilities": [
       "ic-packaging",
       "wafer-probing",
-      "automotive-qualification"
+      "automotive-qualification",
+      "analog-testing",
+      "dfn-packaging",
+      "high-reliability-test"
     ],
     "is_nss_champion": true,
     "longitude": 101.732,
     "latitude": 3.158
   },
   {
-    "id": "d2015f72-ad35-44fe-b3f9-ef14d8afbc12",
+    "id": "0aa85fa9-03d1-43c5-8d3d-804787bc3d32",
     "slug": "texas-instruments-melaka",
     "name": "Texas Instruments Melaka",
     "parent_company": "Texas Instruments Inc.",
@@ -2263,7 +2256,7 @@
     "latitude": 2.253
   },
   {
-    "id": "cc4bbed2-4b52-42f3-a0b4-bf2b2d3873da",
+    "id": "eae37c7e-a7e8-432b-9940-97021c6296af",
     "slug": "tf-amd-microelectronics",
     "name": "TF-AMD Microelectronics",
     "parent_company": "TongFu Microelectronics / AMD",
@@ -2288,7 +2281,7 @@
     "latitude": 5.2935
   },
   {
-    "id": "41614515-65eb-4cde-bc4d-72001a93d041",
+    "id": "1210a558-e676-4374-b29c-f06ca7ad0c31",
     "slug": "unisem-ipoh",
     "name": "Unisem Ipoh",
     "parent_company": "Unisem (M) Berhad",
@@ -2313,7 +2306,7 @@
     "latitude": 4.542
   },
   {
-    "id": "add2c040-0d94-4b15-9b71-2126d21e3302",
+    "id": "4c648209-ad17-443a-95bf-15ef57d8a21f",
     "slug": "unisem-ipoh-simpang-pulai",
     "name": "Unisem Ipoh (Simpang Pulai)",
     "parent_company": "Tianshui Huatian Technology / Unisem",
@@ -2338,7 +2331,7 @@
     "latitude": 4.531
   },
   {
-    "id": "ae6570c5-590d-4798-a3e1-bfb5bbdc3932",
+    "id": "5ce88663-011e-4886-8e69-8ecc5c30c130",
     "slug": "utac-manufacturing-services-melaka",
     "name": "UTAC Manufacturing Services Melaka",
     "parent_company": "UTAC Group",
@@ -2362,7 +2355,7 @@
     "latitude": 2.249
   },
   {
-    "id": "a48dcdb0-e5fd-4f69-87ca-eddedb7bc111",
+    "id": "62b76a67-2550-438e-9082-1b974691bffe",
     "slug": "vishay-semiconductor-malaysia",
     "name": "Vishay Semiconductor Malaysia",
     "parent_company": "Vishay Intertechnology, Inc.",
@@ -2387,7 +2380,7 @@
     "latitude": 2.2475
   },
   {
-    "id": "d883c2c2-9edb-43dc-8d4c-86657636a58f",
+    "id": "084f96da-b9de-4b16-83f6-551e4a10b0a2",
     "slug": "vitrox-campus-2",
     "name": "ViTrox Campus 2.0 (Batu Kawan)",
     "parent_company": "ViTrox Corporation Berhad",
@@ -2412,7 +2405,7 @@
     "latitude": 5.264
   },
   {
-    "id": "61a11091-ae5f-43eb-8bb3-62bb80acc99b",
+    "id": "10864fdb-4333-47cc-ae0a-e25249bd2594",
     "slug": "vitrox-corporation-batu-kawan",
     "name": "Vitrox Corporation Batu Kawan",
     "parent_company": "ViTrox Corporation Berhad",
@@ -2437,7 +2430,7 @@
     "latitude": 5.235
   },
   {
-    "id": "faac3056-19b1-47ed-9241-6865080540bf",
+    "id": "ace98737-4540-48ab-b194-8819e8848960",
     "slug": "weeroc-space-puchong",
     "name": "Weeroc Space Sdn Bhd",
     "parent_company": "Weeroc SAS",
@@ -2463,7 +2456,7 @@
     "latitude": 3.0251
   },
   {
-    "id": "8541b974-da5a-4586-8731-16229c9a61b1",
+    "id": "3b586ae9-5d61-4842-bb12-3b29a2f5906f",
     "slug": "western-digital-batu-kawan",
     "name": "Western Digital Batu Kawan",
     "parent_company": "Western Digital Corp",
@@ -2487,7 +2480,7 @@
     "latitude": 5.241
   },
   {
-    "id": "2833de27-4be5-4d8d-8570-a9107962f3de",
+    "id": "7419bfc4-b905-4579-bc33-2b2a8c745a01",
     "slug": "western-digital-sandisk-penang",
     "name": "Western Digital (SanDisk) Penang",
     "parent_company": "Western Digital Corporation",
@@ -2512,7 +2505,7 @@
     "latitude": 5.2635
   },
   {
-    "id": "8c3619b1-f162-4906-9202-89c17ea2a489",
+    "id": "1758351d-b008-42de-b760-02638515bfd8",
     "slug": "wolfspeed-ipoh",
     "name": "Wolfspeed Ipoh",
     "parent_company": "Wolfspeed Inc.",
@@ -2536,7 +2529,7 @@
     "latitude": 4.618
   },
   {
-    "id": "e3f6acce-1b38-4496-9863-04c9ef2efca2",
+    "id": "e791ba4e-b2ae-455b-b0b0-e9081899de65",
     "slug": "wolfspeed-malaysia",
     "name": "Wolfspeed Malaysia",
     "parent_company": "Wolfspeed, Inc.",
@@ -2561,7 +2554,7 @@
     "latitude": 4.643
   },
   {
-    "id": "fa790420-c521-4ac8-93aa-bcd3a0959207",
+    "id": "e3e573be-2828-435b-907a-cfd02a39b33f",
     "slug": "xfab-sarawak",
     "name": "X-FAB Sarawak",
     "parent_company": "X-FAB Silicon Foundries SE",

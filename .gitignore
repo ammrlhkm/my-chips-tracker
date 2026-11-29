@@ -57,3 +57,4 @@ __pycache__/
 /data/nss_news.json
 /data/.*.tmp
 /data/replay-store.json
+/data/agent_status.json

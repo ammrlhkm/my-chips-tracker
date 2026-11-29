@@ -18,6 +18,9 @@ An interactive map of Malaysia's semiconductor value chain, inspired by the EU C
 - **KPI strip:** facilities shown, NSS champions, local ownership share, states and estimated workforce, all updated as you filter.
 - **Facility drawer:** address with a Google Maps link, capabilities, workforce, linked NSS news, and a shareable deep link (`/?facility=<slug>`).
 - **NSS targets:** the 5 headline targets with progress figures and verified press releases. Live items are merged from Supabase.
+- **News feed** tab with every update from MIDA, InvestPenang and Malaysian and trade press, filterable by NSS target, plus news badges per facility.
+- **Insights** panel: facilities by state and segment, ownership mix, workforce (follows your filters).
+- **Nearby facilities** within 10 km in the facility drawer, and a "news updated X ago" freshness indicator.
 - **CSV export** of the filtered set, with spreadsheet formula injection neutralised.
 - **Keyboard:** `/` to search, `Esc` to close. The layout is responsive, with an off-canvas sidebar on mobile.
 - **Weekly ingestion, free by default:** MIDA press releases are linked to mapped facilities by a rule-based matcher. An optional local LLM (Ollama) or the Claude API can propose new facilities for review.
@@ -88,7 +91,7 @@ Runs **without any paid API key**. The defaults are free:
 
 | Step | Free default | Optional upgrade |
 | --- | --- | --- |
-| News source | MIDA media releases (first-party) | `NEWS_SOURCES=mida,serper` + `SERPER_API_KEY` |
+| News sources | MIDA releases + RSS feeds (InvestPenang, Malay Mail, FMT, Business Today, The Sun, Digital News Asia, EE Times Asia), edited in `config/news-sources.json` | add `serper` + `SERPER_API_KEY` |
 | Relevance + linking | Keyword filter + gazetteer of existing facilities | |
 | AI audit (proposes new facilities) | None (`rules`) | Ollama on your own GPU (free) or the Claude API (paid) |
 | Geocoding | OpenStreetMap Nominatim | |

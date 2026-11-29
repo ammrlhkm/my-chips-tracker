@@ -7,9 +7,11 @@ import AppHeader from '@/components/ui/AppHeader';
 import FilterSidebar from '@/components/ui/FilterSidebar';
 import FacilityDetailDrawer from '@/components/ui/FacilityDetailDrawer';
 import NSSFrameworkModal from '@/components/ui/NSSFrameworkModal';
+import InsightsModal from '@/components/ui/InsightsModal';
+import NewsFeed from '@/components/ui/NewsFeed';
 import MapLegend from '@/components/map/MapLegend';
 import { downloadCsv } from '@/lib/csv';
-import { applyFilters, EMPTY_FILTERS, summarize, toggle, type FacilityFilters } from '@/lib/filters';
+import { applyFilters, EMPTY_FILTERS, isFiltered, summarize, toggle, type FacilityFilters } from '@/lib/filters';
 import type { IndustrySegment, NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
 
 // Mapbox touches `window` at import time — load it client-side only.
@@ -23,16 +25,18 @@ const MapView = dynamic(() => import('@/components/map/MapView'), {
 interface EcosystemTrackerProps {
   initialFacilities: SemiconductorFacility[];
   loadError: string | null;
+  lastUpdated: string | null;
 }
 
 const FACILITY_PARAM = 'facility';
 
-export default function EcosystemTracker({ initialFacilities, loadError }: EcosystemTrackerProps) {
+export default function EcosystemTracker({ initialFacilities, loadError, lastUpdated }: EcosystemTrackerProps) {
   const facilities = initialFacilities;
   const [filters, setFilters] = useState<FacilityFilters>(EMPTY_FILTERS);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [flyTo, setFlyTo] = useState<{ slug: string; nonce: number } | null>(null);
   const [frameworkOpen, setFrameworkOpen] = useState(false);
+  const [insightsOpen, setInsightsOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false); // mobile overlay
   const [nssTargets, setNssTargets] = useState<NSSHeadlineTarget[] | null>(null);
   const [nssError, setNssError] = useState<string | null>(null);
@@ -45,6 +49,11 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
   // Legend counts ignore the segment filter so hidden segments still show their size.
   const legendBase = useMemo(() => applyFilters(facilities, filters, 'segments'), [facilities, filters]);
   const selected = selectedSlug ? bySlug.get(selectedSlug) ?? null : null;
+  const newsCountBySlug = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const t of nssTargets ?? []) for (const u of t.updates) if (u.facility_slug) m.set(u.facility_slug, (m.get(u.facility_slug) ?? 0) + 1);
+    return m;
+  }, [nssTargets]);
 
   // Lazy-load NSS targets the first time they are needed (modal or drawer).
   const ensureNssTargets = useCallback(() => {
@@ -77,6 +86,11 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
     [ensureNssTargets],
   );
 
+  // News powers the directory badges, drawer and News tab; it's small, so fetch on mount.
+  useEffect(() => {
+    ensureNssTargets();
+  }, [ensureNssTargets]);
+
   // Deep link: /?facility=<slug> opens that facility on load.
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get(FACILITY_PARAM);
@@ -95,14 +109,15 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
         setSidebarOpen(true);
         searchRef.current?.focus();
       } else if (e.key === 'Escape') {
-        if (frameworkOpen) setFrameworkOpen(false);
+        if (insightsOpen) setInsightsOpen(false);
+        else if (frameworkOpen) setFrameworkOpen(false);
         else if (selectedSlug) selectFacility(null);
         else if (sidebarOpen) setSidebarOpen(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [frameworkOpen, selectedSlug, sidebarOpen, selectFacility]);
+  }, [insightsOpen, frameworkOpen, selectedSlug, sidebarOpen, selectFacility]);
 
   const openFramework = () => {
     ensureNssTargets();
@@ -119,6 +134,8 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
         onOpenFramework={openFramework}
         onExportCsv={() => downloadCsv(filtered)}
         onToggleSidebar={() => setSidebarOpen((o) => !o)}
+        onOpenInsights={() => setInsightsOpen(true)}
+        lastUpdated={lastUpdated}
       />
 
       <main className="relative flex flex-1 gap-3 overflow-hidden p-2 sm:p-3">
@@ -135,6 +152,20 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
           searchRef={searchRef}
           mobileOpen={sidebarOpen}
           onMobileClose={() => setSidebarOpen(false)}
+          onNewsOpen={ensureNssTargets}
+          newsCountBySlug={newsCountBySlug}
+          news={
+            <NewsFeed
+              targets={nssTargets}
+              error={nssError}
+              onRetry={ensureNssTargets}
+              knownSlugs={bySlug}
+              onSelectFacility={(slug) => {
+                selectFacility(slug, { fly: true });
+                setSidebarOpen(false);
+              }}
+            />
+          }
         />
 
         <section className="relative flex-1 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xs">
@@ -174,11 +205,15 @@ export default function EcosystemTracker({ initialFacilities, loadError }: Ecosy
         />
       )}
 
+      {insightsOpen && <InsightsModal facilities={filtered} isFiltered={isFiltered(filters)} onClose={() => setInsightsOpen(false)} />}
+
       {selected && (
         <FacilityDetailDrawer
           key={selected.slug}
           facility={selected}
           nssTargets={nssTargets}
+          allFacilities={facilities}
+          onSelectFacility={(slug) => selectFacility(slug, { fly: true })}
           onClose={() => selectFacility(null)}
         />
       )}

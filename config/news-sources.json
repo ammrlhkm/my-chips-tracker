@@ -1,0 +1,13 @@
+{
+  "_comment": "News sources for the ingestion agent. Shared by agents/nss_pipeline/sources.py and src/lib/data.ts (only hosts listed here are shown on the site). kind: mida | rss. official: first-party government/agency source (no Malaysia keyword required).",
+  "sources": [
+    { "id": "mida", "name": "MIDA Media Release", "kind": "mida", "url": "https://www.mida.gov.my/media-release/", "official": true },
+    { "id": "investpenang", "name": "InvestPenang", "kind": "rss", "url": "https://investpenang.gov.my/feed/", "official": true },
+    { "id": "malaymail", "name": "Malay Mail", "kind": "rss", "url": "https://www.malaymail.com/feed/rss/money", "official": false },
+    { "id": "fmt", "name": "Free Malaysia Today", "kind": "rss", "url": "https://www.freemalaysiatoday.com/category/business/feed/", "official": false },
+    { "id": "businesstoday", "name": "Business Today Malaysia", "kind": "rss", "url": "https://www.businesstoday.com.my/feed/", "official": false },
+    { "id": "thesun", "name": "The Sun", "kind": "rss", "url": "https://thesun.my/rss/business", "official": false },
+    { "id": "digitalnewsasia", "name": "Digital News Asia", "kind": "rss", "url": "https://www.digitalnewsasia.com/rss.xml", "official": false },
+    { "id": "eetasia", "name": "EE Times Asia", "kind": "rss", "url": "https://www.eetasia.com/feed/", "official": false }
+  ]
+}

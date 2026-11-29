@@ -32,3 +32,4 @@ Mirror of `SemiconductorFacility` in `src/lib/types.ts`:
 - 2026-11-29: Skill created during the Claude rewrite; one-off scripts moved to `agents/scripts/`, SQL to `supabase/seeds/`.
 - 2026-11-29: The source of truth is now `data/facilities.json` (local backend). Edit it directly or via a script, then check `/api/facilities`. Supabase-only instructions above apply when `DATA_BACKEND=supabase`.
 - 2026-11-29: Documented the replay rebuild and the rule that new scripts must be appended to `replay.sh`.
+- 2026-11-29: `agents/scripts/cleanup_duplicates_and_news_sites.py` merged 8 duplicate pairs (kept the specific slug, unioned capabilities) and added 7 facilities from MIDA releases at industrial-park precision (description says so). Carsem Ipoh S/M plants are distinct; don't merge them. Unplaceable sites (MKS, AMD R&D, congatec, AEM, JF Technology, ELNA PCB) stay off the map until an address is found.

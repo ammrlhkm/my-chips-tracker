@@ -2,17 +2,20 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Award, Building2, Calendar, Check, Cpu, ExternalLink, Globe, Link2, MapPin, Newspaper, Users, X } from 'lucide-react';
+import { Award, Building2, Calendar, Check, Cpu, ExternalLink, Globe, Link2, MapPin, Navigation, Newspaper, Users, X } from 'lucide-react';
+import { nearbyFacilities } from '@/lib/geo';
 import { OWNERSHIP_LABELS, SEGMENTS } from '@/lib/segments';
 import type { NSSHeadlineTarget, SemiconductorFacility } from '@/lib/types';
 
 interface FacilityDetailDrawerProps {
   facility: SemiconductorFacility;
   nssTargets: NSSHeadlineTarget[] | null;
+  allFacilities: SemiconductorFacility[];
+  onSelectFacility: (slug: string) => void;
   onClose: () => void;
 }
 
-export default function FacilityDetailDrawer({ facility, nssTargets, onClose }: FacilityDetailDrawerProps) {
+export default function FacilityDetailDrawer({ facility, nssTargets, allFacilities, onSelectFacility, onClose }: FacilityDetailDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const [copied, setCopied] = useState(false);
   const segment = SEGMENTS[facility.segment];
@@ -28,6 +31,8 @@ export default function FacilityDetailDrawer({ facility, nssTargets, onClose }: 
       ),
     [nssTargets, facility.slug],
   );
+
+  const nearby = useMemo(() => nearbyFacilities(allFacilities, facility, 10, 6), [allFacilities, facility]);
 
   const copyLink = async () => {
     try {
@@ -158,6 +163,25 @@ export default function FacilityDetailDrawer({ facility, nssTargets, onClose }: 
                       {n.title}
                     </a>
                     <div className="text-slate-500">{n.source_name}</div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {nearby.length > 0 && (
+            <section className="space-y-2">
+              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <Navigation size={14} className="text-amber-600" /> Nearby (within 10 km)
+              </h3>
+              <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+                {nearby.map(({ facility: n, km }) => (
+                  <li key={n.slug}>
+                    <button type="button" onClick={() => onSelectFacility(n.slug)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs hover:bg-slate-50">
+                      <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: SEGMENTS[n.segment].color }} />
+                      <span className="flex-1 truncate font-medium text-slate-800">{n.name}</span>
+                      <span className="shrink-0 text-slate-500">{SEGMENTS[n.segment].label}</span>
+                      <span className="w-12 shrink-0 text-right tabular-nums text-slate-500">{km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`}</span>
+                    </button>
                   </li>
                 ))}
               </ul>

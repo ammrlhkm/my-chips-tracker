@@ -46,7 +46,7 @@ export const NSS_NEWS_FEED: Record<NSSTargetCategory, NSSGoalUpdate[]> = {
       summary: 'TF-AMD expands microelectronic assembly and test packaging facility in Penang, creating over 3,000 high-tech jobs.',
       source_name: 'MIDA Official Press Release',
       source_url: 'https://www.mida.gov.my/media-release/tf-amd-expands-its-presence-in-malaysia-with-new-manufacturing-site/',
-      facility_slug: 'tf-amd-penang',
+      facility_slug: 'tf-amd-microelectronics',
       entity_linked: 'TF-AMD Microelectronics'
     },
     {
@@ -214,7 +214,7 @@ export const NSS_NEWS_FEED: Record<NSSTargetCategory, NSSGoalUpdate[]> = {
       summary: 'Micron funds university microelectronics research grants and postgraduate scholarships across USM, UTAR, and UKM.',
       source_name: 'MIDA Media Release',
       source_url: 'https://www.mida.gov.my/media-release/micron-invests-rm1-million-to-support-research-at-local-universities/',
-      facility_slug: 'micron-technology-penang',
+      facility_slug: 'micron-memory-malaysia',
       entity_linked: 'Micron Technology'
     },
     {
@@ -254,7 +254,7 @@ export const NSS_NEWS_FEED: Record<NSSTargetCategory, NSSGoalUpdate[]> = {
       summary: 'Bosch leverages pioneer status incentives to expand semiconductor test and assembly operations in Bayan Lepas.',
       source_name: 'MIDA Media Release',
       source_url: 'https://www.mida.gov.my/media-release/bosch-malaysia-to-set-up-new-plant-in-penang/',
-      facility_slug: 'bosch-bayan-lepas',
+      facility_slug: 'bosch-semiconductor-batu-kawan',
       entity_linked: 'Bosch Malaysia'
     },
     {
