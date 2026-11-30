@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T09:23:05Z",
+  "updated": "2026-11-30T03:46:50Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1007,25 +1007,25 @@
         {
           "title": "Senior Associate Client Project Coordinator",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-23",
+          "posted": "2026-11-24",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Client-Project-Coordinator_JR102326"
         },
         {
           "title": "Specialist, Accounting",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR101992"
         },
         {
           "title": "Senior Associate Financial Accountant",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Financial-Accountant_JR101798"
         },
         {
           "title": "Specialist, Accounting",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-16",
+          "posted": "2026-11-17",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR102285"
         },
         {
@@ -1127,7 +1127,8 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -1170,18 +1171,6 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020023"
         },
         {
-          "title": "TIM Wastewater & DIW Engineer",
-          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
-          "posted": "2026-11-11",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25016885"
-        },
-        {
-          "title": "DI Water & Wastewater Engineer",
-          "location": "Melaka, Malaysia",
-          "posted": "2026-11-11",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018809"
-        },
-        {
           "title": "Commissioning Lead (Kuala Lumpur, Malaysia)",
           "location": "Malaysia",
           "posted": "2026-10-29",
@@ -1206,7 +1195,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25016442"
         }
       ],
-      "total": 10,
+      "total": 8,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1233,7 +1222,8 @@
         }
       ],
       "total": 1,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "vitrox": {
       "name": "ViTrox Corporation Berhad",
@@ -1866,7 +1856,8 @@
         }
       ],
       "total": 155,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -1875,7 +1866,9 @@
       ],
       "careers_url": "https://analogdevices.wd1.myworkdayjobs.com/External?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
       "jobs": [],
-      "total": 0
+      "total": 0,
+      "source": null,
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -1887,91 +1880,91 @@
         {
           "title": "Wire Bond Technician",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-27",
+          "posted": "2026-11-28",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Wire-Bond-Technician_R-10067890"
         },
         {
           "title": "Manufacturing Operation Scheduler",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-26",
+          "posted": "2026-11-27",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operation-Scheduler_R-10068099"
         },
         {
           "title": "Senior Commodity Manager",
           "location": "3 Locations (incl. Malaysia)",
-          "posted": "2026-11-23",
+          "posted": "2026-11-24",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Singapore/Senior-Commodity-Manager_R-10068028-1"
         },
         {
           "title": "Operator",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-19",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10067038"
         },
         {
           "title": "Equipment Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-19",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Equipment-Engineer_R-10067113-1"
         },
         {
           "title": "Process Engineer (Wirebond)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Process-Engineer--Wirebond-_R-10067620-1"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER_R-10063028"
         },
         {
           "title": "Packaging development engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Packaging-development-engineer_R-10067570"
         },
         {
           "title": "Semiconductor Packaging Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Packaging-Engineer_R-10067760-1"
         },
         {
           "title": "Capacity/Capital Planner",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-13",
+          "posted": "2026-11-14",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Capacity-Capital-Planner_R-10067726-1"
         },
         {
           "title": "2026 Intern - Automotive NPI Test Engineering (R&D)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-13",
+          "posted": "2026-11-14",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Automotive-NPI-Test-Engineering--R-D-_R-10067490"
         },
         {
           "title": "Product Line Operations Lead",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-06",
+          "posted": "2026-11-07",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/BL-Automotive-Processing---Systems--AP-S--Operations-Engineer_R-10067110-1"
         },
         {
           "title": "Material Planner",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-05",
+          "posted": "2026-11-06",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Material-Planner_R-10066107-1"
         },
         {
           "title": "RF/FC ASSY TEST PLANNER",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-04",
+          "posted": "2026-11-05",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/RF-FC-ASSY-TEST-PLANNER_R-10067532-1"
         },
         {
           "title": "Accountant Intern",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-02",
+          "posted": "2026-11-03",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Accountant-Intern_R-10064499"
         },
         {
@@ -2059,18 +2052,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Trade-Compliance-Operations-Coordinator_R-10062526"
         },
         {
-          "title": "Trade Compliance Operations Coordinator",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Trade-Compliance-Operations-Coordinator_R-10062516-1"
-        },
-        {
-          "title": "Indirect Tax Operations Coordinator",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Trade-Compliance-Operations-Coordinator_R-10062525"
-        },
-        {
           "title": "NPI Process Development Engineer",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
@@ -2101,12 +2082,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Failure-Analysis-Engineer_R-10062502-1"
         },
         {
-          "title": "Business system data analyst",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Business-system-data-analyst_R-10065871"
-        },
-        {
           "title": "HR Intern - Talent Acquisition",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
@@ -2123,9 +2098,27 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Data-Scientist---Semiconductor-Engineering---Automation_R-10064847"
+        },
+        {
+          "title": "2026 Intern - Accounting",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10064303"
+        },
+        {
+          "title": "Supply Chain Data Analyst",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Supply-Chain-Data-Analyst_R-10064425-1"
+        },
+        {
+          "title": "2026 Intern - Accounting",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
         }
       ],
-      "total": 55,
+      "total": 52,
       "source": "workday"
     },
     "st": {
@@ -2144,7 +2137,9 @@
       ],
       "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
       "jobs": [],
-      "total": 0
+      "total": 0,
+      "source": null,
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
@@ -2395,7 +2390,8 @@
         }
       ],
       "total": 85,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     }
   }
 }
