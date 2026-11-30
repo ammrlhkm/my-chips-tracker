@@ -1030,5 +1030,41 @@
     "source_url": "https://www.mida.gov.my/media-release/bosch-malaysia-to-set-up-new-plant-in-penang/",
     "entity_linked": "Bosch Semiconductor Batu Kawan",
     "facility_slug": "bosch-semiconductor-batu-kawan"
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/nation/2026/11/30/gigabyte-traces-ai-servers-found-in-china-to-malaysian-customer",
+    "created_at": "2026-11-30T08:17:11Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 November 2026",
+    "title": "Gigabyte traces AI servers found in China to Malaysian customer",
+    "summary": "The Taiwanese company's findings come amid mounting scrutiny of the diversion of restricted Nvidia chips to China.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/nation/2026/11/30/gigabyte-traces-ai-servers-found-in-china-to-malaysian-customer",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/11/30/johari-urges-nvidia-to-disclose-buyers-details-amid-megaspeed-issue/?utm_source=rss&utm_medium=rss&utm_campaign=johari-urges-nvidia-to-disclose-buyers-details-amid-megaspeed-issue",
+    "created_at": "2026-11-30T08:17:11Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 November 2026",
+    "title": "Johari Urges Nvidia To Disclose Buyers’ Details Amid Megaspeed Issue",
+    "summary": "Malaysia has urged Nvidia to be more transparent in disclosing information about companies purchasing its products, as the government steps up scrutiny of transactions linked to the Megaspeed issue, Bernama reported.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/11/30/johari-urges-nvidia-to-disclose-buyers-details-amid-megaspeed-issue/?utm_source=rss&utm_medium=rss&utm_campaign=johari-urges-nvidia-to-disclose-buyers-details-amid-megaspeed-issue",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/11/30/tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand/?utm_source=rss&utm_medium=rss&utm_campaign=tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand",
+    "created_at": "2026-11-30T08:17:11Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 November 2026",
+    "title": "TNB, Google Explore Clean Energy Supply For Malaysia’s Growing Data Centre Demand",
+    "summary": "Tenaga Nasional Bhd (TNB) and Google will explore new renewable energy capacity and cleaner power solutions to support Malaysia’s growing digital infrastructure, including future data centre developments.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/11/30/tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand/?utm_source=rss&utm_medium=rss&utm_campaign=tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
