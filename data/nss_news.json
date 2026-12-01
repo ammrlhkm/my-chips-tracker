@@ -1066,5 +1066,53 @@
     "source_url": "https://www.businesstoday.com.my/2026/11/30/tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand/?utm_source=rss&utm_medium=rss&utm_campaign=tnb-google-explore-clean-energy-supply-for-malaysias-growing-data-centre-demand",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/01/aws-us6b-investment-commitment-underpins-malaysias-ai-hub-ambitions/245437",
+    "created_at": "2026-12-01T01:59:27Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "1 December 2026",
+    "title": "AWS’ US$6b investment commitment underpins Malaysia’s AI hub ambitions",
+    "summary": "LAS VEGAS, Dec 1 — Malaysia is emerging as an artificial intelligence (AI) data centre hub, underpinned by the AWS Asia...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/01/aws-us6b-investment-commitment-underpins-malaysias-ai-hub-ambitions/245437",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/11/30/malaysias-energy-supply-sufficient-for-two-years-pm/?utm_source=rss&utm_medium=rss&utm_campaign=malaysias-energy-supply-sufficient-for-two-years-pm",
+    "created_at": "2026-12-01T01:59:27Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 November 2026",
+    "title": "Malaysia’s Energy Supply Sufficient For Two Years, PM",
+    "summary": "Malaysia has sufficient energy supply to meet domestic demand over the next two years despite rapidly rising electricity consumption, particularly from the expansion of data centres, Prime Minister Datuk Seri Anwar Ibrahim said.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/11/30/malaysias-energy-supply-sufficient-for-two-years-pm/?utm_source=rss&utm_medium=rss&utm_campaign=malaysias-energy-supply-sufficient-for-two-years-pm",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://thesun.my/business/malaysia-wants-global-chipmakers-to-do-their-part-as-us-curbs-export-of-advanced-semiconductors/",
+    "created_at": "2026-12-01T01:59:27Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 November 2026",
+    "title": "Malaysia wants global chipmakers to do their part as US curbs export of advanced semiconductors",
+    "summary": "Enhance transparency by conducting know-your-customer checks and share information, says Johari",
+    "source_name": "The Sun",
+    "source_url": "https://thesun.my/business/malaysia-wants-global-chipmakers-to-do-their-part-as-us-curbs-export-of-advanced-semiconductors/",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.digitalnewsasia.com/business/jobstreet-seek-finds-demand-ai-skills-rises-more-tenfold-malaysia",
+    "created_at": "2026-12-01T01:59:27Z",
+    "nss_target": "TALENT_60K_ENGINEERS",
+    "date": "30 November 2026",
+    "title": "Jobstreet by SEEK finds demand for AI skills rises more than tenfold in Malaysia",
+    "summary": "Generative AI and agentic AI skills see rapid growth as employers seek talent to support adoption AI-related job ads increase across industries, from data centres to marketing and communications The Jobstreet AI Gauge, which tracks the number of job advertisements containing at least one AI-related term, rose more…",
+    "source_name": "Digital News Asia",
+    "source_url": "https://www.digitalnewsasia.com/business/jobstreet-seek-finds-demand-ai-skills-rises-more-tenfold-malaysia",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
