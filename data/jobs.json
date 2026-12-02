@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T11:17:06Z",
+  "updated": "2026-12-02T17:56:42Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -745,10 +745,34 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
-          "title": "Staff Package Design Engineer",
+          "title": "Customer Service Representative",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164718149"
+        },
+        {
+          "title": "Sr Staff Test Engineer",
+          "location": "Kulim, Kedah, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164681928"
+        },
+        {
+          "title": "Failure Analysis Engineer",
+          "location": "Telok Panglima Garang, Malaysia",
+          "posted": "2026-12-01",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164631111"
+        },
+        {
+          "title": "Sr Mgr, Process Engineering",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164497840"
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164563019"
+        },
+        {
+          "title": "Senior Quality Assurance Engineer",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-01",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164556249"
         },
         {
           "title": "Associate Test Engineering Tech – Semiconductor Test Operations",
@@ -877,12 +901,6 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000162653689"
         },
         {
-          "title": "Failure Analysis Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-20",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000162651500"
-        },
-        {
           "title": "Sr Product Testing Engineer",
           "location": "Ipoh, Perak, Malaysia",
           "posted": "2026-11-19",
@@ -913,22 +931,10 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
         },
         {
-          "title": "Business Planning Specialist",
-          "location": "Shah Alam, Malaysia",
-          "posted": "2026-11-12",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161235535"
-        },
-        {
           "title": "Equipment Technician",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-12",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161218409"
-        },
-        {
-          "title": "Staff Product Engineer",
-          "location": "Shah Alam, Malaysia",
-          "posted": "2026-11-11",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161047029"
         },
         {
           "title": "Automation Engineer",
@@ -977,15 +983,9 @@
           "location": "Telok Panglima Garang, Malaysia",
           "posted": "2026-11-05",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159879509"
-        },
-        {
-          "title": "NPI Senior Process Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159877129"
         }
       ],
-      "total": 129,
+      "total": 126,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1072,7 +1072,8 @@
         }
       ],
       "total": 11,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1129,6 +1130,12 @@
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
         {
+          "title": "Financial Planning Analyst",
+          "location": "Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019922"
+        },
+        {
           "title": "Melaka - DI Water & Wastewater Engineer (engineering solution)",
           "location": "Melaka, Malaysia",
           "posted": "2026-11-30",
@@ -1165,7 +1172,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 6,
+      "total": 7,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1212,6 +1219,30 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Manager 2, Project Management (Office & Admin Support)",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164727599"
+        },
+        {
+          "title": "Senior Engineer, Test Process Engineer",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164726749"
+        },
+        {
+          "title": "Operator 2, Manufacturing",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164719389"
+        },
+        {
+          "title": "Operator 1, Manufacturing",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-02",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164717829"
+        },
+        {
           "title": "Electrical Engineer 3, Facilities",
           "location": "Pasir Gudang, Johor, Malaysia",
           "posted": "2026-12-01",
@@ -1228,18 +1259,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164492779"
-        },
-        {
-          "title": "Technician 2, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164469835"
-        },
-        {
-          "title": "Technician 2, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164467239"
         },
         {
           "title": "Technician 3, Process",
@@ -1270,12 +1289,6 @@
           "location": "Johor Bahru, Johor, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164421826"
-        },
-        {
-          "title": "Staff Engineer, Test Process Engineer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-30",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164245995"
         },
         {
           "title": "Staff Engineer, Equipment Engineering",
@@ -1312,12 +1325,6 @@
           "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
           "posted": "2026-11-27",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163955059"
-        },
-        {
-          "title": "Manager 2, Project Management",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-27",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163954869"
         },
         {
           "title": "Software Development Engineering (Embedded)",
@@ -1410,12 +1417,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162024500"
         },
         {
-          "title": "Technician 3, Manufacturing Equipment Maintenance",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162008195"
-        },
-        {
           "title": "Internship - Software Development (Embedded)",
           "location": "Petaling Jaya, Selangor, Malaysia",
           "posted": "2026-11-17",
@@ -1450,9 +1451,15 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-11-13",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161433139"
+        },
+        {
+          "title": "Junior IT Developer",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-11-12",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161258190"
         }
       ],
-      "total": 137,
+      "total": 134,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1566,7 +1573,8 @@
         }
       ],
       "total": 17,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "xfab": {
       "name": "X-FAB Silicon Foundries SE",
@@ -1944,12 +1952,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/BL-Automotive-Processing---Systems--AP-S--Operations-Engineer_R-10067110-1"
         },
         {
-          "title": "Material Planner",
-          "location": "Kuala Lumpur",
-          "posted": "2026-11-05",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Material-Planner_R-10066107-1"
-        },
-        {
           "title": "RF/FC ASSY TEST PLANNER",
           "location": "Kuala Lumpur",
           "posted": "2026-11-04",
@@ -2086,9 +2088,15 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SCO---OSAT-Factory-Planner_R-10064431"
+        },
+        {
+          "title": "Entry-Level Data Scientist – Semiconductor Engineering & Automation",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Data-Scientist---Semiconductor-Engineering---Automation_R-10064847"
         }
       ],
-      "total": 56,
+      "total": 55,
       "source": "workday"
     },
     "st": {
