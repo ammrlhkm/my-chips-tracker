@@ -1114,5 +1114,41 @@
     "source_url": "https://www.digitalnewsasia.com/business/jobstreet-seek-finds-demand-ai-skills-rises-more-tenfold-malaysia",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/highlight/2026/12/01/malaysia-asks-us-for-nvidia-chip-buyer-list-to-aid-enforcement",
+    "created_at": "2026-12-02T02:22:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "1 December 2026",
+    "title": "Malaysia asks US for Nvidia chip buyer list to aid enforcement",
+    "summary": "Malaysia needs the information to create records and monitor whether AI chips are subsequently shipped elsewhere, says investment, trade and industry minister Johari Ghani.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/01/malaysia-asks-us-for-nvidia-chip-buyer-list-to-aid-enforcement",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/business/2026/12/01/amazon-web-sees-malaysia-as-emerging-ai-data-centre-hub",
+    "created_at": "2026-12-02T02:22:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "1 December 2026",
+    "title": "Amazon Web sees Malaysia as emerging AI data centre hub",
+    "summary": "AWS Asean managing director Jeff Johnson says its US$6 billion infrastructure investment commitment in Malaysia through 2037 will support businesses in developing and deploying AI solutions.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/business/2026/12/01/amazon-web-sees-malaysia-as-emerging-ai-data-centre-hub",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/02/fitch-revises-malaysias-credit-ratings-outlook-to-positive-affirms-bbb-on-strong-growth-prospects/?utm_source=rss&utm_medium=rss&utm_campaign=fitch-revises-malaysias-credit-ratings-outlook-to-positive-affirms-bbb-on-strong-growth-prospects",
+    "created_at": "2026-12-02T02:22:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "2 December 2026",
+    "title": "Fitch Revises Malaysia’s Credit Ratings Outlook To Positive, Affirms BBB+ On Strong Growth Prospects",
+    "summary": "Fitch Ratings has revised Malaysia’s sovereign credit rating outlook to Positive from Stable, while affirming its Long-Term Issuer Default Ratings (IDRs) at BBB+, citing robust economic growth prospects, sustained investment in manufacturing and the country’s strategic position in global semiconductor supply chains.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/02/fitch-revises-malaysias-credit-ratings-outlook-to-positive-affirms-bbb-on-strong-growth-prospects/?utm_source=rss&utm_medium=rss&utm_campaign=fitch-revises-malaysias-credit-ratings-outlook-to-positive-affirms-bbb-on-strong-growth-prospects",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
