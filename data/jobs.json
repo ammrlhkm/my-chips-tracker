@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T17:56:42Z",
+  "updated": "2026-12-03T21:54:05Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -745,6 +745,12 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Engineer",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164951729"
+        },
+        {
           "title": "Customer Service Representative",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-02",
@@ -977,15 +983,9 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-05",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159880294"
-        },
-        {
-          "title": "NPI Senior Process Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159879509"
         }
       ],
-      "total": 126,
+      "total": 121,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1063,17 +1063,10 @@
           "location": "Cyberjaya, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Specialist--Procurement---Indirect_JR102153"
-        },
-        {
-          "title": "184 - Associate Critical Facilities Maintenance Engineer",
-          "location": "Cyberjaya, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/XMLNAME-184---Associate-Critical-Facilities-Maintenance-Engineer_JR101895"
         }
       ],
-      "total": 11,
-      "source": "workday",
-      "stale": true
+      "total": 10,
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -1219,6 +1212,42 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Information Security Analyst (APAC)",
+          "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164971540"
+        },
+        {
+          "title": "Internship - Test Equipment Engineering",
+          "location": "Petaling Jaya, Selangor, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164960570"
+        },
+        {
+          "title": "QC Operator",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164945354"
+        },
+        {
+          "title": "Senior Identity and Access Management (IAM) Engineer",
+          "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164919524"
+        },
+        {
+          "title": "Technician 2, Production",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164918099"
+        },
+        {
+          "title": "Analyst 4, Import/Export",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164917409"
+        },
+        {
           "title": "Manager 2, Project Management (Office & Admin Support)",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-02",
@@ -1255,12 +1284,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164504250"
         },
         {
-          "title": "Global Trade Operations APJ Program Manager",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164492779"
-        },
-        {
           "title": "Technician 3, Process",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
@@ -1283,12 +1306,6 @@
           "location": "Pasir Gudang, Johor, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164423119"
-        },
-        {
-          "title": "Senior Engineer, Development Engineering",
-          "location": "Johor Bahru, Johor, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164421826"
         },
         {
           "title": "Staff Engineer, Equipment Engineering",
@@ -1319,12 +1336,6 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-11-27",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163955349"
-        },
-        {
-          "title": "Analyst 4, Security",
-          "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
-          "posted": "2026-11-27",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163955059"
         },
         {
           "title": "Software Development Engineering (Embedded)",
@@ -1439,24 +1450,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-11-17",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161940995"
-        },
-        {
-          "title": "Quality Control (QC) Technician",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161940299"
-        },
-        {
-          "title": "Technician 5, Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-13",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161433139"
-        },
-        {
-          "title": "Junior IT Developer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-12",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161258190"
         }
       ],
       "total": 134,
@@ -2097,7 +2090,8 @@
         }
       ],
       "total": 55,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "st": {
       "name": "STMicroelectronics",
@@ -2126,6 +2120,54 @@
       ],
       "careers_url": "https://nexperia.wd3.myworkdayjobs.com/careers?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
       "jobs": [
+        {
+          "title": "Senior Manufacturing Quality Engineer",
+          "location": "Seremban",
+          "posted": "2026-12-03",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Manufacturing-Quality-Engineer_R-20016252"
+        },
+        {
+          "title": "Manufacturing Executive",
+          "location": "Seremban",
+          "posted": "2026-12-03",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016248"
+        },
+        {
+          "title": "Senior Regional Manager - Wafer Fabrication Foundry",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-03",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Taipei/MKT-BU-BL-Product-Manager_R-20015580"
+        },
+        {
+          "title": "EM R&D Program Manager",
+          "location": "Seremban",
+          "posted": "2026-12-02",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/EM-R-D-Project-Leader_R-20016237"
+        },
+        {
+          "title": "Financial Controller",
+          "location": "Seremban",
+          "posted": "2026-12-02",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Financial-Controller_R-20015750"
+        },
+        {
+          "title": "Engineer II",
+          "location": "Seremban",
+          "posted": "2026-12-01",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-II_R-20016169"
+        },
+        {
+          "title": "Principal Test Engineer",
+          "location": "Seremban",
+          "posted": "2026-11-30",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Principal-Test-Engineer_R-20015183"
+        },
+        {
+          "title": "Enterprise Domain Architect - Enterprise Applications",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-11-30",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Bangalore/Enterprise-Domain-Architect---Data_R-20014145"
+        },
         {
           "title": "Senior Strip Test Engineer",
           "location": "Seremban",
@@ -2187,12 +2229,6 @@
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/BE-Sourcing-Manager-2_R-20015883"
         },
         {
-          "title": "Engineer II",
-          "location": "Seremban",
-          "posted": "2026-11-19",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-II_R-20016169"
-        },
-        {
           "title": "Executive II",
           "location": "Seremban",
           "posted": "2026-11-19",
@@ -2221,12 +2257,6 @@
           "location": "Kuala Lumpur",
           "posted": "2026-11-12",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/Global-Procurement-Specialist-NPR--Non-Product-Related-_R-20014666"
-        },
-        {
-          "title": "MKT-BU/BL-Product Manager",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-11-10",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Taipei/MKT-BU-BL-Product-Manager_R-20015580"
         },
         {
           "title": "Director of Industrial & Sustaining Engineering - Foundry",
@@ -2271,21 +2301,15 @@
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Logistics-Operation-Manager_R-20016093"
         },
         {
-          "title": "Principal Test Engineer",
-          "location": "Seremban",
-          "posted": "2026-11-03",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Principal-Test-Engineer_R-20015183"
-        },
-        {
           "title": "Engineer III",
           "location": "Seremban",
-          "posted": "2026-11-02",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-III_R-20015005"
         },
         {
           "title": "Senior Executive",
           "location": "Seremban",
-          "posted": "2026-11-02",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Executive_R-20016067"
         },
         {
@@ -2325,51 +2349,20 @@
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Product-Engineer_R-20013821"
         },
         {
-          "title": "Engineer III (Diebond)",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-III--Diebond-_R-20015970"
-        },
-        {
           "title": "Mid End Process Manager",
           "location": "Seremban",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Die-Attach-DACA-Maintenance-Manager_R-20014935"
         },
         {
-          "title": "WWTP Lab Assistant Engineer",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/WWTP-Lab-Assistant-Engineer_R-20015729"
-        },
-        {
           "title": "Senior Engineer (Continuous Improvement & Cost Management)",
           "location": "Seremban",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/CRUX-Project-Manager_R-20015356"
-        },
-        {
-          "title": "Senior Engineering Assistant (Test Product Engineering Lab)",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Engineering-Assistant--Test-Product-Engineering-Lab-_R-20015920"
-        },
-        {
-          "title": "Senior Procurement Specialist",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Procurement-Specialist_R-20015787"
-        },
-        {
-          "title": "Enterprise Domain Architect - Enterprise Applications",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Bangalore/Enterprise-Domain-Architect---Data_R-20014145"
         }
       ],
-      "total": 85,
-      "source": "workday",
-      "stale": true
+      "total": 84,
+      "source": "workday"
     }
   }
 }
