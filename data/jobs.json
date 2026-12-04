@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:54:05Z",
+  "updated": "2026-12-04T11:21:19Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -745,12 +745,6 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
-          "title": "Engineer",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164951729"
-        },
-        {
           "title": "Customer Service Representative",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-02",
@@ -973,19 +967,25 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159940259"
         },
         {
-          "title": "Equipment Senior Manager",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159918370"
-        },
-        {
           "title": "IQC Supervisor",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-05",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159880294"
+        },
+        {
+          "title": "NPI Senior Process Engineer",
+          "location": "Telok Panglima Garang, Malaysia",
+          "posted": "2026-11-05",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159879509"
+        },
+        {
+          "title": "NPI Senior Process Engineer",
+          "location": "Telok Panglima Garang, Malaysia",
+          "posted": "2026-11-05",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159877129"
         }
       ],
-      "total": 121,
+      "total": 118,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1123,6 +1123,12 @@
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
         {
+          "title": "KL - Wastewater & DIW Engineer (Engineering solution)",
+          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25016885"
+        },
+        {
           "title": "Financial Planning Analyst",
           "location": "Malaysia",
           "posted": "2026-12-02",
@@ -1165,7 +1171,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 7,
+      "total": 8,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1211,6 +1217,66 @@
       ],
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
+        {
+          "title": "Technician 4, Manufacturing Equipment Maintenance",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165179524"
+        },
+        {
+          "title": "Senior Engineer, Development Engineering",
+          "location": "Pasir Gudang, Johor, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165164079"
+        },
+        {
+          "title": "Technician 3, Process",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165162840"
+        },
+        {
+          "title": "Technician 3, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165162279"
+        },
+        {
+          "title": "Technician 3, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165162009"
+        },
+        {
+          "title": "Technician 2, Quality Assurance",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161309"
+        },
+        {
+          "title": "Technician 3, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161039"
+        },
+        {
+          "title": "Technician 2, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165160759"
+        },
+        {
+          "title": "Technician 2, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165160389"
+        },
+        {
+          "title": "Technician 2, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165160089"
+        },
         {
           "title": "Information Security Analyst (APAC)",
           "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
@@ -1344,12 +1410,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163624365"
         },
         {
-          "title": "Manufacturing Engineering Technician - Equipment",
-          "location": "Pasir Gudang, Johor, Malaysia",
-          "posted": "2026-11-25",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163610824"
-        },
-        {
           "title": "Senior Engineer, Manufacturing Engineering  - Equipment -(Master’s New Graduate | 0-2 Years Experience)",
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-11-25",
@@ -1396,63 +1456,9 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-11-23",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163140659"
-        },
-        {
-          "title": "Technician 2, Information Technology",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163137129"
-        },
-        {
-          "title": "Operator 1, Manufacturing",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-20",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162650869"
-        },
-        {
-          "title": "Senior Engineer, Manufacturing Engineering (Master’s New Graduate | 0-2 Years Experience)",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-18",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162265087"
-        },
-        {
-          "title": "Technician 2, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-18",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162256904"
-        },
-        {
-          "title": "Senior Engineer - Quality Assurance Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000162024500"
-        },
-        {
-          "title": "Internship - Software Development (Embedded)",
-          "location": "Petaling Jaya, Selangor, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161997959"
-        },
-        {
-          "title": "Operator 1 Manufacturing",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161982206"
-        },
-        {
-          "title": "Technician 3, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161951764"
-        },
-        {
-          "title": "Quality Control (QC) Technician",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-17",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000161940995"
         }
       ],
-      "total": 134,
+      "total": 143,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1953,7 +1959,7 @@
         {
           "title": "Accountant Intern",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-02",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Accountant-Intern_R-10064499"
         },
         {
@@ -2089,9 +2095,8 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Data-Scientist---Semiconductor-Engineering---Automation_R-10064847"
         }
       ],
-      "total": 55,
-      "source": "workday",
-      "stale": true
+      "total": 54,
+      "source": "workday"
     },
     "st": {
       "name": "STMicroelectronics",
@@ -2362,7 +2367,8 @@
         }
       ],
       "total": 84,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     }
   }
 }
