@@ -1174,5 +1174,29 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/04/malaysias-me-sector-face-mounting-concern-amid-china-data-centre-investment-us-pullout/?utm_source=rss&utm_medium=rss&utm_campaign=malaysias-me-sector-face-mounting-concern-amid-china-data-centre-investment-us-pullout",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/04/how-the-nvidia-scandal-exposes-chinese-access-to-us-chips-through-loopholes-in-malaysia-thailand-and-beyond/245959",
+    "created_at": "2026-12-04T20:48:47Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "4 December 2026",
+    "title": "How the Nvidia scandal exposes Chinese access to US chips through loopholes in Malaysia, Thailand and beyond",
+    "summary": "TOKYO, Dec 4 — Nvidia CEO Jensen Huang acknowledged yesterday that his company’s powerful artificial intelligence chips...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/04/how-the-nvidia-scandal-exposes-chinese-access-to-us-chips-through-loopholes-in-malaysia-thailand-and-beyond/245959",
+    "entity_linked": "Tokyo Electron Malaysia (Penang)",
+    "facility_slug": "tokyo-electron-malaysia-penang"
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/highlight/2026/12/04/malaysia-s-data-centre-projects-may-be-hit-by-us-reshoring-plan",
+    "created_at": "2026-12-04T20:48:47Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "4 December 2026",
+    "title": "Malaysia’s data centre projects may be hit by US reshoring plan",
+    "summary": "About 10% of Malaysia’s data centre pipeline could be at risk from a US plan to relocate such projects back home.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/04/malaysia-s-data-centre-projects-may-be-hit-by-us-reshoring-plan",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
