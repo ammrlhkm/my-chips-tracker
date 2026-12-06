@@ -1198,5 +1198,29 @@
     "source_url": "https://www.freemalaysiatoday.com/category/highlight/2026/12/04/malaysia-s-data-centre-projects-may-be-hit-by-us-reshoring-plan",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/06/anwar-orders-urgent-assessment-of-us-chip-curbs-warns-thousands-of-malaysian-jobs-at-risks/?utm_source=rss&utm_medium=rss&utm_campaign=anwar-orders-urgent-assessment-of-us-chip-curbs-warns-thousands-of-malaysian-jobs-at-risks",
+    "created_at": "2026-12-06T07:28:16Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "6 December 2026",
+    "title": "Anwar Orders Urgent Assessment Of US Chip Curbs, Warns Thousands Of Malaysian Jobs At Risks",
+    "summary": "Prime Minister Datuk Seri Anwar Ibrahim has directed the Ministry of Investment, Trade and Industry (MITI) and the Finance Ministry to urgently assess the impact of new United States semiconductor export restrictions on Malaysia’s chip industry, amid concerns that tens of thousands of workers could be affected.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/06/anwar-orders-urgent-assessment-of-us-chip-curbs-warns-thousands-of-malaysian-jobs-at-risks/?utm_source=rss&utm_medium=rss&utm_campaign=anwar-orders-urgent-assessment-of-us-chip-curbs-warns-thousands-of-malaysian-jobs-at-risks",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/06/malaysias-strong-global-supply-chain-position-should-cushion-impact-of-us-trade-restrictions-marc-ratings/?utm_source=rss&utm_medium=rss&utm_campaign=malaysias-strong-global-supply-chain-position-should-cushion-impact-of-us-trade-restrictions-marc-ratings",
+    "created_at": "2026-12-06T07:28:16Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "6 December 2026",
+    "title": "Malaysia’s Strong Global Supply Chain Position Should Cushion Impact Of US Trade Restrictions, MARC Ratings",
+    "summary": "Malaysia’s economy continues to demonstrate resilience despite renewed US semiconductor export restrictions, tariff uncertainties and pressure on the ringgit, with MARC Ratings expecting the broader economic impact to remain limited.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/06/malaysias-strong-global-supply-chain-position-should-cushion-impact-of-us-trade-restrictions-marc-ratings/?utm_source=rss&utm_medium=rss&utm_campaign=malaysias-strong-global-supply-chain-position-should-cushion-impact-of-us-trade-restrictions-marc-ratings",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
