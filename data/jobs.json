@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T03:54:58Z",
+  "updated": "2026-12-06T03:33:24Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1007,19 +1007,19 @@
         {
           "title": "Senior Associate Client Project Coordinator",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-23",
+          "posted": "2026-11-24",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Client-Project-Coordinator_JR102326"
         },
         {
           "title": "Specialist, Accounting",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR101992"
         },
         {
           "title": "Senior Associate Financial Accountant",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-17",
+          "posted": "2026-11-18",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Financial-Accountant_JR101798"
         },
         {
@@ -1066,8 +1066,7 @@
         }
       ],
       "total": 10,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -1567,8 +1566,7 @@
         }
       ],
       "total": 17,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "xfab": {
       "name": "X-FAB Silicon Foundries SE",
@@ -1948,7 +1946,7 @@
         {
           "title": "RF/FC ASSY TEST PLANNER",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-05",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/RF-FC-ASSY-TEST-PLANNER_R-10067532-1"
         },
         {
