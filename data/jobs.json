@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T03:33:24Z",
+  "updated": "2026-12-07T03:52:27Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1452,7 +1452,7 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163140659"
         }
       ],
-      "total": 141,
+      "total": 140,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1835,10 +1835,40 @@
         "analog.com"
       ],
       "careers_url": "https://analogdevices.wd1.myworkdayjobs.com/External?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
-      "jobs": [],
-      "total": 0,
-      "source": null,
-      "stale": true
+      "jobs": [
+        {
+          "title": "Technician 2, Test Engineering - Product Development",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-21",
+          "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Technician-2--Test-Engineering---Product-Development_R268238-1"
+        },
+        {
+          "title": "Associate Engineer, Process Development Engineering",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-17",
+          "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Associate-Engineer--Process-Development-Engineering_R267766"
+        },
+        {
+          "title": "Senior Hardware/PCB Design Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-07",
+          "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Senior-Hardware-PCB-Design-Engineer_R267517"
+        },
+        {
+          "title": "Process Technician",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Process-Technician_R263217"
+        },
+        {
+          "title": "Senior Product Development Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Senior-Product-Development-Engineer_R261588"
+        }
+      ],
+      "total": 5,
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2106,10 +2136,244 @@
         "altera.com"
       ],
       "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
-      "jobs": [],
-      "total": 0,
-      "source": null,
-      "stale": true
+      "jobs": [
+        {
+          "title": "FPGA Board Applications Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-27",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Board-Applications-Engineer_R03120-1"
+        },
+        {
+          "title": "Product Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-18",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Development-Engineer_R03359"
+        },
+        {
+          "title": "Tax Analyst",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-18",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Tax-Analyst_R03363"
+        },
+        {
+          "title": "Accountant (Payroll Accounting)",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-18",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Accountant--Payroll-Accounting-_R03475"
+        },
+        {
+          "title": "Commodity Manager",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-18",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Commodity-Manager_R03400"
+        },
+        {
+          "title": "Custom Physical Design Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-17",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Custom-Physical-Design-Engineer_R03459"
+        },
+        {
+          "title": "FPGA Development Tools Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-12",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Development-Tools-Engineer_R03284"
+        },
+        {
+          "title": "Embedded Applications Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-11-11",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Applications-Engineer_R03439"
+        },
+        {
+          "title": "Senior Supplier Quality Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-Supplier-Quality-Engineer_R03185"
+        },
+        {
+          "title": "Operations Finance Manager",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Operations-Finance-Manager_R03395"
+        },
+        {
+          "title": "HLD Validation Technical Lead",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/HLD-Validation-Technical-Lead_R03264"
+        },
+        {
+          "title": "Senior/Staff Configuration Applications Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-Staff-Configuration-Applications-Engineer_R02903"
+        },
+        {
+          "title": "Product Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Development-Engineer_R03274"
+        },
+        {
+          "title": "Product Validation Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Validation-Engineer_R03332"
+        },
+        {
+          "title": "Application Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Application-Engineer_R03379"
+        },
+        {
+          "title": "FPGA Development Tools Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Development-Tools-Engineer_R03383"
+        },
+        {
+          "title": "Lead Design Verification Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Lead-Design-Verification-Engineer_R03003"
+        },
+        {
+          "title": "Embedded Soft IP Intern",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Soft-IP-Intern_R03357"
+        },
+        {
+          "title": "Embedded Systems and IP Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Systems-and-IP-Engineer-_R03328"
+        },
+        {
+          "title": "Embedded Systems and IP Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Systems-and-IP-Engineer_R03325"
+        },
+        {
+          "title": "Business Operations Analyst",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Business-Operations-Analyst_R03303"
+        },
+        {
+          "title": "Software Enabling and Optimization Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Software-Enabling-and-Optimization-Engineer_R03309"
+        },
+        {
+          "title": "Senior Financial Analyst - Engineering Finance",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-Financial-Analyst---Engineering-Finance_R03231"
+        },
+        {
+          "title": "Senior MTS  - Product Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-MTS----Product-Development-Engineer_R03183"
+        },
+        {
+          "title": "Senior Product Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-Product-Development-Engineer_R03180"
+        },
+        {
+          "title": "Senior QMS Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-QMS-Engineer_R03207"
+        },
+        {
+          "title": "Security Operations Center Lead",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Security-Operations-Center-Lead_R03143"
+        },
+        {
+          "title": "Embedded IP Design Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-IP-Design-Engineer_R03129"
+        },
+        {
+          "title": "FPGA IP Software Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-IP-Software-Development-Engineer_R03106"
+        },
+        {
+          "title": "Principal Network Security Engineer",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Principal-Network-Security-Engineer_R03124"
+        },
+        {
+          "title": "Senior FPGA RTL and Firmware Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-FPGA-RTL-and-Firmware-Development-Engineer_R03113"
+        },
+        {
+          "title": "FPGA Hardware Board Design Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Hardware-Board-Design-Engineer_R03084"
+        },
+        {
+          "title": "Human Resources Global Services Specialist",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Human-Resources-Global-Services-Specialist_R03059"
+        },
+        {
+          "title": "FPGA Post Silicon Validation Engineer - HPS USB",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Post-Silicon-Validation-Engineer---HPS-USB_R02912"
+        },
+        {
+          "title": "Signal Integrity & Power Integrity Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Signal-Integrity---Power-Integrity-Engineer_R02770"
+        },
+        {
+          "title": "SOC Frontend Integration Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/SOC-Frontend-Integration-Engineer_R02682"
+        },
+        {
+          "title": "IT & Audio Visual Support Specialist",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/IT---Audio-Visual-Support-Specialist_R02672"
+        },
+        {
+          "title": "DFT Architect",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/DFT-Architect_R02681"
+        },
+        {
+          "title": "Principal NoC IP Micro-Architect",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Principal-NoC-IP-Micro-Architect_R02673"
+        }
+      ],
+      "total": 39,
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
