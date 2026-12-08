@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T03:52:27Z",
+  "updated": "2026-12-08T07:57:23Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -985,7 +985,7 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159869111"
         }
       ],
-      "total": 114,
+      "total": 110,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1066,7 +1066,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1212,6 +1213,36 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Senior Engineer, Test Process Engineer",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-08",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165912839"
+        },
+        {
+          "title": "Technician 2, Process",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-07",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165707419"
+        },
+        {
+          "title": "Technician 3, Test Equipment Maintenance",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-07",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165700309"
+        },
+        {
+          "title": "Technician 2, Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-07",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165694849"
+        },
+        {
+          "title": "Technician, Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-07",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165694629"
+        },
+        {
           "title": "Technician 4, Manufacturing Equipment Maintenance",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-04",
@@ -1314,12 +1345,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164727599"
         },
         {
-          "title": "Senior Engineer, Test Process Engineer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-02",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164726749"
-        },
-        {
           "title": "Operator 2, Manufacturing",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-02",
@@ -1342,12 +1367,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164504250"
-        },
-        {
-          "title": "Technician 3, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164456590"
         },
         {
           "title": "Senior Technologist, Engineering",
@@ -1378,12 +1397,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-11-28",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164123439"
-        },
-        {
-          "title": "Technician 3, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-27",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163990045"
         },
         {
           "title": "Senior Engineer, Manufacturing Engineering",
@@ -1438,21 +1451,9 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-11-23",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163189464"
-        },
-        {
-          "title": "Senior Engineer Manufacturing Engineering (Equipment)",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163190481"
-        },
-        {
-          "title": "Senior Manager, Manufacturing Engineering",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163140659"
         }
       ],
-      "total": 140,
+      "total": 137,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1503,12 +1504,6 @@
           "location": "Ipoh, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/Intune---SCCM-Specialist_26-636"
-        },
-        {
-          "title": "Citrix Administration Specialist",
-          "location": "Ipoh, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/Citrix-Administration-Specialist_26-641"
         },
         {
           "title": "IT Fulfillment & Delivery Specialist",
@@ -1565,7 +1560,7 @@
           "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/EUC-Remote---Desktop-Specialist_26-795"
         }
       ],
-      "total": 17,
+      "total": 16,
       "source": "workday"
     },
     "xfab": {
@@ -1868,7 +1863,8 @@
         }
       ],
       "total": 5,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -1877,6 +1873,12 @@
       ],
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
+        {
+          "title": "OSAT Supply Chain Analyst",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-08",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SCO---OSAT-Factory-Planner_R-10064431"
+        },
         {
           "title": "NPI Product Engineer",
           "location": "Kuala Lumpur",
@@ -1956,12 +1958,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Packaging-Engineer_R-10067760-1"
         },
         {
-          "title": "Capacity/Capital Planner",
-          "location": "Kuala Lumpur",
-          "posted": "2026-11-14",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Capacity-Capital-Planner_R-10067726-1"
-        },
-        {
           "title": "2026 Intern - Automotive NPI Test Engineering (R&D)",
           "location": "Kuala Lumpur",
           "posted": "2026-11-14",
@@ -1970,7 +1966,7 @@
         {
           "title": "Product Line Operations Lead",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-07",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/BL-Automotive-Processing---Systems--AP-S--Operations-Engineer_R-10067110-1"
         },
         {
@@ -1984,12 +1980,6 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Accountant-Intern_R-10064499"
-        },
-        {
-          "title": "Equipment Engineer",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Equipment-Engineer_R-10066589-1"
         },
         {
           "title": "Mold PM Technician",
@@ -2106,19 +2096,25 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/HR-Intern---Talent-Acquisition_R-10064166"
         },
         {
-          "title": "Supply Chain Planner - OSAT Factory",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SCO---OSAT-Factory-Planner_R-10064431"
-        },
-        {
           "title": "Entry-Level Data Scientist – Semiconductor Engineering & Automation",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Data-Scientist---Semiconductor-Engineering---Automation_R-10064847"
+        },
+        {
+          "title": "2026 Intern - Accounting",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10064303"
+        },
+        {
+          "title": "2026 Intern - Accounting",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
         }
       ],
-      "total": 54,
+      "total": 51,
       "source": "workday"
     },
     "st": {
@@ -2373,7 +2369,8 @@
         }
       ],
       "total": 39,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
