@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T07:57:23Z",
+  "updated": "2026-12-09T07:13:37Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1453,7 +1453,7 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163189464"
         }
       ],
-      "total": 137,
+      "total": 136,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1846,7 +1846,7 @@
         {
           "title": "Senior Hardware/PCB Design Engineer",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-07",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Senior-Hardware-PCB-Design-Engineer_R267517"
         },
         {
@@ -1863,8 +1863,7 @@
         }
       ],
       "total": 5,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -1914,12 +1913,6 @@
           "location": "Kuala Lumpur",
           "posted": "2026-11-27",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operation-Scheduler_R-10068099"
-        },
-        {
-          "title": "Senior Commodity Manager",
-          "location": "3 Locations (incl. Malaysia)",
-          "posted": "2026-11-24",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Singapore/Senior-Commodity-Manager_R-10068028-1"
         },
         {
           "title": "Operator",
@@ -2112,9 +2105,15 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
+        },
+        {
+          "title": "Senior FA Engineer",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Senior-FA-Engineer_R-10062463-1"
         }
       ],
-      "total": 51,
+      "total": 50,
       "source": "workday"
     },
     "st": {
@@ -2133,6 +2132,18 @@
       ],
       "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
       "jobs": [
+        {
+          "title": "Accountant (Fixed Assets)",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-12-08",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Accountant--Fixed-Assets-_R03527"
+        },
+        {
+          "title": "FPGA Silicon Design Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-12-08",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Silicon-Design-Engineer_R03441"
+        },
         {
           "title": "FPGA Board Applications Engineer",
           "location": "Penang 15, Penang, Malaysia",
@@ -2236,12 +2247,6 @@
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Lead-Design-Verification-Engineer_R03003"
         },
         {
-          "title": "Embedded Soft IP Intern",
-          "location": "Penang 15, Penang, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Soft-IP-Intern_R03357"
-        },
-        {
           "title": "Embedded Systems and IP Engineer",
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
@@ -2288,12 +2293,6 @@
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-QMS-Engineer_R03207"
-        },
-        {
-          "title": "Security Operations Center Lead",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Security-Operations-Center-Lead_R03143"
         },
         {
           "title": "Embedded IP Design Engineer",
@@ -2369,8 +2368,7 @@
         }
       ],
       "total": 39,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
