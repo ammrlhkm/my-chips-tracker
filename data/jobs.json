@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T07:13:37Z",
+  "updated": "2026-12-10T10:54:34Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -745,6 +745,42 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Staff/Sr Staff Product Engineer",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166415279"
+        },
+        {
+          "title": "Business Planning Specialist",
+          "location": "Shah Alam, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166389559"
+        },
+        {
+          "title": "Manufacturing Engineer",
+          "location": "Kulim, Kedah, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166376599"
+        },
+        {
+          "title": "Sr Mgr, Quality Control",
+          "location": "Malacca, Malacca, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166367429"
+        },
+        {
+          "title": "Sr Production Support Specialist",
+          "location": "Ipoh, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166366939"
+        },
+        {
+          "title": "Sr Production Support Specialist",
+          "location": "Ipoh, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166366879"
+        },
+        {
           "title": "Customer Service Representative",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-02",
@@ -811,12 +847,6 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164424159"
         },
         {
-          "title": "Sr Staff Quality Assurance Engineer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-30",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164236654"
-        },
-        {
           "title": "Planning Specialist",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-26",
@@ -827,12 +857,6 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-26",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000163823510"
-        },
-        {
-          "title": "Sr Manufacturing Engineer",
-          "location": "Kulim, Malaysia",
-          "posted": "2026-11-26",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000163811599"
         },
         {
           "title": "Hardware Engineer",
@@ -959,33 +983,9 @@
           "location": "Ipoh, Perak, Malaysia",
           "posted": "2026-11-05",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159940259"
-        },
-        {
-          "title": "IQC Supervisor",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159880294"
-        },
-        {
-          "title": "NPI Senior Process Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159879509"
-        },
-        {
-          "title": "NPI Senior Process Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159877129"
-        },
-        {
-          "title": "NPI Senior Process Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159869111"
         }
       ],
-      "total": 110,
+      "total": 108,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1007,19 +1007,19 @@
         {
           "title": "Senior Associate Client Project Coordinator",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-24",
+          "posted": "2026-11-23",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Client-Project-Coordinator_JR102326"
         },
         {
           "title": "Specialist, Accounting",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR101992"
         },
         {
           "title": "Senior Associate Financial Accountant",
           "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Financial-Accountant_JR101798"
         },
         {
@@ -1066,8 +1066,7 @@
         }
       ],
       "total": 10,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -1124,6 +1123,12 @@
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
         {
+          "title": "Employee Communications Specialist",
+          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020743"
+        },
+        {
           "title": "KL - Wastewater & DIW Engineer (Engineering solution)",
           "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
           "posted": "2026-12-04",
@@ -1166,7 +1171,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 7,
+      "total": 8,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1213,6 +1218,24 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Specialist 3, Employee Relations",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166396975"
+        },
+        {
+          "title": "Analyst 2, Business Operations - Supplier Master Organization",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166368055"
+        },
+        {
+          "title": "Calibration Tooling Technician",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166368169"
+        },
+        {
           "title": "Senior Engineer, Test Process Engineer",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-08",
@@ -1223,12 +1246,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-07",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165707419"
-        },
-        {
-          "title": "Technician 3, Test Equipment Maintenance",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-07",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165700309"
         },
         {
           "title": "Technician 2, Engineering",
@@ -1439,21 +1456,9 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-11-23",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163195920"
-        },
-        {
-          "title": "Senior Equipment Engineer",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163191899"
-        },
-        {
-          "title": "Senior Equipment Engineer",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163189464"
         }
       ],
-      "total": 136,
+      "total": 137,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1524,12 +1529,6 @@
           "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/Microsoft-365-Specialist_26-668"
         },
         {
-          "title": "Microsoft 365 Specialist",
-          "location": "Ipoh, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/Microsoft-365-Specialist_26-644"
-        },
-        {
           "title": "Teams & Network Voice Specialist",
           "location": "Ipoh, Malaysia",
           "posted": "Posted 30+ Days Ago",
@@ -1560,7 +1559,7 @@
           "url": "https://cree.wd108.myworkdayjobs.com/EXT/job/Ipoh-Malaysia/EUC-Remote---Desktop-Specialist_26-795"
         }
       ],
-      "total": 16,
+      "total": 15,
       "source": "workday"
     },
     "xfab": {
@@ -1834,13 +1833,13 @@
         {
           "title": "Technician 2, Test Engineering - Product Development",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-21",
+          "posted": "2026-11-20",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Technician-2--Test-Engineering---Product-Development_R268238-1"
         },
         {
           "title": "Associate Engineer, Process Development Engineering",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-17",
+          "posted": "2026-11-16",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Associate-Engineer--Process-Development-Engineering_R267766"
         },
         {
@@ -1873,87 +1872,93 @@
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
         {
+          "title": "Staff Engineer – Wafer Map Domain",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-10",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Staff-Engineer---Wafer-Map-Domain_R-10068409-1"
+        },
+        {
           "title": "OSAT Supply Chain Analyst",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-08",
+          "posted": "2026-12-07",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SCO---OSAT-Factory-Planner_R-10064431"
         },
         {
           "title": "NPI Product Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-02",
+          "posted": "2026-12-01",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/NPI-Product-Engineer_R-10067484-1"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "2026-11-30",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-1_R-10067866"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "2026-11-30",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-1_R-10067869"
         },
         {
           "title": "SEMICONDUTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "2026-11-30",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUTOR-ASSEMBLER-1_R-10068191"
         },
         {
           "title": "Wire Bond Technician",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-28",
+          "posted": "2026-11-27",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Wire-Bond-Technician_R-10067890"
         },
         {
           "title": "Manufacturing Operation Scheduler",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-27",
+          "posted": "2026-11-26",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operation-Scheduler_R-10068099"
         },
         {
           "title": "Operator",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-19",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10067038"
         },
         {
           "title": "Equipment Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-19",
+          "posted": "2026-11-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Equipment-Engineer_R-10067113-1"
         },
         {
           "title": "Process Engineer (Wirebond)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Process-Engineer--Wirebond-_R-10067620-1"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER_R-10063028"
         },
         {
           "title": "Packaging development engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Packaging-development-engineer_R-10067570"
         },
         {
           "title": "Semiconductor Packaging Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Packaging-Engineer_R-10067760-1"
         },
         {
           "title": "2026 Intern - Automotive NPI Test Engineering (R&D)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-14",
+          "posted": "2026-11-13",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Automotive-NPI-Test-Engineering--R-D-_R-10067490"
         },
         {
@@ -2105,15 +2110,9 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
-        },
-        {
-          "title": "Senior FA Engineer",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Senior-FA-Engineer_R-10062463-1"
         }
       ],
-      "total": 50,
+      "total": 51,
       "source": "workday"
     },
     "st": {
@@ -2368,7 +2367,8 @@
         }
       ],
       "total": 39,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
