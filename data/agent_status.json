@@ -1,21 +1,21 @@
 {
-  "last_run": "2026-12-10T02:59:15Z",
+  "last_run": "2026-12-10T22:37:52Z",
   "provider": "rules",
   "new_by_source": {
     "investpenang": 0,
     "malaymail": 0,
     "fmt": 0,
     "businesstoday": 0,
-    "thesun": 2,
+    "thesun": 0,
     "digitalnewsasia": 0,
     "eetasia": 0,
     "mida": 0
   },
-  "articles": 2,
+  "articles": 0,
   "irrelevant": 0,
   "linked": 0,
-  "unlinked": 2,
+  "unlinked": 0,
   "new_proposed": 0,
   "new_inserted": 0,
-  "news": 2
+  "news": 0
 }
