@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T10:54:34Z",
+  "updated": "2026-12-11T11:51:53Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -256,10 +256,250 @@
         "flex.com"
       ],
       "careers_url": "https://flex.com/careers",
-      "jobs": [],
-      "total": 0,
-      "source": null,
-      "stale": true
+      "jobs": [
+        {
+          "title": "Quality Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-11",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Quality-Engineer_WD227914-1"
+        },
+        {
+          "title": "Supply Chain Solution Analyst",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-10",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Supply-Chain-Solution-Analyst_WD236294"
+        },
+        {
+          "title": "Associate Production Supervisor 1",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-10",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Associate-Production-Supervisor-1_WD236298"
+        },
+        {
+          "title": "Analyst IT Operations",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-09",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Analyst-IT-Operations_WD235660"
+        },
+        {
+          "title": "Analyst Network & Telecom",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-09",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Analyst-Network---Telecom_WD235658"
+        },
+        {
+          "title": "Business System Analyst",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-09",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Business-System-Analyst_WD236296"
+        },
+        {
+          "title": "Planner Scheduler",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD233149"
+        },
+        {
+          "title": "Planner Scheduler",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD235545"
+        },
+        {
+          "title": "Test Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Staff-Test-Engineer_WD231395"
+        },
+        {
+          "title": "Test Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-03",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Test-Engineer_WD235549"
+        },
+        {
+          "title": "Test Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-03",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Test-Engineer_WD235548"
+        },
+        {
+          "title": "Equipment Maintenance Engineer",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-02",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Equipment-Maintenance-Engineer_WD235372"
+        },
+        {
+          "title": "Associate Process Engineer",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-02",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Associate-Process-Engineer_WD234680"
+        },
+        {
+          "title": "Warehouse Supervisor",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-25",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Warehouse-Supervisor_WD235139"
+        },
+        {
+          "title": "Test Engineer",
+          "location": "Malaysia, Johor",
+          "posted": "2026-11-25",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Test-Engineer_WD223955"
+        },
+        {
+          "title": "Associate Production Supervisor",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-24",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Production-Supervisor_WD227346"
+        },
+        {
+          "title": "Associate Production Supervisor",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-23",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Associate-Production-Supervisor_WD234430"
+        },
+        {
+          "title": "Supply Chain Analyst",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Supply-Chain-Analyst_WD231162"
+        },
+        {
+          "title": "Process Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Process-Engineer_WD228913"
+        },
+        {
+          "title": "Program Administrator",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Program-Administrator_WD225464"
+        },
+        {
+          "title": "Debug Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Debug-Engineer2_WD225982"
+        },
+        {
+          "title": "Program Administrator",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Program-Administrator_WD228071"
+        },
+        {
+          "title": "Sr Supply Chain Analyst",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Sr-Supply-Chain-Analyst_WD221412"
+        },
+        {
+          "title": "Planner Scheduler",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD227100-1"
+        },
+        {
+          "title": "Program Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Program-Manager_WD230914"
+        },
+        {
+          "title": "Warehouse Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Warehouse-Manager_WD230173"
+        },
+        {
+          "title": "Industrial Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Industrial-Engineer_WD226676"
+        },
+        {
+          "title": "Program Management Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-20",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Program-Management-Manager_WD224349-1"
+        },
+        {
+          "title": "DL Recruiter",
+          "location": "Malaysia, Johor",
+          "posted": "2026-11-19",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/DL-Recruiter_WD234400"
+        },
+        {
+          "title": "Financial Analyst",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-17",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Financial-Analyst_WD233675"
+        },
+        {
+          "title": "Debug Engineer 2",
+          "location": "Malaysia, Johor",
+          "posted": "2026-11-16",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Debug-Engineer-2_WD224734"
+        },
+        {
+          "title": "Senior Test Development Engineering Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-11-13",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Senior-Test-Engineering-Manager_WD233454"
+        },
+        {
+          "title": "Technical Program Manager",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Technical-Program-Manager_WD232482"
+        },
+        {
+          "title": "Delivery Business Systems Analyst Manager",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Delivery-Business-Systems-Analyst-Manager_WD231983-1"
+        },
+        {
+          "title": "Equipment Maintenance Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Equipment-Maintenance-Engineer_WD231764-1"
+        },
+        {
+          "title": "Material Planning Analyst",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Material-Planning-Analyst_WD229963"
+        },
+        {
+          "title": "Security Specialist",
+          "location": "Malaysia, Johor",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Security-Specialist_WD230676"
+        },
+        {
+          "title": "Materials Planning Manager",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Materials-Planning-Manager_WD222905-1"
+        },
+        {
+          "title": "Associate Production Supervisor",
+          "location": "Malaysia, Johor",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Associate-Production-Supervisor_WD230921"
+        },
+        {
+          "title": "Technical Program Management Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Technical-Program-Management-Engineer_WD218927"
+        }
+      ],
+      "total": 54,
+      "source": "workday"
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -745,6 +985,24 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Principal Quality Engineer, Customer Quality Engineering (CQE)",
+          "location": "Shah Alam, Selangor, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166434919"
+        },
+        {
+          "title": "Principal Quality Engineer, Customer Quality Engineering (CQE)",
+          "location": "George Town, Penang, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166432306"
+        },
+        {
+          "title": "Sr Manager, Packaging Assembly Operation",
+          "location": "Ipoh, Perak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166420139"
+        },
+        {
           "title": "Staff/Sr Staff Product Engineer",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-10",
@@ -755,18 +1013,6 @@
           "location": "Shah Alam, Malaysia",
           "posted": "2026-12-10",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166389559"
-        },
-        {
-          "title": "Manufacturing Engineer",
-          "location": "Kulim, Kedah, Malaysia",
-          "posted": "2026-12-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166376599"
-        },
-        {
-          "title": "Sr Mgr, Quality Control",
-          "location": "Malacca, Malacca, Malaysia",
-          "posted": "2026-12-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166367429"
         },
         {
           "title": "Sr Production Support Specialist",
@@ -797,12 +1043,6 @@
           "location": "Telok Panglima Garang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164631111"
-        },
-        {
-          "title": "Sr Mgr, Process Engineering",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164563019"
         },
         {
           "title": "Senior Quality Assurance Engineer",
@@ -979,13 +1219,13 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160117399"
         },
         {
-          "title": "Sr Manager, Packaging Assembly Operation",
-          "location": "Ipoh, Perak, Malaysia",
+          "title": "IQC Supervisor",
+          "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159940259"
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159880294"
         }
       ],
-      "total": 108,
+      "total": 103,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1218,6 +1458,72 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Reliability Integration Engineer, Systems Design Engineering",
+          "location": "Petaling Jaya, Malaysia",
+          "posted": "2026-12-11",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166589929"
+        },
+        {
+          "title": "Drive Integration Engineer, Systems Design Engineering",
+          "location": "Petaling Jaya, Selangor, Malaysia",
+          "posted": "2026-12-11",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166589699"
+        },
+        {
+          "title": "Operator 1, Manufacturing",
+          "location": "Pasir Gudang, Johor, Malaysia",
+          "posted": "2026-12-11",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166579339"
+        },
+        {
+          "title": "Technician 4, Test Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-11",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166574532"
+        },
+        {
+          "title": "Senior Engineer Manufacturing Engineering  (Optics)  - Master’s Degree in Engineering | 0–2 Years of Experience",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166503791"
+        },
+        {
+          "title": "Senior Equipment Engineer",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166504159"
+        },
+        {
+          "title": "Senior Engineer, Manufacturing Engineering (Master’s New Graduate | 0-2 Years Experience)",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166502440"
+        },
+        {
+          "title": "Senior Engineer, Manufacturing Engineering  (Master’s New Graduate | 0-2 Years Experience)",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166500024"
+        },
+        {
+          "title": "Senior Engineer, Manufacturing Engineering (Master’s New Graduate | 0-2 Years Experience)",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166502059"
+        },
+        {
+          "title": "Senior Engineer, Manufacturing Engineering (Master’s New Graduate | 0-2 Years Experience)",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166501590"
+        },
+        {
+          "title": "Senior Engineer, Manufacturing Engineering  - Equipment -(Master’s New Graduate | 0-2 Years Experience)",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-10",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166501039"
+        },
+        {
           "title": "Specialist 3, Employee Relations",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-10",
@@ -1390,72 +1696,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164435048"
-        },
-        {
-          "title": "Technician 2, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164424470"
-        },
-        {
-          "title": "Operation Material Planner",
-          "location": "Pasir Gudang, Johor, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164423119"
-        },
-        {
-          "title": "Staff Engineer, Equipment Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-30",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164225269"
-        },
-        {
-          "title": "Technician 4, Test Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-28",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164123439"
-        },
-        {
-          "title": "Senior Engineer, Manufacturing Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-27",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163955399"
-        },
-        {
-          "title": "Manager, Information Technology",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-27",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163955349"
-        },
-        {
-          "title": "Software Development Engineering (Embedded)",
-          "location": "Petaling Jaya, Selangor, Malaysia",
-          "posted": "2026-11-25",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163624365"
-        },
-        {
-          "title": "Senior Engineer, Manufacturing Engineering  - Equipment -(Master’s New Graduate | 0-2 Years Experience)",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-25",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163608420"
-        },
-        {
-          "title": "Principal Engineer, Engineering",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-24",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163342599"
-        },
-        {
-          "title": "Senior Engineer, Engineering",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163341899"
-        },
-        {
-          "title": "Technician 2, Manufacturing Equipment",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000163195920"
         }
       ],
       "total": 137,
@@ -1862,7 +2102,8 @@
         }
       ],
       "total": 5,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
