@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T11:51:53Z",
+  "updated": "2026-12-12T12:03:26Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1668,12 +1668,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164727599"
         },
         {
-          "title": "Operator 2, Manufacturing",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-02",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164719389"
-        },
-        {
           "title": "Operator 1, Manufacturing",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-02",
@@ -1696,9 +1690,15 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164435048"
+        },
+        {
+          "title": "Technician 2, Process",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-01",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164424470"
         }
       ],
-      "total": 137,
+      "total": 136,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1819,249 +1819,248 @@
       "careers_url": "https://intel.wd1.myworkdayjobs.com/External?locations=1e4a4eb3adf1016620eafb74bf81d9cd&locations=1e4a4eb3adf101740c9ff674bf81d4cd",
       "jobs": [
         {
+          "title": "Package Design Electrical Engineer",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-11",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Package-Design-Electrical-Engineer_JR0289983"
+        },
+        {
+          "title": "Software Development Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-11",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Software-Development-Engineer_JR0289999"
+        },
+        {
+          "title": "Senior Module Development Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-11",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Senior-Module-Development-Engineer_JR0289987"
+        },
+        {
+          "title": "Product Quality and Reliability Senior Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-11",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Product-Quality-and-Reliability-Senior-Manager_JR0289774"
+        },
+        {
+          "title": "Module Equipment Technician (Contract)",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Module-Equipment-Technician--Contract-_JR0289901"
+        },
+        {
+          "title": "APAC Test Quality and Reliability Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/APAC-Test-Quality-and-Reliability-Engineer_JR0289857"
+        },
+        {
+          "title": "Yield Analytics Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Yield-Analytics-Engineer_JR0289821"
+        },
+        {
+          "title": "Process and Equipment Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Process-and-Equipment-Engineer_JR0289902"
+        },
+        {
+          "title": "Yield Analytics Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Yield-Analytics-Engineer_JR0289819-1"
+        },
+        {
+          "title": "Platform Hardware Design Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Platform-Hardware-Design-Engineer_JR0288401"
+        },
+        {
+          "title": "Module Equipment Technician (Contract)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Module-Equipment-Technician--Contract-_JR0289905"
+        },
+        {
+          "title": "Yield Development Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-10",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Yield-Development-Engineer_JR0289864"
+        },
+        {
+          "title": "Remote Operations Center Manufacturing Technician (Contract)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Remote-Operations-Center-Manufacturing-Technician--Contract-_JR0288384"
+        },
+        {
+          "title": "Mechanical Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Mechanical-Engineer_JR0288319"
+        },
+        {
+          "title": "Defect Review Technician",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Defect-Review-Technician_JR0288380"
+        },
+        {
+          "title": "TEG Equipment Engineer (Contract)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-08",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/TEG-Equipment-Engineer--Contract-_JR0289908"
+        },
+        {
+          "title": "Supply Chain Analyst",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-08",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Supply-Chain-Analyst_JR0289852"
+        },
+        {
+          "title": "APCC Shift Operations Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-07",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/APCC-Shift-Operations-Manager_JR0288853"
+        },
+        {
+          "title": "AI Model Optimization Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-07",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/AI-Model-Optimization-Engineer_JR0288106"
+        },
+        {
+          "title": "Mfg Systems Software Development Engineer",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-07",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Mfg-Systems-Software-Development-Engineer_JR0289886"
+        },
+        {
+          "title": "Graduate Talent (SoC Functional Validation)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-07",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--SoC-Functional-Validation-_JR0288989"
+        },
+        {
+          "title": "Stress Lab Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-07",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Stress-Lab-Engineer_JR0289858"
+        },
+        {
+          "title": "Testchip Analog Product Development Engineer- HVM position",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-06",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Testchip-Analog-Product-Development-Engineer--HVM-position_JR0287236-1"
+        },
+        {
+          "title": "Process and Equipment Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-04",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Process-and-Equipment-Engineer_JR0285998"
+        },
+        {
+          "title": "Manufacturing Quality and Reliability Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-04",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Manufacturing-Quality-and-Reliability-Engineer_JR0289860"
+        },
+        {
+          "title": "Module Equipment Technician (Contract)",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-04",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Module-Equipment-Technician--Contract-_JR0283406"
+        },
+        {
+          "title": "Assembly/Test Senior Foundry Commercial Operations Manager",
+          "location": "4 Locations (incl. Malaysia)",
+          "posted": "2026-12-04",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/PRC-Chengdu/Assembly-Test-Senior-Foundry-Commercial-Operations-Manager_JR0289591"
+        },
+        {
+          "title": "FPGA Prototyping Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/FPGA-Prototyping-Engineer_JR0289727"
+        },
+        {
+          "title": "Senior Physical Design Engineer",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Senior-Physical-Design-Engineer_JR0289767-1"
+        },
+        {
+          "title": "Quality and Reliability Engineer (Advance Packaging & Assembly)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Quality-and-Reliability-Engineer--Advance-Packaging---Assembly-_JR0287361"
+        },
+        {
+          "title": "Senior Quality Engineer - Process Control (FMEA)",
+          "location": "3 Locations (incl. Malaysia)",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Vietnam-Ho_Chi_Minh_City/Senior-Quality-Engineer---Process-Control--FMEA-_JR0289586"
+        },
+        {
+          "title": "Senior Quality Engineer - Process Control",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Senior-Quality-Engineer---Process-Control_JR0289588"
+        },
+        {
+          "title": "Senior Quality Engineer- NPI",
+          "location": "3 Locations (incl. Malaysia)",
+          "posted": "2026-12-03",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Senior-Quality-Engineer--NPI_JR0289585-1"
+        },
+        {
           "title": "Package Failure Analysis Engineer",
           "location": "Malaysia, Kulim",
-          "posted": "2026-11-27",
+          "posted": "2026-12-02",
           "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Package-Failure-Analysis-Engineer_JR0289630"
         },
         {
-          "title": "Intel Malaysia Energy Manager",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-11-27",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Intel-Malaysia-Energy-Manager_JR0289592"
-        },
-        {
-          "title": "Calibration Lab Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-27",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Calibration-Lab-Engineer_JR0289623"
-        },
-        {
-          "title": "Estimating Controls Manager (Contract)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-27",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Estimating-Controls-Manager--Contract-_JR0289655"
-        },
-        {
-          "title": "Project Cost Engineer (Contract)",
+          "title": "Process and Equipment Engineer",
           "location": "Malaysia, Kulim",
-          "posted": "2026-11-27",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Project-Cost-Engineer--Contract-_JR0289654"
+          "posted": "2026-12-02",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Process-and-Equipment-Engineer_JR0289082"
         },
         {
-          "title": "Graduate Talent (Software Enabling Engineer)",
+          "title": "Supply Chain Technical Analyst",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Software-Enabling-Engineer-_JR0289610"
-        },
-        {
-          "title": "Facilities Chemical, Gas and Wastewater Systems Engineer",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Facilities-Chemical--Gas-and-Wastewater-Systems-Engineer_JR0289589"
-        },
-        {
-          "title": "Graduate Talent (AI Software Development Engineer)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--AI-Software-Development-Engineer-_JR0289604"
-        },
-        {
-          "title": "Module Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Module-Engineer_JR0289587"
-        },
-        {
-          "title": "Automation Operation Support Center Engineer",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Automation-Operation-Support-Center-Engineer_JR0289465"
-        },
-        {
-          "title": "HR IT Software Application Development Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/HR-IT-Software-Application-Development-Engineer_JR0289562"
-        },
-        {
-          "title": "Foundry APAC Debug and Failure Analysis Technology Development Fault Isolation Intern",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-26",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Foundry-APAC-Debug-and-Failure-Analysis-Technology-Development-Fault-Isolation-Intern_JR0289614"
-        },
-        {
-          "title": "Material Supply Chain Technical Analyst",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-25",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Material-Supply-Chain-Technical-Analyst_JR0289600"
-        },
-        {
-          "title": "Staff SOC DFT Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-25",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Staff-SOC-DFT-Engineer_JR0284938"
-        },
-        {
-          "title": "Facilities Instrumentation and Controls Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-25",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Facilities-Instrumentation-and-Controls-Engineer_JR0286623"
-        },
-        {
-          "title": "CPU Validation Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/CPU-Validation-Engineer_JR0288732"
-        },
-        {
-          "title": "Manufacturing Technical Supervisor",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Manufacturing-Technical-Supervisor_JR0289323"
-        },
-        {
-          "title": "SoC Functional Validation Engineer – Content, Capabilities and Methodologies (CCM)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/SoC-Functional-Validation-Engineer---Content--Capabilities-and-Methodologies--CCM-_JR0289405"
-        },
-        {
-          "title": "SoC Functional Validation Engineer – Content, Capabilities and Methodologies (CCM)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/SoC-Functional-Validation-Engineer---Content--Capabilities-and-Methodologies--CCM-_JR0289402"
-        },
-        {
-          "title": "SOC Functional Validation Engineer - Platform Validation and Automation",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/SOC-Functional-Validation-Engineer---Platform-Validation-and-Automation_JR0289395"
+          "posted": "2026-12-01",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Supply-Chain-Technical-Analyst_JR0287200"
         },
         {
           "title": "Pre-Silicon System Validation Engineer",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-24",
+          "posted": "2026-12-01",
           "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Pre-Silicon-System-Validation-Engineer_JR0289398"
         },
         {
-          "title": "Staff EMIB-T Substrate Yield Engineer",
+          "title": "3DIC Defect Metrology Shift Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-01",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/XMLNAME-3DIC-Defect-Metrology-Shift-Engineer_JR0289568"
+        },
+        {
+          "title": "Site Business Operations Program Manager",
           "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-11-23",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Staff-EMIB-T-Substrate-Yield-Engineer_JR0287734-1"
+          "posted": "2026-11-30",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Site-Business-Operations-Program-Manager_JR0289660"
         },
         {
-          "title": "Facilities Mechanical Engineer",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-23",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Facilities-Mechanical-Engineer_JR0289325"
-        },
-        {
-          "title": "Product Development Engineer",
+          "title": "Graduate Talent (Firmware Development)",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Product-Development-Engineer_JR0289285-1"
-        },
-        {
-          "title": "PCH Functional Validation Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/PCH-Functional-Validation-Engineer_JR0289407"
-        },
-        {
-          "title": "PCH Functional Validation Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/PCH-Functional-Validation-Engineer_JR0289403"
-        },
-        {
-          "title": "PCH Functional Validation Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/PCH-Functional-Validation-Engineer_JR0289399"
-        },
-        {
-          "title": "PCH Functional Validation Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/PCH-Functional-Validation-Engineer_JR0289396"
-        },
-        {
-          "title": "Lab Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Lab-Engineer_JR0289404-1"
-        },
-        {
-          "title": "Yield Analytics Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Yield-Analytics-Engineer_JR0289277"
-        },
-        {
-          "title": "Component Debug Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Component-Debug-Engineer_JR0289384"
-        },
-        {
-          "title": "Industrial Engineer",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Industrial-Engineer_JR0289076-1"
-        },
-        {
-          "title": "Package Failure Analysis Engineer Intern",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Package-Failure-Analysis-Engineer-Intern_JR0289210"
-        },
-        {
-          "title": "Intel MYS Internship Program",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Intel-MYS-Internship-Program_JR0289312"
-        },
-        {
-          "title": "Graduate Talent (ISCP SV SOC Emulation)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--ISCP-SV-SOC-Emulation-_JR0289313"
-        },
-        {
-          "title": "IP Design Verification Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/IP-Design-Verification-Engineer_JR0289316"
-        },
-        {
-          "title": "E-core Senior CPU Physical Design Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/E-core-Senior-CPU-Physical-Design-Engineer_JR0287907"
-        },
-        {
-          "title": "E-core CPU Full Chip Physical Design Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/E-core-CPU-Full-Chip-Physical-Design-Engineer_JR0288281"
-        },
-        {
-          "title": "E-core CPU Physical Design Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/E-core-CPU-Physical-Design-Engineer_JR0287906"
-        },
-        {
-          "title": "E-core CPU Design Manager",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/E-core-CPU-Design-Manager_JR0287913"
+          "posted": "2026-11-30",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Firmware-Development-_JR0288970"
         }
       ],
-      "total": 155,
-      "source": "workday",
-      "stale": true
+      "total": 149,
+      "source": "workday"
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2102,8 +2101,7 @@
         }
       ],
       "total": 5,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2221,24 +2219,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Accountant-Intern_R-10064499"
         },
         {
-          "title": "Mold PM Technician",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Mold-PM-Technician_R-10067039"
-        },
-        {
-          "title": "Semiconductor Assembler for TBE Manufacturing",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Assembler-for-TBE-Manufacturing_R-10067100"
-        },
-        {
-          "title": "SEMICONDUCTOR ASSEMBLER 1",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-1_R-10067008"
-        },
-        {
           "title": "IT Internal Audit",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
@@ -2351,9 +2331,27 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
+        },
+        {
+          "title": "Senior FA Engineer",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Senior-FA-Engineer_R-10062463-1"
+        },
+        {
+          "title": "Operator",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10063076"
+        },
+        {
+          "title": "Corporate Forecasting Manager – Oracle EPM",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Corporate-Forecasting-Manager---Oracle-EPM_R-10061347-1"
         }
       ],
-      "total": 51,
+      "total": 48,
       "source": "workday"
     },
     "st": {
