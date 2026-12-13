@@ -1318,5 +1318,17 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/13/powerwell-switching-into-higher-gear/?utm_source=rss&utm_medium=rss&utm_campaign=powerwell-switching-into-higher-gear",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/13/moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant/?utm_source=rss&utm_medium=rss&utm_campaign=moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant",
+    "created_at": "2026-12-13T21:30:04Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "13 December 2026",
+    "title": "MOH Confirms Single Case Of Covid 19 Sub Variant, Says Virus Not Dominant",
+    "summary": "The Ministry of Health (MOH) has confirmed only one case of the COVID-19 subvariant PJ.2.1, also known as Perijove, in Malaysia, with the strain currently not considered dominant in the country.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/13/moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant/?utm_source=rss&utm_medium=rss&utm_campaign=moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant",
+    "entity_linked": "Dominant Opto Technologies Melaka",
+    "facility_slug": "dominant-opto-melaka"
   }
 ]
