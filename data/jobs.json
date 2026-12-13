@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T12:03:26Z",
+  "updated": "2026-12-13T09:50:58Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -499,7 +499,8 @@
         }
       ],
       "total": 54,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -572,6 +573,222 @@
       "careers_url": "https://careers.jabil.com/",
       "jobs": [
         {
+          "title": "Sr Program Manager",
+          "location": "Penang",
+          "posted": "2026-12-11",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Program-Manager_J2474588"
+        },
+        {
+          "title": "Software Engineer I",
+          "location": "MYS - Penang - EMS - Plant 1",
+          "posted": "2026-12-11",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/MYS---Penang---EMS---Plant-1/Software-Engineer-I_J2474892-1"
+        },
+        {
+          "title": "Sr. IT Architect - Internal MES Products",
+          "location": "Penang",
+          "posted": "2026-12-10",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-IT-Architect---Internal-MES-Products_J2466796"
+        },
+        {
+          "title": "ME Engineer I",
+          "location": "Penang",
+          "posted": "2026-12-09",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Engineer-I_J2473901"
+        },
+        {
+          "title": "Intern (L&D)",
+          "location": "Penang",
+          "posted": "2026-12-09",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Intern--L-D-_J2474393"
+        },
+        {
+          "title": "Purchasing Intern",
+          "location": "Penang",
+          "posted": "2026-12-09",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Purchasing-Intern_J2474225"
+        },
+        {
+          "title": "QA Intern",
+          "location": "Penang",
+          "posted": "2026-12-09",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/QA-Intern_J2468995"
+        },
+        {
+          "title": "Ops PMO Manager",
+          "location": "Penang",
+          "posted": "2026-12-08",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Ops-PMO-Manager_J2474849"
+        },
+        {
+          "title": "SAP FICO - Enterprise Solution Specialist III",
+          "location": "Penang",
+          "posted": "2026-12-08",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/SAP-FICO---Enterprise-Solution-Specialist-III_J2474257"
+        },
+        {
+          "title": "Purchasing Section Manager",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Purchasing-Section-Manager_J2474528"
+        },
+        {
+          "title": "Purchasing Assistant Manager",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Purchasing-Assistant-Manager_J2462203"
+        },
+        {
+          "title": "Buyer II",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Buyer-II_J2470725"
+        },
+        {
+          "title": "Buyer Sr",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Buyer-Sr_J2470666"
+        },
+        {
+          "title": "Supply Chain Project Manager III",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Supply-Chain-Project-Manager-III_J2474038"
+        },
+        {
+          "title": "Buyer II",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Buyer-II_J2466828"
+        },
+        {
+          "title": "Buyer II",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Buyer-II_J2474064"
+        },
+        {
+          "title": "Sr Buyer",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Buyer_J2474062"
+        },
+        {
+          "title": "Purchasing Supervisor",
+          "location": "Penang",
+          "posted": "2026-12-04",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Purchasing-Supervisor_J2468868"
+        },
+        {
+          "title": "Software Test Engineer II",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Software-Test-Engineer-II_J2457651"
+        },
+        {
+          "title": "Senior Lean Coach",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Senior-Lean-Coach_J2466929"
+        },
+        {
+          "title": "Automation Design Engineer II",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Automation-Design-Engineer-II_J2457269"
+        },
+        {
+          "title": "ME Technician",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Technician_J2474360"
+        },
+        {
+          "title": "Sr IT Manager",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-IT-Manager_J2473408"
+        },
+        {
+          "title": "Inventory Analyst I",
+          "location": "Penang",
+          "posted": "2026-12-03",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Inventory-Analyst-I_J2461795"
+        },
+        {
+          "title": "Recruitment Officer II-IL",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Recruitment-Officer-II-IL_J2464394"
+        },
+        {
+          "title": "Sr. Recruiter",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Recruiter_J2464398"
+        },
+        {
+          "title": "Security Group Leader",
+          "location": "Sungai Petani",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Sungai-Petani/Security-Group-Leader_J2473702"
+        },
+        {
+          "title": "Business Unit Program Manager",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Business-Unit-Program-Manager_J2473154"
+        },
+        {
+          "title": "Business Unit Program Manager",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Business-Unit-Program-Manager_J2428129"
+        },
+        {
+          "title": "Supply Chain Program Manager I",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Supply-Chain-Program-Manager-I_J2473405"
+        },
+        {
+          "title": "Supply Chain Planning Manager",
+          "location": "Penang",
+          "posted": "2026-12-02",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Supply-Chain-Planning-Manager_J2473635"
+        },
+        {
+          "title": "Material Quotation Specialist",
+          "location": "Penang",
+          "posted": "2026-12-01",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Material-Quotation-Specialist_J2473726-1"
+        },
+        {
+          "title": "Sr. Technical Sourcing Engineer",
+          "location": "Penang",
+          "posted": "2026-12-01",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Technical-Sourcing-Engineer_J2473415-1"
+        },
+        {
+          "title": "EIT Planner",
+          "location": "Penang",
+          "posted": "2026-12-01",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/EIT-Planner_J2473599"
+        },
+        {
+          "title": "EIT Buyer",
+          "location": "Penang",
+          "posted": "2026-12-01",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/EIT-Buyer_J2472887"
+        },
+        {
+          "title": "Sr Software Developer",
+          "location": "Penang",
+          "posted": "2026-11-30",
+          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Software-Developer_J2466053"
+        },
+        {
           "title": "HR Officer II",
           "location": "Penang",
           "posted": "2026-11-26",
@@ -594,227 +811,10 @@
           "location": "Penang",
           "posted": "2026-11-25",
           "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Lean-Coach_J2465689"
-        },
-        {
-          "title": "Recruitment Officer I",
-          "location": "Penang",
-          "posted": "2026-11-25",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Recruitment-Officer-I_J2473386"
-        },
-        {
-          "title": "Recruitment Officer I",
-          "location": "Penang",
-          "posted": "2026-11-25",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Recruitment-Officer-I_J2473387"
-        },
-        {
-          "title": "Supply Chain Analyst Intern (Responsible Sourcing)",
-          "location": "Penang",
-          "posted": "2026-11-25",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Supply-Chain-Analyst-Intern--Responsible-Sourcing-_J2473532"
-        },
-        {
-          "title": "IT Intern - Computer Science/Software",
-          "location": "Penang",
-          "posted": "2026-11-24",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/IT-Intern---Computer-Science-Software_J2473400"
-        },
-        {
-          "title": "Employee Engagement Manager",
-          "location": "Penang",
-          "posted": "2026-11-23",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Employee-Engagement-Manager_J2473184"
-        },
-        {
-          "title": "ME Technician III",
-          "location": "Penang",
-          "posted": "2026-11-23",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Technician-III_J2470494"
-        },
-        {
-          "title": "BD Project Administrator",
-          "location": "Penang",
-          "posted": "2026-11-18",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/BD-Project-Administrator_J2472111"
-        },
-        {
-          "title": "Software Development Project Manager II",
-          "location": "Penang",
-          "posted": "2026-11-18",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Software-Development-Project-Manager-II_J2466055"
-        },
-        {
-          "title": "Planner II",
-          "location": "Penang",
-          "posted": "2026-11-18",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Planner-II_J2472468"
-        },
-        {
-          "title": "Financial Account II",
-          "location": "Penang",
-          "posted": "2026-11-12",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Financial-Account-II_J2471929"
-        },
-        {
-          "title": "Senior Test Development Engineer",
-          "location": "Penang",
-          "posted": "2026-11-11",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Senior-Test-Development-Engineer_J2470965"
-        },
-        {
-          "title": "Sr. Strategic Buyer",
-          "location": "Penang",
-          "posted": "2026-11-11",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Strategic-Buyer_J2469606"
-        },
-        {
-          "title": "Assistant Purchasing Manager",
-          "location": "Penang",
-          "posted": "2026-11-10",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Assistant-Purchasing-Manager_J2471762-1"
-        },
-        {
-          "title": "ME Engineer Sr",
-          "location": "Penang",
-          "posted": "2026-11-10",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Engineer-Sr_J2471279"
-        },
-        {
-          "title": "ME Engineer II",
-          "location": "Penang",
-          "posted": "2026-11-10",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Engineer-II_J2471282"
-        },
-        {
-          "title": "Procurement Intern (Supply Chain/ Business)",
-          "location": "Penang",
-          "posted": "2026-11-05",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Procurement-Intern--Supply-Chain--Business-_J2471287"
-        },
-        {
-          "title": "Sr Supplier Quality Engineer",
-          "location": "Penang",
-          "posted": "2026-11-05",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Supplier-Quality-Engineer_J2461108"
-        },
-        {
-          "title": "PCBA Test Equipment Electrical Development Engineer",
-          "location": "Penang",
-          "posted": "2026-11-04",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/PCBA-Test-Equipment-Electrical-Development-Engineer_J2469920"
-        },
-        {
-          "title": "Technical Sourcing Manager",
-          "location": "Penang",
-          "posted": "2026-11-04",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Technical-Sourcing-Manager_J2467661"
-        },
-        {
-          "title": "ME Engineer II",
-          "location": "Penang",
-          "posted": "2026-11-03",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Engineer-II_J2459794"
-        },
-        {
-          "title": "Sr. Supply Chain Development Manager",
-          "location": "Penang",
-          "posted": "2026-11-03",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Supply-Chain-Development-Manager_J2469133"
-        },
-        {
-          "title": "Senior Compliance Specialist",
-          "location": "Penang",
-          "posted": "2026-11-03",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Senior-Compliance-Specialist_J2469914"
-        },
-        {
-          "title": "Sr. Mechanical Design Engineer (PCBA Test Equipment & Automation)",
-          "location": "Penang",
-          "posted": "2026-11-03",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Sr-Mechanical-Design-Engineer--PCBA-Test-Equipment---Automation-_J2470204"
-        },
-        {
-          "title": "Business Unit Program manager",
-          "location": "Penang",
-          "posted": "2026-11-02",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Business-Unit-Program-manager_J2470661"
-        },
-        {
-          "title": "Financial Analyst II",
-          "location": "Penang",
-          "posted": "2026-11-02",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Financial-Analyst-II_J2460321"
-        },
-        {
-          "title": "ME Engineer III",
-          "location": "Penang",
-          "posted": "2026-11-02",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/ME-Engineer-III_J2470383"
-        },
-        {
-          "title": "Qualitiy Engineer III",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Qualitiy-Engineer-III_J2466811"
-        },
-        {
-          "title": "Employee Relations Officer I",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Employee-Relations-Officer-I_J2468626"
-        },
-        {
-          "title": "Intern - Accounts Receivable (AR) | Finance",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Intern---Accounts-Receivable--AR----Finance_J2469935"
-        },
-        {
-          "title": "Intern - Fixed Asset (FA) | Finance",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Intern---Fixed-Asset--FA----Finance_J2469934"
-        },
-        {
-          "title": "Intern - Intercompany (IC) | Finance",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Intern---Intercompany--IC----Finance_J2469931"
-        },
-        {
-          "title": "Business Development Analyst",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Business-Development-Analyst_J2468394"
-        },
-        {
-          "title": "BD Project Administrator",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/BD-Project-Administrator_J2469525"
-        },
-        {
-          "title": "Sr Accountant",
-          "location": "Sungai Petani",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Sungai-Petani/Sr-Accountant_J2452802"
-        },
-        {
-          "title": "Automation Design Engineer Sr",
-          "location": "Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Penang/Automation-Design-Engineer-Sr_J2457282"
-        },
-        {
-          "title": "ME Technician III",
-          "location": "Sungai Petani",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://jabil.wd5.myworkdayjobs.com/Jabil_Careers/job/Sungai-Petani/ME-Technician-III_J2456067"
         }
       ],
-      "total": 164,
-      "source": "workday",
-      "stale": true
+      "total": 184,
+      "source": "workday"
     },
     "jhtsemiconductor": {
       "name": "JHT Semiconductor",
@@ -1387,12 +1387,6 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020425"
         },
         {
-          "title": "2027 Intake Intern (Procurement/Logistics) (4-6 Months Duration) (Melaka)",
-          "location": "Melaka, Malaysia",
-          "posted": "2026-11-20",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25011801"
-        },
-        {
           "title": "Tax Accountant (Senior) (KL/Melaka)",
           "location": "Melaka, Malaysia",
           "posted": "2026-11-13",
@@ -1411,7 +1405,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 8,
+      "total": 7,
       "source": "oracle"
     },
     "utacgroup": {
@@ -2060,7 +2054,8 @@
         }
       ],
       "total": 149,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2373,61 +2368,61 @@
         {
           "title": "Accountant (Fixed Assets)",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-12-08",
+          "posted": "2026-12-07",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Accountant--Fixed-Assets-_R03527"
         },
         {
           "title": "FPGA Silicon Design Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-12-08",
+          "posted": "2026-12-07",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Silicon-Design-Engineer_R03441"
         },
         {
           "title": "FPGA Board Applications Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-27",
+          "posted": "2026-11-26",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Board-Applications-Engineer_R03120-1"
         },
         {
           "title": "Product Development Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Development-Engineer_R03359"
         },
         {
           "title": "Tax Analyst",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Tax-Analyst_R03363"
         },
         {
           "title": "Accountant (Payroll Accounting)",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Accountant--Payroll-Accounting-_R03475"
         },
         {
           "title": "Commodity Manager",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-18",
+          "posted": "2026-11-17",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Commodity-Manager_R03400"
         },
         {
           "title": "Custom Physical Design Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-17",
+          "posted": "2026-11-16",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Custom-Physical-Design-Engineer_R03459"
         },
         {
           "title": "FPGA Development Tools Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-12",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Development-Tools-Engineer_R03284"
         },
         {
           "title": "Embedded Applications Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-11",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Embedded-Applications-Engineer_R03439"
         },
         {
@@ -2606,8 +2601,7 @@
         }
       ],
       "total": 39,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
