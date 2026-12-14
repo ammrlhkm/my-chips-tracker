@@ -1330,5 +1330,41 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/13/moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant/?utm_source=rss&utm_medium=rss&utm_campaign=moh-confirms-single-case-of-covid-19-sub-variant-says-virus-not-dominant",
     "entity_linked": "Dominant Opto Technologies Melaka",
     "facility_slug": "dominant-opto-melaka"
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/14/magma-to-dispose-impiana-hotel-ipoh-to-ytl-for-rm42-million-expects-rm6-million-loss/?utm_source=rss&utm_medium=rss&utm_campaign=magma-to-dispose-impiana-hotel-ipoh-to-ytl-for-rm42-million-expects-rm6-million-loss",
+    "created_at": "2026-12-14T13:59:34Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "14 December 2026",
+    "title": "Magma To Dispose Impiana Hotel Ipoh To YTL For RM42 Million, Expects RM6 Million Loss",
+    "summary": "Magma Group Bhd has proposed to dispose of Impiana Hotel Ipoh to a subsidiary of YTL Corporation Bhd for RM42 million in cash, as part of its strategy to streamline its property portfolio, reduce borrowings and strengthen its working capital position.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/14/magma-to-dispose-impiana-hotel-ipoh-to-ytl-for-rm42-million-expects-rm6-million-loss/?utm_source=rss&utm_medium=rss&utm_campaign=magma-to-dispose-impiana-hotel-ipoh-to-ytl-for-rm42-million-expects-rm6-million-loss",
+    "entity_linked": "YTL Green Data Center Park (Kulai)",
+    "facility_slug": "ytl-green-data-center-park-kulai"
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/14/mpi-rises-56-sen-to-lead-bursa-gainers-press-metal-falls-27-sen/?utm_source=rss&utm_medium=rss&utm_campaign=mpi-rises-56-sen-to-lead-bursa-gainers-press-metal-falls-27-sen",
+    "created_at": "2026-12-14T13:59:34Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "14 December 2026",
+    "title": "MPI Rises 56 Sen To Lead Bursa Gainers, Press Metal Falls 27 Sen",
+    "summary": "Malaysian Pacific Industries Bhd (MPI) led the gainers on Bursa Malaysia, rising 56 sen to RM34.64, while Press Metal Aluminium Holdings Bhd topped the losers with a 27 sen decline to RM6.06.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/14/mpi-rises-56-sen-to-lead-bursa-gainers-press-metal-falls-27-sen/?utm_source=rss&utm_medium=rss&utm_campaign=mpi-rises-56-sen-to-lead-bursa-gainers-press-metal-falls-27-sen",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.digitalnewsasia.com/business/digital-realty-advances-development-kul12-extending-global-connectivity-malaysia",
+    "created_at": "2026-12-14T13:59:34Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "14 December 2026",
+    "title": "Digital Realty advances development of KUL12, extending global connectivity in Malaysia",
+    "summary": "Planned 14MW facility will be the third site in the company's interconnected Cyberjaya campus Expansion will bring the campus to a planned combined capacity of 32MW, with completion expected in 2H 2028 Digital Realty has announced the start of site development for KUL12, a planned 14MW data centre in Cyberjaya, while…",
+    "source_name": "Digital News Asia",
+    "source_url": "https://www.digitalnewsasia.com/business/digital-realty-advances-development-kul12-extending-global-connectivity-malaysia",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
