@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T09:50:58Z",
+  "updated": "2026-12-14T10:18:40Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -814,7 +814,8 @@
         }
       ],
       "total": 184,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "jhtsemiconductor": {
       "name": "JHT Semiconductor",
@@ -985,16 +986,46 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
-          "title": "Principal Quality Engineer, Customer Quality Engineering (CQE)",
-          "location": "Shah Alam, Selangor, Malaysia",
-          "posted": "2026-12-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166434919"
+          "title": "Manufacturing Specialist",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166893241"
         },
         {
-          "title": "Principal Quality Engineer, Customer Quality Engineering (CQE)",
+          "title": "Manufacturing Specialist",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166894359"
+        },
+        {
+          "title": "Senior Staff/Principal Data Analytics Engineer",
+          "location": "Ipoh, Perak, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166876909"
+        },
+        {
+          "title": "Senior Staff/Principal Data Analytics Engineer",
+          "location": "Shah Alam, Selangor, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166875715"
+        },
+        {
+          "title": "Senior Staff/Principal Data Analytics Engineer",
           "location": "George Town, Penang, Malaysia",
-          "posted": "2026-12-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166432306"
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166875479"
+        },
+        {
+          "title": "Maintenance Engineer (Plating)",
+          "location": "Telok Panglima Garang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166869949"
+        },
+        {
+          "title": "Principal Quality Assurance Engineer",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000166866929"
         },
         {
           "title": "Sr Manager, Packaging Assembly Operation",
@@ -1193,39 +1224,9 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-12",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161218409"
-        },
-        {
-          "title": "Automation Engineer",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-11",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161020869"
-        },
-        {
-          "title": "Graduate Silicon Power MOSFET Application Engineer",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160810679"
-        },
-        {
-          "title": "Senior Reliability Technician",
-          "location": "Kulim, Kedah, Malaysia",
-          "posted": "2026-11-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160783448"
-        },
-        {
-          "title": "Sr Test Engineer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-06",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160117399"
-        },
-        {
-          "title": "IQC Supervisor",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-05",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000159880294"
         }
       ],
-      "total": 103,
+      "total": 108,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1343,8 +1344,7 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -1452,6 +1452,54 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Technician 4, Engineering Global Operations",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166906779"
+        },
+        {
+          "title": "Principal Engineer, Manufacturing Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166885459"
+        },
+        {
+          "title": "Senior Engineer, Supplier Quality Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166878319"
+        },
+        {
+          "title": "Engineer, Manufacturing Engineering",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166877799"
+        },
+        {
+          "title": "Supervisor, Manufacturing",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166877589"
+        },
+        {
+          "title": "Engineer, Supplier Quality Engineering",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166876019"
+        },
+        {
+          "title": "Technician 4, Process",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166870059"
+        },
+        {
+          "title": "Engineer, Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166865479"
+        },
+        {
           "title": "Reliability Integration Engineer, Systems Design Engineering",
           "location": "Petaling Jaya, Malaysia",
           "posted": "2026-12-11",
@@ -1468,12 +1516,6 @@
           "location": "Pasir Gudang, Johor, Malaysia",
           "posted": "2026-12-11",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166579339"
-        },
-        {
-          "title": "Technician 4, Test Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-11",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166574532"
         },
         {
           "title": "Senior Engineer Manufacturing Engineering  (Optics)  - Master’s Degree in Engineering | 0–2 Years of Experience",
@@ -1648,51 +1690,9 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-03",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164918099"
-        },
-        {
-          "title": "Analyst 4, Import/Export",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164917409"
-        },
-        {
-          "title": "Manager 2, Project Management (Office & Admin Support)",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-02",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164727599"
-        },
-        {
-          "title": "Operator 1, Manufacturing",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-02",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164717829"
-        },
-        {
-          "title": "Electrical Engineer 3, Facilities",
-          "location": "Pasir Gudang, Johor, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164512784"
-        },
-        {
-          "title": "Operator 1, Manufacturing",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164504250"
-        },
-        {
-          "title": "Senior Technologist, Engineering",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164435048"
-        },
-        {
-          "title": "Technician 2, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164424470"
         }
       ],
-      "total": 136,
+      "total": 141,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2096,7 +2096,8 @@
         }
       ],
       "total": 5,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2105,6 +2106,12 @@
       ],
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
+        {
+          "title": "Equipment Engineer",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-14",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Equipment-Engineer_R-10067769-1"
+        },
         {
           "title": "Staff Engineer – Wafer Map Domain",
           "location": "Kuala Lumpur",
@@ -2192,7 +2199,7 @@
         {
           "title": "2026 Intern - Automotive NPI Test Engineering (R&D)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-13",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Automotive-NPI-Test-Engineering--R-D-_R-10067490"
         },
         {
@@ -2338,15 +2345,9 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10063076"
-        },
-        {
-          "title": "Corporate Forecasting Manager – Oracle EPM",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Corporate-Forecasting-Manager---Oracle-EPM_R-10061347-1"
         }
       ],
-      "total": 48,
+      "total": 49,
       "source": "workday"
     },
     "st": {
@@ -2601,7 +2602,8 @@
         }
       ],
       "total": 39,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
