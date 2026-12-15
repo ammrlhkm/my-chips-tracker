@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T10:18:40Z",
+  "updated": "2026-12-15T16:18:44Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -258,6 +258,36 @@
       "careers_url": "https://flex.com/careers",
       "jobs": [
         {
+          "title": "Purchasing Manager Direct",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-15",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Purchasing-Manager-Direct_WD229877"
+        },
+        {
+          "title": "Buyer Direct",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-15",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Buyer-Direct_WD236676"
+        },
+        {
+          "title": "Industrial Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-15",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Industrial-Engineer_WD236788"
+        },
+        {
+          "title": "Planner Scheduler",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-15",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD235545"
+        },
+        {
+          "title": "Supply Chain Analyst",
+          "location": "Malaysia, Johor",
+          "posted": "2026-12-14",
+          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Supply-Chain-Analyst_WD235404-1"
+        },
+        {
           "title": "Quality Engineer",
           "location": "Malaysia, Penang",
           "posted": "2026-12-11",
@@ -298,12 +328,6 @@
           "location": "Malaysia, Penang",
           "posted": "2026-12-08",
           "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD233149"
-        },
-        {
-          "title": "Planner Scheduler",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-08",
-          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Planner-Scheduler_WD235545"
         },
         {
           "title": "Test Engineer",
@@ -420,12 +444,6 @@
           "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Industrial-Engineer_WD226676"
         },
         {
-          "title": "Program Management Manager",
-          "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
-          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Program-Management-Manager_WD224349-1"
-        },
-        {
           "title": "DL Recruiter",
           "location": "Malaysia, Johor",
           "posted": "2026-11-19",
@@ -446,7 +464,7 @@
         {
           "title": "Senior Test Development Engineering Manager",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-13",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Senior-Test-Engineering-Manager_WD233454"
         },
         {
@@ -478,29 +496,10 @@
           "location": "Malaysia, Johor",
           "posted": "Posted 30+ Days Ago",
           "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Security-Specialist_WD230676"
-        },
-        {
-          "title": "Materials Planning Manager",
-          "location": "Malaysia, Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Materials-Planning-Manager_WD222905-1"
-        },
-        {
-          "title": "Associate Production Supervisor",
-          "location": "Malaysia, Johor",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Johor/Associate-Production-Supervisor_WD230921"
-        },
-        {
-          "title": "Technical Program Management Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://flextronics.wd1.myworkdayjobs.com/Careers/job/Malaysia-Penang/Technical-Program-Management-Engineer_WD218927"
         }
       ],
-      "total": 54,
-      "source": "workday",
-      "stale": true
+      "total": 57,
+      "source": "workday"
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -986,6 +985,12 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Facilities & Environmental Engineering Technician",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-14",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000167048259"
+        },
+        {
           "title": "Manufacturing Specialist",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-14",
@@ -1218,15 +1223,9 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-16",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
-        },
-        {
-          "title": "Equipment Technician",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-12",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161218409"
         }
       ],
-      "total": 108,
+      "total": 106,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1363,6 +1362,18 @@
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
         {
+          "title": "2027 Intake Intern (Logistics & Supply Chain) (5-6 Months)  (KL/Melaka)",
+          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
+          "posted": "2026-12-15",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25012045"
+        },
+        {
+          "title": "2027 Procurement Intern (4-6 Months Duration) (KL / Melaka)",
+          "location": "Melaka, Malaysia",
+          "posted": "2026-12-15",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25011801"
+        },
+        {
           "title": "Employee Communications Specialist",
           "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
           "posted": "2026-12-10",
@@ -1405,7 +1416,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 7,
+      "total": 9,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1468,12 +1479,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-14",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166878319"
-        },
-        {
-          "title": "Engineer, Manufacturing Engineering",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-12-14",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166877799"
         },
         {
           "title": "Supervisor, Manufacturing",
@@ -1690,9 +1695,15 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-03",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164918099"
+        },
+        {
+          "title": "Analyst 4, Import/Export",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-03",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164917409"
         }
       ],
-      "total": 141,
+      "total": 139,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2367,6 +2378,18 @@
       "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
       "jobs": [
         {
+          "title": "Senior / Staff Hardware Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-12-15",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior---Staff-Hardware-Development-Engineer_R03543"
+        },
+        {
+          "title": "SOC Timing Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-12-15",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/SOC-Timing-Engineer_R03568"
+        },
+        {
           "title": "Accountant (Fixed Assets)",
           "location": "Penang 15, Penang, Malaysia",
           "posted": "2026-12-07",
@@ -2559,12 +2582,6 @@
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Hardware-Board-Design-Engineer_R03084"
         },
         {
-          "title": "Human Resources Global Services Specialist",
-          "location": "Penang 15, Penang, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Human-Resources-Global-Services-Specialist_R03059"
-        },
-        {
           "title": "FPGA Post Silicon Validation Engineer - HPS USB",
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
@@ -2601,9 +2618,8 @@
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Principal-NoC-IP-Micro-Architect_R02673"
         }
       ],
-      "total": 39,
-      "source": "workday",
-      "stale": true
+      "total": 40,
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
