@@ -1366,5 +1366,29 @@
     "source_url": "https://www.digitalnewsasia.com/business/digital-realty-advances-development-kul12-extending-global-connectivity-malaysia",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/15/magma-to-sell-impiana-hotel-ipoh-to-ytl-unit-for-rm42m/247275",
+    "created_at": "2026-12-15T13:54:00Z",
+    "nss_target": "FISCAL_INCENTIVE_RM25B",
+    "date": "15 December 2026",
+    "title": "Magma to sell Impiana Hotel Ipoh to YTL unit for RM42m",
+    "summary": "KUALA LUMPUR, Dec 15 — Magma Group Bhd, through its wholly owned subsidiary, Impiana Ipoh Sdn Bhd, is disposing of Impia...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/15/magma-to-sell-impiana-hotel-ipoh-to-ytl-unit-for-rm42m/247275",
+    "entity_linked": "YTL Green Data Center Park (Kulai)",
+    "facility_slug": "ytl-green-data-center-park-kulai"
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/15/bursa-malaysia-opens-higher-on-bargain-hunting-despite-ai-chip-export-worries/247228",
+    "created_at": "2026-12-15T13:54:00Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "15 December 2026",
+    "title": "Bursa Malaysia opens higher on bargain hunting despite AI, chip export worries",
+    "summary": "KUALA LUMPUR, Dec 15 — Bursa Malaysia’s key index opened higher today as selective bargain hunting emerged following a d...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/15/bursa-malaysia-opens-higher-on-bargain-hunting-despite-ai-chip-export-worries/247228",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
