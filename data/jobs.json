@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T16:18:44Z",
+  "updated": "2026-12-16T10:01:46Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -499,7 +499,8 @@
         }
       ],
       "total": 57,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -1225,7 +1226,7 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
         }
       ],
-      "total": 106,
+      "total": 105,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1343,7 +1344,8 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -1361,6 +1363,12 @@
       ],
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
+        {
+          "title": "Career Accelerator Program - Purchasing Specialist (Fresh Grad/ 1 year working) - Construction Procurement",
+          "location": "Melaka, Malaysia",
+          "posted": "2026-12-16",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020895"
+        },
         {
           "title": "2027 Intake Intern (Logistics & Supply Chain) (5-6 Months)  (KL/Melaka)",
           "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
@@ -1416,7 +1424,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 9,
+      "total": 10,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1462,6 +1470,12 @@
       ],
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
+        {
+          "title": "Intern, Firmware Engineering",
+          "location": "Petaling Jaya, Selangor, Malaysia",
+          "posted": "2026-12-16",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167364669"
+        },
         {
           "title": "Technician 4, Engineering Global Operations",
           "location": "Bayan Lepas, Penang, Malaysia",
@@ -1695,15 +1709,9 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-03",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164918099"
-        },
-        {
-          "title": "Analyst 4, Import/Export",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164917409"
         }
       ],
-      "total": 139,
+      "total": 136,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2107,8 +2115,7 @@
         }
       ],
       "total": 5,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2619,7 +2626,8 @@
         }
       ],
       "total": 40,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
@@ -2629,15 +2637,123 @@
       "careers_url": "https://nexperia.wd3.myworkdayjobs.com/careers?locationCountry=972dc4ba8d454bc0b893ff84b1529077",
       "jobs": [
         {
+          "title": "Engineer II",
+          "location": "Seremban",
+          "posted": "2026-12-15",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-II_R-20016265"
+        },
+        {
+          "title": "Engineer II",
+          "location": "Seremban",
+          "posted": "2026-12-15",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-II_R-20016264"
+        },
+        {
+          "title": "Supplier Quality Manager",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-15",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Malaysia---Home-based/Supplier-Quality-Manager_R-20016331"
+        },
+        {
+          "title": "Admin Executive",
+          "location": "Shah Alam",
+          "posted": "2026-12-15",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Shah-Alam/Admin-Executive_R-20016329-1"
+        },
+        {
+          "title": "Principal Engineer (Front End Process)",
+          "location": "Seremban",
+          "posted": "2026-12-14",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Principal-Engineer--Front-End-Process-_R-20015811"
+        },
+        {
+          "title": "Manufacturing Executive",
+          "location": "Seremban",
+          "posted": "2026-12-12",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016259"
+        },
+        {
+          "title": "Manufacturing Executive",
+          "location": "Seremban",
+          "posted": "2026-12-12",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016258"
+        },
+        {
+          "title": "Manufacturing Executive",
+          "location": "Seremban",
+          "posted": "2026-12-11",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016250"
+        },
+        {
+          "title": "Manufacturing Executive",
+          "location": "Seremban",
+          "posted": "2026-12-11",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016249"
+        },
+        {
+          "title": "FE Equipment Engineer",
+          "location": "Seremban",
+          "posted": "2026-12-09",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/FE-Equipment-Engineer_R-20015876"
+        },
+        {
+          "title": "Senior Program Manager",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-08",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Program-Manager_R-20016292"
+        },
+        {
+          "title": "Engineer II",
+          "location": "Seremban",
+          "posted": "2026-12-08",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-II_R-20016256"
+        },
+        {
+          "title": "Manufacturing Executive - Assembly",
+          "location": "Seremban",
+          "posted": "2026-12-08",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive---Assembly_R-20016257"
+        },
+        {
+          "title": "HR Administrator APAC",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-08",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/HR-Administrator-APAC_R-20014721"
+        },
+        {
+          "title": "Process Engineer (STS Front-End AOI)",
+          "location": "Seremban",
+          "posted": "2026-12-08",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Process-Engineer--STS-Front-End-AOI-_R-20016251"
+        },
+        {
+          "title": "Failure Analysis Engineer",
+          "location": "Seremban",
+          "posted": "2026-12-07",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Failure-Analysis-Engineer_R-20016253"
+        },
+        {
+          "title": "Senior Wire Bond Process Engineer",
+          "location": "Seremban",
+          "posted": "2026-12-07",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Wire-Bond-Process-Engineer_R-20016255"
+        },
+        {
+          "title": "Global Sourcing Manager – BE Subcontracting",
+          "location": "2 Locations (incl. Malaysia)",
+          "posted": "2026-12-04",
+          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Global-Sourcing-Manager---BE-Subcontracting_R-20015720"
+        },
+        {
           "title": "Senior Manufacturing Quality Engineer",
           "location": "Seremban",
-          "posted": "2026-12-03",
+          "posted": "2026-12-04",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Manufacturing-Quality-Engineer_R-20016252"
         },
         {
           "title": "Manufacturing Executive",
           "location": "Seremban",
-          "posted": "2026-12-03",
+          "posted": "2026-12-04",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Manufacturing-Executive_R-20016248"
         },
         {
@@ -2675,12 +2791,6 @@
           "location": "2 Locations (incl. Malaysia)",
           "posted": "2026-11-30",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Bangalore/Enterprise-Domain-Architect---Data_R-20014145"
-        },
-        {
-          "title": "Senior Strip Test Engineer",
-          "location": "Seremban",
-          "posted": "2026-11-26",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Strip-Test-Senior-Staff-Engineer_R-20015163"
         },
         {
           "title": "Staff Process Development Engineer",
@@ -2749,129 +2859,26 @@
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Manager--Capacity-Management_R-20014110"
         },
         {
-          "title": "Engineer II (Trim & Form)",
-          "location": "Seremban",
-          "posted": "2026-11-18",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/MNF-BE-Indirect-TnF_R-20014819"
-        },
-        {
           "title": "Principal Product Quality Engineer (NPI & Reliability)",
           "location": "Seremban",
-          "posted": "2026-11-13",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/XMLNAME--Snr--Product-Quality-Engineer---NPI-NTI_R-20015641"
         },
         {
           "title": "Global Procurement Specialist (Indirect procurement materials)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-12",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/Global-Procurement-Specialist-NPR--Non-Product-Related-_R-20014666"
         },
         {
           "title": "Director of Industrial & Sustaining Engineering - Foundry",
           "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-11-10",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Hsinchu/Director-of-Industrial---Sustaining-Engineering---Foundry_R-20016021"
-        },
-        {
-          "title": "Principal Test Engineer",
-          "location": "Seremban",
-          "posted": "2026-11-10",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Principal-Test-Engineer_R-20015983"
-        },
-        {
-          "title": "Technical Key Account Manager ,SEA",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-11-06",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Singapore/Technical-Key-Account-Manager--SEA_R-20015784"
-        },
-        {
-          "title": "HR Process Specialist",
-          "location": "Kuala Lumpur",
-          "posted": "2026-11-04",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/HR-Process-Specialist_R-20014718"
-        },
-        {
-          "title": "Site Head of Quality",
-          "location": "Seremban",
-          "posted": "2026-11-03",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Site-Head-of-Quality_R-20015636-1"
-        },
-        {
-          "title": "Senior Engineer (Wirebond & Diebond)",
-          "location": "Seremban",
-          "posted": "2026-11-03",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Die-Bond---Wire-Bond-Process-Equipment-Engineer--R2R-Assembly-Line-_R-20013627"
-        },
-        {
-          "title": "Logistics Operation Manager",
-          "location": "Seremban",
-          "posted": "2026-11-03",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Logistics-Operation-Manager_R-20016093"
-        },
-        {
-          "title": "Engineer III",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Engineer-III_R-20015005"
-        },
-        {
-          "title": "Senior Executive",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Executive_R-20016067"
-        },
-        {
-          "title": "RTR Assembly Manager / Principal Engineer",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/RTR-Assembly-Manager--FE-Equipment-Maint-_R-20014896-1"
-        },
-        {
-          "title": "Principal Engineer (Front End Process)",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Principal-Engineer--Front-End-Process-_R-20015811"
-        },
-        {
-          "title": "Senior Manufacturing Quality Engineer",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Manufacturing-Quality-Engineer_R-20016013"
-        },
-        {
-          "title": "NPI Innovation Sourcing Partner (m/f/d)",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Hamburg/Sr-Manager--Procurement_R-20014372"
-        },
-        {
-          "title": "Senior HRIS Specialist, SAP SuccessFactors Platform & Security",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Kuala-Lumpur/Senior-HRIS-Specialist--SAP-SuccessFactors_R-20015467"
-        },
-        {
-          "title": "Senior Product Engineer",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Senior-Product-Engineer_R-20013821"
-        },
-        {
-          "title": "Mid End Process Manager",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/Die-Attach-DACA-Maintenance-Manager_R-20014935"
-        },
-        {
-          "title": "Senior Engineer (Continuous Improvement & Cost Management)",
-          "location": "Seremban",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nexperia.wd3.myworkdayjobs.com/careers/job/Seremban/CRUX-Project-Manager_R-20015356"
         }
       ],
-      "total": 84,
-      "source": "workday",
-      "stale": true
+      "total": 94,
+      "source": "workday"
     }
   }
 }
