@@ -1390,5 +1390,41 @@
     "source_url": "https://www.malaymail.com/news/money/2026/12/15/bursa-malaysia-opens-higher-on-bargain-hunting-despite-ai-chip-export-worries/247228",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/16/ecoworld-looks-beyond-national-grid-to-power-its-industrial-and-data-centre-ambitions/247420",
+    "created_at": "2026-12-16T08:31:38Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "16 December 2026",
+    "title": "EcoWorld looks beyond national grid to power its industrial and data centre ambitions",
+    "summary": "KUALA LUMPUR, Dec 16 — Eco World Development Group Bhd has entered into a memorandum of understanding (MoU) with TNB Pow...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/16/ecoworld-looks-beyond-national-grid-to-power-its-industrial-and-data-centre-ambitions/247420",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/business/2026/12/16/malaysia-tops-us-exports-of-computer-equipment-linked-to-nvidia-ai-chips",
+    "created_at": "2026-12-16T08:31:38Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "16 December 2026",
+    "title": "Malaysia tops US exports of computer equipment linked to Nvidia AI chips",
+    "summary": "Malaysia received US$3.7 billion, or 16.2% of worldwide US exports of digital processing units, in the first 10 months of 2026, according to Census Bureau trade records.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/business/2026/12/16/malaysia-tops-us-exports-of-computer-equipment-linked-to-nvidia-ai-chips",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/16/qls-core-business-remains-key-earnings-driver-amid-perak-hub-delay-and-lower-sales-from-family-mart/?utm_source=rss&utm_medium=rss&utm_campaign=qls-core-business-remains-key-earnings-driver-amid-perak-hub-delay-and-lower-sales-from-family-mart",
+    "created_at": "2026-12-16T08:31:38Z",
+    "nss_target": "GLOBAL_RD_HUB",
+    "date": "16 December 2026",
+    "title": "QL’s Core Business Remains Key Earnings Driver Amid Perak Hub Delay And Lower Sales From Family Mart",
+    "summary": "Hong Leong Investment Bank (HLIB) has maintained its BUY recommendation on QL Resources Bhd with an unchanged target price of RM4.72, anticipating stronger earnings in the second half of FY2027, supported by elevated fishmeal prices and recovering egg margins.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/16/qls-core-business-remains-key-earnings-driver-amid-perak-hub-delay-and-lower-sales-from-family-mart/?utm_source=rss&utm_medium=rss&utm_campaign=qls-core-business-remains-key-earnings-driver-amid-perak-hub-delay-and-lower-sales-from-family-mart",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
