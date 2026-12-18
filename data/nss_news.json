@@ -1450,5 +1450,41 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/17/marc-ratings-forecast-5-gdp-growth-for-malaysia-in-2027-sees-ringgit-at-4-05-4-20/?utm_source=rss&utm_medium=rss&utm_campaign=marc-ratings-forecast-5-gdp-growth-for-malaysia-in-2027-sees-ringgit-at-4-05-4-20",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/18/malaysia-cautious-over-us-chip-curbs-and-ai-risks-in-2027-but-anwar-sees-no-slowdown-in-orders/247601",
+    "created_at": "2026-12-18T05:18:35Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "18 December 2026",
+    "title": "Malaysia cautious over US chip curbs and AI risks in 2027, but Anwar sees no slowdown in orders",
+    "summary": "PUTRAJAYA, Dec 18 — Malaysia remains cautious over potential external challenges to its economic growth in 2027, particu...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/18/malaysia-cautious-over-us-chip-curbs-and-ai-risks-in-2027-but-anwar-sees-no-slowdown-in-orders/247601",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/18/malaysia-november-trade-surges-63-to-rm431-billion-exports-hit-record-rm236-billion/?utm_source=rss&utm_medium=rss&utm_campaign=malaysia-november-trade-surges-63-to-rm431-billion-exports-hit-record-rm236-billion",
+    "created_at": "2026-12-18T05:18:35Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "18 December 2026",
+    "title": "Malaysia’s November Trade Surges 63% To RM431 Billion, Exports Hit Record RM236 Billion",
+    "summary": "Malaysia recorded its strongest monthly trade growth on record in November 2026, with total trade surging 63.6% year-on-year to RM431.81 billion, driven by robust semiconductor demand, artificial intelligence (AI)-related investments and broad-based export expansion.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/18/malaysia-november-trade-surges-63-to-rm431-billion-exports-hit-record-rm236-billion/?utm_source=rss&utm_medium=rss&utm_campaign=malaysia-november-trade-surges-63-to-rm431-billion-exports-hit-record-rm236-billion",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/18/automotive-sector-outlook-2027-forecast-lowered-to-800000-as-landscape-evolves/?utm_source=rss&utm_medium=rss&utm_campaign=automotive-sector-outlook-2027-forecast-lowered-to-800000-as-landscape-evolves",
+    "created_at": "2026-12-18T05:18:35Z",
+    "nss_target": "GLOBAL_RD_HUB",
+    "date": "18 December 2026",
+    "title": "Automotive Sector Outlook 2027: Forecast Lowered To 800,000 As Landscape Evolves",
+    "summary": "Malaysia’s total industry volume (TIV) is expected to moderate to 800,000 vehicles in 2027 from an estimated 820,000 units or more this year, as intensifying competition, aggressive discounting and rising import costs reshape the domestic automotive landscape, according to Hong Leong Investment Bank (HLIB).",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/18/automotive-sector-outlook-2027-forecast-lowered-to-800000-as-landscape-evolves/?utm_source=rss&utm_medium=rss&utm_campaign=automotive-sector-outlook-2027-forecast-lowered-to-800000-as-landscape-evolves",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
