@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T02:53:31Z",
+  "updated": "2026-12-18T01:49:39Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1076,22 +1076,10 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164681928"
         },
         {
-          "title": "Failure Analysis Engineer",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164631111"
-        },
-        {
           "title": "Senior Quality Assurance Engineer",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164556249"
-        },
-        {
-          "title": "Associate Test Engineering Tech – Semiconductor Test Operations",
-          "location": "Kulim, Malaysia",
-          "posted": "2026-12-01",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164484941"
         },
         {
           "title": "Associate Test Engineering Tech – Semiconductor Test Operations",
@@ -1172,18 +1160,6 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000163618609"
         },
         {
-          "title": "Equipment Technician",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-24",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000163526189"
-        },
-        {
-          "title": "Equipment Technician",
-          "location": "Telok Panglima Garang, Malaysia",
-          "posted": "2026-11-24",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000163526139"
-        },
-        {
           "title": "Test Lab Manager",
           "location": "Kulim, Malaysia",
           "posted": "2026-11-23",
@@ -1224,9 +1200,33 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-16",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
+        },
+        {
+          "title": "Equipment Technician",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-11-12",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161218409"
+        },
+        {
+          "title": "Automation Engineer",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-11-11",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161020869"
+        },
+        {
+          "title": "Graduate Silicon Power MOSFET Application Engineer",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-11-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160810679"
+        },
+        {
+          "title": "Senior Reliability Technician",
+          "location": "Kulim, Kedah, Malaysia",
+          "posted": "2026-11-10",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160783448"
         }
       ],
-      "total": 105,
+      "total": 101,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1400,12 +1400,6 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019922"
         },
         {
-          "title": "Facilities Chargeman B0 11kV",
-          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
-          "posted": "2026-11-23",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020425"
-        },
-        {
           "title": "Tax Accountant (Senior) (KL/Melaka)",
           "location": "Melaka, Malaysia",
           "posted": "2026-11-13",
@@ -1424,7 +1418,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 10,
+      "total": 9,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1470,6 +1464,18 @@
       ],
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
+        {
+          "title": "Technician 2, Manufacturing Equipment Maintenance",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167773359"
+        },
+        {
+          "title": "Sputter Engineer (Target Management)",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-17",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167618869"
+        },
         {
           "title": "Intern, Firmware Engineering",
           "location": "Petaling Jaya, Selangor, Malaysia",
@@ -1697,21 +1703,9 @@
           "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
           "posted": "2026-12-03",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164919524"
-        },
-        {
-          "title": "Technician 2, Production",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164918099"
-        },
-        {
-          "title": "Analyst 4, Import/Export",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164917409"
         }
       ],
-      "total": 133,
+      "total": 132,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2074,13 +2068,13 @@
         {
           "title": "Technician 2, Test Engineering - Product Development",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-20",
+          "posted": "2026-11-21",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Technician-2--Test-Engineering---Product-Development_R268238-1"
         },
         {
           "title": "Associate Engineer, Process Development Engineering",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-16",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Associate-Engineer--Process-Development-Engineering_R267766"
         },
         {
@@ -2103,8 +2097,7 @@
         }
       ],
       "total": 5,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2116,7 +2109,7 @@
         {
           "title": "Entry Level Business Intelligence Engineer (AI-Enabled)",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-17",
+          "posted": "2026-12-18",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Business-Intelligence-Engineer--AI-Enabled-_R-10068393-1"
         },
         {
