@@ -1498,5 +1498,29 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/18/kenanga-raises-malaysias-2026-export-growth-forecast-to-42-after-november-surge/?utm_source=rss&utm_medium=rss&utm_campaign=kenanga-raises-malaysias-2026-export-growth-forecast-to-42-after-november-surge",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/business/2026/12/18/bain-owned-bridge-data-centres-to-terminate-zenlayer-contract-in-malaysia",
+    "created_at": "2026-12-19T05:08:00Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "18 December 2026",
+    "title": "Bridge Data Centres to terminate Zenlayer contract in Malaysia",
+    "summary": "Bain Capital-owned Bridge Data Centres’s decision to terminate its relationship with Zenlayer Inc reflects an abundance of caution in response to new chip restrictions from the US.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/business/2026/12/18/bain-owned-bridge-data-centres-to-terminate-zenlayer-contract-in-malaysia",
+    "entity_linked": "Bridge Data Centres MY06 (Sedenak)",
+    "facility_slug": "bridge-data-centres-my06-sedenak"
+  },
+  {
+    "id": "https://www.freemalaysiatoday.com/category/business/2026/12/18/singapore-banks-suffer-us-44bil-rout-as-data-centre-loan-fears-grow",
+    "created_at": "2026-12-19T05:08:00Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "18 December 2026",
+    "title": "Singapore banks suffer US$44bil rout as data centre loan fears grow",
+    "summary": "New US licensing requirements for purchases of advanced AI chips in Singapore, Malaysia, Thailand and Indonesia have dented the region’s appeal as a data centre investment hub.",
+    "source_name": "Free Malaysia Today",
+    "source_url": "https://www.freemalaysiatoday.com/category/business/2026/12/18/singapore-banks-suffer-us-44bil-rout-as-data-centre-loan-fears-grow",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
