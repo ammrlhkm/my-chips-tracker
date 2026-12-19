@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T01:49:39Z",
+  "updated": "2026-12-19T01:44:59Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1226,7 +1226,7 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160783448"
         }
       ],
-      "total": 101,
+      "total": 99,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1250,18 +1250,6 @@
           "location": "Cyberjaya, Malaysia",
           "posted": "2026-11-24",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Client-Project-Coordinator_JR102326"
-        },
-        {
-          "title": "Specialist, Accounting",
-          "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-18",
-          "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR101992"
-        },
-        {
-          "title": "Senior Associate Financial Accountant",
-          "location": "Cyberjaya, Malaysia",
-          "posted": "2026-11-18",
-          "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Financial-Accountant_JR101798"
         },
         {
           "title": "Senior Manager, Program Delivery - Malaysia",
@@ -1304,6 +1292,18 @@
           "location": "Cyberjaya, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Specialist--Procurement---Indirect_JR102153"
+        },
+        {
+          "title": "Specialist, Accounting",
+          "location": "Cyberjaya, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Specialist--Accounting_JR101992"
+        },
+        {
+          "title": "Senior Associate Financial Accountant",
+          "location": "Cyberjaya, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Cyberjaya-Malaysia/Senior-Associate-Financial-Accountant_JR101798"
         }
       ],
       "total": 10,
@@ -1344,8 +1344,7 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -1465,6 +1464,36 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Technician 4, Manufacturing Equipment Maintenance",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167918105"
+        },
+        {
+          "title": "IT Manufacturing Operation Engineer",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167844639"
+        },
+        {
+          "title": "Engineer, Supplier Quality Engineering",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167842955"
+        },
+        {
+          "title": "Equipment Engineer, Manufacturing Engineering",
+          "location": "Pasir Gudang, Pasir Gudang, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167834860"
+        },
+        {
+          "title": "Staff Engineer, Manufacturing Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-18",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167800239"
+        },
+        {
           "title": "Technician 2, Manufacturing Equipment Maintenance",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-18",
@@ -1511,12 +1540,6 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-14",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166876019"
-        },
-        {
-          "title": "Technician 4, Process",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-14",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166870059"
         },
         {
           "title": "Reliability Integration Engineer, Systems Design Engineering",
@@ -1679,33 +1702,9 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-04",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165160089"
-        },
-        {
-          "title": "Information Security Analyst (APAC)",
-          "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164971540"
-        },
-        {
-          "title": "Internship - Test Equipment Engineering",
-          "location": "Petaling Jaya, Selangor, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164960570"
-        },
-        {
-          "title": "QC Operator",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164945354"
-        },
-        {
-          "title": "Senior Identity and Access Management (IAM) Engineer",
-          "location": "Kuala Lumpur, Federal Territory of Kuala Lumpur, Malaysia",
-          "posted": "2026-12-03",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000164919524"
         }
       ],
-      "total": 132,
+      "total": 135,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2181,25 +2180,25 @@
         {
           "title": "Process Engineer (Wirebond)",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Process-Engineer--Wirebond-_R-10067620-1"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER_R-10063028"
         },
         {
           "title": "Packaging development engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Packaging-development-engineer_R-10067570"
         },
         {
           "title": "Semiconductor Packaging Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-18",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Packaging-Engineer_R-10067760-1"
         },
         {
