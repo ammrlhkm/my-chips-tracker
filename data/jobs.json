@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T01:44:59Z",
+  "updated": "2026-12-20T01:30:36Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1307,7 +1307,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1344,7 +1345,8 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -2096,7 +2098,8 @@
         }
       ],
       "total": 5,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2168,13 +2171,13 @@
         {
           "title": "Operator",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-19",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10067038"
         },
         {
           "title": "Equipment Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-19",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Equipment-Engineer_R-10067113-1"
         },
         {
