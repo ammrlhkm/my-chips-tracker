@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T01:38:12Z",
+  "updated": "2026-12-22T03:35:16Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -499,7 +499,8 @@
         }
       ],
       "total": 52,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -1069,12 +1070,6 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164718149"
         },
         {
-          "title": "Sr Staff Test Engineer",
-          "location": "Kulim, Kedah, Malaysia",
-          "posted": "2026-12-02",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000164681928"
-        },
-        {
           "title": "Senior Quality Assurance Engineer",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-01",
@@ -1223,9 +1218,15 @@
           "location": "Kulim, Kedah, Malaysia",
           "posted": "2026-11-10",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160783448"
+        },
+        {
+          "title": "Sr Test Engineer",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-11-06",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160117399"
         }
       ],
-      "total": 98,
+      "total": 97,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1387,12 +1388,6 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020743"
         },
         {
-          "title": "KL - Wastewater & DIW Engineer (Engineering solution)",
-          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
-          "posted": "2026-12-04",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25016885"
-        },
-        {
           "title": "Financial Planning Analyst",
           "location": "Malaysia",
           "posted": "2026-12-02",
@@ -1417,7 +1412,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 9,
+      "total": 8,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1464,10 +1459,16 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
-          "title": "Technician 2, Production",
-          "location": "Bayan Lepas, Penang, Malaysia",
+          "title": "Operator 1 Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-21",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000168073457"
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000168182319"
+        },
+        {
+          "title": "Principal Engineer, Manufacturing Engineering",
+          "location": "Pasir Gudang, Johor, Malaysia",
+          "posted": "2026-12-21",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000168164665"
         },
         {
           "title": "Technician 2, Production",
@@ -1518,12 +1519,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167800239"
         },
         {
-          "title": "Technician 2, Manufacturing Equipment Maintenance",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-18",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167773359"
-        },
-        {
           "title": "Sputter Engineer (Target Management)",
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-17",
@@ -1570,12 +1565,6 @@
           "location": "Petaling Jaya, Malaysia",
           "posted": "2026-12-11",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166589929"
-        },
-        {
-          "title": "Drive Integration Engineer, Systems Design Engineering",
-          "location": "Petaling Jaya, Selangor, Malaysia",
-          "posted": "2026-12-11",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166589699"
         },
         {
           "title": "Operator 1, Manufacturing",
@@ -1702,9 +1691,15 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-04",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161309"
+        },
+        {
+          "title": "Technician 3, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161039"
         }
       ],
-      "total": 136,
+      "total": 132,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2054,7 +2049,8 @@
         }
       ],
       "total": 139,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2095,7 +2091,8 @@
         }
       ],
       "total": 5,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2104,6 +2101,48 @@
       ],
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
+        {
+          "title": "Semiconductor Assembler1",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Semiconductor-Assembler1_R-10068233"
+        },
+        {
+          "title": "Test BackEnd MFG Operator",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Test-BackEnd-MFG-Operator_R-10068300"
+        },
+        {
+          "title": "SEMICONDUCTOR ASSEMBLER I",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10068162"
+        },
+        {
+          "title": "SEMICONDUCTOR ASSEMBLER I",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10068163"
+        },
+        {
+          "title": "semiconductor assembler 1",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/semiconductor-assembler-1_R-10068165"
+        },
+        {
+          "title": "SEMICONDUCTOR ASSEMBLER I",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10068160"
+        },
+        {
+          "title": "Manufacturing Operator",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-22",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operator_R-10068201"
+        },
         {
           "title": "Entry Level Business Intelligence Engineer (AI-Enabled)",
           "location": "Kuala Lumpur",
@@ -2301,53 +2340,10 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10065943"
-        },
-        {
-          "title": "SEMICONDUCTOR ASSEMBLER I",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10066014"
-        },
-        {
-          "title": "Failure Analysis Engineer",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Failure-Analysis-Engineer_R-10062502-1"
-        },
-        {
-          "title": "HR Intern - Talent Acquisition",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/HR-Intern---Talent-Acquisition_R-10064166"
-        },
-        {
-          "title": "Entry-Level Data Scientist – Semiconductor Engineering & Automation",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Entry-Level-Data-Scientist---Semiconductor-Engineering---Automation_R-10064847"
-        },
-        {
-          "title": "2026 Intern - Accounting",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10064303"
-        },
-        {
-          "title": "2026 Intern - Accounting",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/XMLNAME-2026-Intern---Accounting_R-10062529"
-        },
-        {
-          "title": "Senior FA Engineer",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Senior-FA-Engineer_R-10062463-1"
         }
       ],
-      "total": 50,
-      "source": "workday",
-      "stale": true
+      "total": 57,
+      "source": "workday"
     },
     "st": {
       "name": "STMicroelectronics",
@@ -2607,7 +2603,8 @@
         }
       ],
       "total": 40,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
