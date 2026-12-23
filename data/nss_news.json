@@ -1594,5 +1594,29 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/23/consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points/?utm_source=rss&utm_medium=rss&utm_campaign=consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/23/inta-bina-secures-first-data-centre-contract-worth-rm23-million/?utm_source=rss&utm_medium=rss&utm_campaign=inta-bina-secures-first-data-centre-contract-worth-rm23-million",
+    "created_at": "2026-12-23T13:44:52Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "23 December 2026",
+    "title": "Inta Bina Secures First Data Centre Contract Worth RM23 Million",
+    "summary": "Inta Bina Group has announced that it secured its first data center project: a subcontract worth RM23.69 million for underground services at a hyperscale data center in Bandar Springhill, Port Dickson, Negeri Sembilan. The contract was awarded by Gamuda Engineering Sdn.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/23/inta-bina-secures-first-data-centre-contract-worth-rm23-million/?utm_source=rss&utm_medium=rss&utm_campaign=inta-bina-secures-first-data-centre-contract-worth-rm23-million",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/23/cbh-engineering-awarded-rm95-million-data-centre-substation-subcontract/?utm_source=rss&utm_medium=rss&utm_campaign=cbh-engineering-awarded-rm95-million-data-centre-substation-subcontract",
+    "created_at": "2026-12-23T13:44:52Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "23 December 2026",
+    "title": "CBH Engineering Awarded RM95 Million Data Centre Substation Subcontract",
+    "summary": "CBH Engineering Holding Bhd has secured a subcontract worth RM95.17 million for high-voltage substation works at a data centre project in Malaysia. The company said its wholly-owned subsidiary had accepted a letter of award from a local construction company which covers the supply, delivery, installation, testing,…",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/23/cbh-engineering-awarded-rm95-million-data-centre-substation-subcontract/?utm_source=rss&utm_medium=rss&utm_campaign=cbh-engineering-awarded-rm95-million-data-centre-substation-subcontract",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
