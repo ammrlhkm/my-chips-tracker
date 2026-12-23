@@ -1558,5 +1558,41 @@
     "source_url": "https://www.freemalaysiatoday.com/category/business/2026/12/22/malaysia-s-safe-bet-status-under-threat-from-political-strains-us-chip-curbs",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/23/overweight-on-utility-sector-as-dc-expansion-to-remain-robust-next-year-hlib-opines/?utm_source=rss&utm_medium=rss&utm_campaign=overweight-on-utility-sector-as-dc-expansion-to-remain-robust-next-year-hlib-opines",
+    "created_at": "2026-12-23T05:58:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "23 December 2026",
+    "title": "Overweight On Utility Sector As DC Expansion To Remain Robust Next Year, HLIB Opines",
+    "summary": "The Utilities sector is leveraging on Malaysia’s rapid DC expansion, backed by 9.7GW in signed ESAs and 13.8GW in additional DCTF approvals (23.5GW total). Together with the NETR 2050 roadmap, this load growth is driving substantial investments across CCGT, RE, BESS, and RGT.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/23/overweight-on-utility-sector-as-dc-expansion-to-remain-robust-next-year-hlib-opines/?utm_source=rss&utm_medium=rss&utm_campaign=overweight-on-utility-sector-as-dc-expansion-to-remain-robust-next-year-hlib-opines",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/23/booming-taiwan-exports-signals-positive-momentum-for-malaysias-ee-sector/?utm_source=rss&utm_medium=rss&utm_campaign=booming-taiwan-exports-signals-positive-momentum-for-malaysias-ee-sector",
+    "created_at": "2026-12-23T05:58:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "23 December 2026",
+    "title": "Booming Taiwan Exports Signals Positive Momentum For Malaysia’s E&E Sector",
+    "summary": "Taiwan’s export orders hit a record monthly high in November, soaring nearly 80 percent from a year earlier, amid strong global demand for AI applications, the Ministry of Economic Affairs (MOEA) said Tuesday.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/23/booming-taiwan-exports-signals-positive-momentum-for-malaysias-ee-sector/?utm_source=rss&utm_medium=rss&utm_campaign=booming-taiwan-exports-signals-positive-momentum-for-malaysias-ee-sector",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/23/consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points/?utm_source=rss&utm_medium=rss&utm_campaign=consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points",
+    "created_at": "2026-12-23T05:58:05Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "23 December 2026",
+    "title": "Consumer And Banking Stocks To Lead KLCI Recovery In 2027, Kenanga Targets 1,760 Points",
+    "summary": "Kenanga Investment Bank has maintained its year-end 2027 FBM KLCI target at 1,760 points, arguing that the recent Malaysian equity market sell-off has been excessive and could create opportunities for a recovery from the first quarter of next year.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/23/consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points/?utm_source=rss&utm_medium=rss&utm_campaign=consumer-and-banking-stocks-to-lead-klci-recovery-in-2027-kenanga-targets-1760-points",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
