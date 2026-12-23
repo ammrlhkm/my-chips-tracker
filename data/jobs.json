@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T03:35:16Z",
+  "updated": "2026-12-23T03:00:07Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -986,6 +986,18 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Sr. Manager, OSAT NPI Program Lead (Onsite)",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-23",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000168645342"
+        },
+        {
+          "title": "Equipment Technician (Wire Bond)",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-22",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000168452979"
+        },
+        {
           "title": "Facilities & Environmental Engineering Technician",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-14",
@@ -1212,21 +1224,9 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-11-10",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160810679"
-        },
-        {
-          "title": "Senior Reliability Technician",
-          "location": "Kulim, Kedah, Malaysia",
-          "posted": "2026-11-10",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160783448"
-        },
-        {
-          "title": "Sr Test Engineer",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-11-06",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000160117399"
         }
       ],
-      "total": 97,
+      "total": 98,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1307,7 +1307,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1459,6 +1460,12 @@
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
         {
+          "title": "Technician 4, Test Engineering",
+          "location": "Bayan Lepas, Penang, Malaysia",
+          "posted": "2026-12-22",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000168455425"
+        },
+        {
           "title": "Operator 1 Manufacturing",
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-21",
@@ -1487,12 +1494,6 @@
           "location": "Bayan Lepas, Penang, Malaysia",
           "posted": "2026-12-21",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000168050599"
-        },
-        {
-          "title": "Technician 4, Manufacturing Equipment Maintenance",
-          "location": "Bayan Lepas, Penang, Malaysia",
-          "posted": "2026-12-18",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000167918105"
         },
         {
           "title": "IT Manufacturing Operation Engineer",
@@ -1699,7 +1700,7 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161039"
         }
       ],
-      "total": 132,
+      "total": 128,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2062,7 +2063,7 @@
         {
           "title": "Technician 2, Test Engineering - Product Development",
           "location": "Malaysia, Penang",
-          "posted": "2026-11-21",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://analogdevices.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Technician-2--Test-Engineering---Product-Development_R268238-1"
         },
         {
@@ -2091,8 +2092,7 @@
         }
       ],
       "total": 5,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
