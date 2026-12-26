@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T02:49:14Z",
+  "updated": "2026-12-26T02:44:00Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -216,19 +216,13 @@
           "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302520"
         },
         {
-          "title": "Final Test Engineer",
-          "location": "Malaysia",
-          "posted": "2026-06-24",
-          "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302463"
-        },
-        {
           "title": "Head of Mechanical Engineering",
           "location": "Malaysia",
           "posted": "2026-04-13",
           "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302238"
         }
       ],
-      "total": 17,
+      "total": 16,
       "source": "oracle"
     },
     "entegris": {
@@ -499,7 +493,8 @@
         }
       ],
       "total": 63,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "globetronics": {
       "name": "Globetronics Technology",
@@ -2060,7 +2055,8 @@
         }
       ],
       "total": 147,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2619,7 +2615,8 @@
         }
       ],
       "total": 41,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
