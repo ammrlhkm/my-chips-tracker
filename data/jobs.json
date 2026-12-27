@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:44:00Z",
+  "updated": "2026-12-27T01:59:16Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1301,7 +1301,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -2103,7 +2104,8 @@
         }
       ],
       "total": 6,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2354,8 +2356,7 @@
         }
       ],
       "total": 57,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "st": {
       "name": "STMicroelectronics",
