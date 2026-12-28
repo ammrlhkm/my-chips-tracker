@@ -1690,5 +1690,29 @@
     "source_url": "https://thesun.my/business/smarter-upkeep-for-ai-ready-data-centres/",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/28/new-business-opportunities-in-bahrain-for-malaysian-exporters/?utm_source=rss&utm_medium=rss&utm_campaign=new-business-opportunities-in-bahrain-for-malaysian-exporters",
+    "created_at": "2026-12-28T06:24:00Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "28 December 2026",
+    "title": "New Business Opportunities In Bahrain For Malaysian Exporters",
+    "summary": "MATRADE informs that Malaysian exporters could see new business opportunities in the Kingdom of Bahrain, with potential trade valued at RM3.2 million identified through business engagements at the recent Malaysia Fair 2026.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/28/new-business-opportunities-in-bahrain-for-malaysian-exporters/?utm_source=rss&utm_medium=rss&utm_campaign=new-business-opportunities-in-bahrain-for-malaysian-exporters",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://thesun.my/business/malaysia-debt-ventures-focuses-on-financing-companies-that-support-major-or-flagship-projects/",
+    "created_at": "2026-12-28T06:24:00Z",
+    "nss_target": "LOCAL_CHAMPIONS_10",
+    "date": "28 December 2026",
+    "title": "Malaysia Debt Ventures focuses on financing companies that support major or flagship projects",
+    "summary": "KUALA LUMPUR: Malaysia Debt Ventures Bhd (MDV) sees financing opportunities among local companies supplying equipment and services to Malaysia’s expanding data centre and renewable energy industries, as it seeks to support businesses operating within these strategic sectors.",
+    "source_name": "The Sun",
+    "source_url": "https://thesun.my/business/malaysia-debt-ventures-focuses-on-financing-companies-that-support-major-or-flagship-projects/",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
