@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T01:59:16Z",
+  "updated": "2026-12-28T02:27:26Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1301,8 +1301,7 @@
         }
       ],
       "total": 10,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -2213,7 +2212,7 @@
         {
           "title": "Manufacturing Operation Scheduler",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-27",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operation-Scheduler_R-10068099"
         },
         {
@@ -2337,12 +2336,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Trade-Compliance-Operations-Coordinator_R-10062526"
         },
         {
-          "title": "NPI Process Development Engineer",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/NPI-Process-Development-Engineer_R-10066167"
-        },
-        {
           "title": "Equipment Technician for Wire Bond",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
@@ -2353,9 +2346,15 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10065943"
+        },
+        {
+          "title": "SEMICONDUCTOR ASSEMBLER I",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10066014"
         }
       ],
-      "total": 57,
+      "total": 56,
       "source": "workday"
     },
     "st": {
