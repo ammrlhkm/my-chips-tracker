@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T02:27:26Z",
+  "updated": "2026-12-29T04:28:51Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1220,7 +1220,7 @@
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
         }
       ],
-      "total": 99,
+      "total": 98,
       "source": "smartrecruiters"
     },
     "rohm": {
@@ -1358,7 +1358,13 @@
       "careers_url": "https://careers.ti.com/en/sites/CX",
       "jobs": [
         {
-          "title": "Chargeman Technician",
+          "title": "2027 Engineering/Manufacturing Internship!",
+          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
+          "posted": "2026-12-29",
+          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25014901"
+        },
+        {
+          "title": "Chargeman BO 11KV",
           "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
           "posted": "2026-12-23",
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020425"
@@ -1412,7 +1418,7 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 9,
+      "total": 10,
       "source": "oracle"
     },
     "utacgroup": {
@@ -1430,17 +1436,9 @@
         "vishay.com"
       ],
       "careers_url": "https://jobs.vishay.com/career-areas/",
-      "jobs": [
-        {
-          "title": "CX Account Specialist",
-          "location": "Penang, MY",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://vishay.wd3.myworkdayjobs.com/VishayCareers/job/Penang-MY/CX-account-specialist_JR-18909-1"
-        }
-      ],
-      "total": 1,
-      "source": "workday",
-      "stale": true
+      "jobs": [],
+      "total": 0,
+      "source": "workday"
     },
     "vitrox": {
       "name": "ViTrox Corporation Berhad",
@@ -1567,12 +1565,6 @@
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166876019"
         },
         {
-          "title": "Reliability Integration Engineer, Systems Design Engineering",
-          "location": "Petaling Jaya, Malaysia",
-          "posted": "2026-12-11",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000166589929"
-        },
-        {
           "title": "Operator 1, Manufacturing",
           "location": "Pasir Gudang, Johor, Malaysia",
           "posted": "2026-12-11",
@@ -1697,9 +1689,15 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-04",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161309"
+        },
+        {
+          "title": "Technician 3, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-04",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161039"
         }
       ],
-      "total": 127,
+      "total": 126,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -1814,6 +1812,78 @@
       "careers_url": "https://intel.wd1.myworkdayjobs.com/External?locations=1e4a4eb3adf1016620eafb74bf81d9cd&locations=1e4a4eb3adf101740c9ff674bf81d4cd",
       "jobs": [
         {
+          "title": "Process and Equipment Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Process-and-Equipment-Engineer_JR0288712"
+        },
+        {
+          "title": "Module Equipment Technician",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Module-Equipment-Technician_JR0290401"
+        },
+        {
+          "title": "Graduate Talent (Product Development Engineer)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Product-Development-Engineer-_JR0290359-1"
+        },
+        {
+          "title": "Shift Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Shift-Engineer_JR0290402"
+        },
+        {
+          "title": "Module Engineer",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Module-Engineer_JR0290403"
+        },
+        {
+          "title": "Accountant",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Accountant_JR0290366"
+        },
+        {
+          "title": "WPM PG18 IQ Engineering Manager",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/WPM-PG18-IQ-Engineering-Manager_JR0288670-1"
+        },
+        {
+          "title": "Graduate Talent (SoC Functional Validation)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--SoC-Functional-Validation-_JR0290357"
+        },
+        {
+          "title": "Graduate Talent (SoC Functional Validation)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--SoC-Functional-Validation-_JR0290355"
+        },
+        {
+          "title": "Graduate Talent (SoC Functional Validation)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--SoC-Functional-Validation-_JR0290356"
+        },
+        {
+          "title": "Process and Equipment Engineer",
+          "location": "Malaysia, Kulim",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Process-and-Equipment-Engineer_JR0289077"
+        },
+        {
+          "title": "Graduate Talent (Systems and Hardware Enabling Engineer)",
+          "location": "Malaysia, Penang",
+          "posted": "2026-12-29",
+          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Systems-and-Hardware-Enabling-Engineer-_JR0290290"
+        },
+        {
           "title": "Graduate Talent (Lab Engineer)",
           "location": "Malaysia, Penang",
           "posted": "2026-12-25",
@@ -1836,12 +1906,6 @@
           "location": "2 Locations (incl. Malaysia)",
           "posted": "2026-12-24",
           "url": "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/Service-Now-Enterprise-Application-Development-Engineer_JR0290378"
-        },
-        {
-          "title": "Remote Operations Center Manufacturing Technician (Contract)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-24",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Remote-Operations-Center-Manufacturing-Technician--Contract-_JR0288384"
         },
         {
           "title": "GPO Material Planning Analyst (Contract Role)",
@@ -1986,77 +2050,10 @@
           "location": "Malaysia, Penang",
           "posted": "2026-12-22",
           "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/TEG-Equipment-Engineering-Intern_JR0290262"
-        },
-        {
-          "title": "TEG Equipment Technician Intern",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/TEG-Equipment-Technician-Intern_JR0290261"
-        },
-        {
-          "title": "SOC Functional Validation Engineer - Process, Voltage and Temperature (PVT)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/SOC-Functional-Validation-Engineer---Process--Voltage-and-Temperature--PVT-_JR0290291"
-        },
-        {
-          "title": "Silicon Packaging Design Engineer",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Silicon-Packaging-Design-Engineer_JR0290164"
-        },
-        {
-          "title": "Silicon Packaging Design Engineer",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Silicon-Packaging-Design-Engineer_JR0290163-1"
-        },
-        {
-          "title": "TEG Equipment Engineer (Contract)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/TEG-Equipment-Engineer--Contract-_JR0290259"
-        },
-        {
-          "title": "Supply Chain Manager (Supply Assurance Lead)",
-          "location": "Malaysia, Kulim",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Kulim/Supply-Chain-Manager--Supply-Assurance-Lead-_JR0290201"
-        },
-        {
-          "title": "Graduate Talent (Package Design Engineer)",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Package-Design-Engineer-_JR0289984"
-        },
-        {
-          "title": "Graduate Talent (Package Electrical Engineer)",
-          "location": "2 Locations (incl. Malaysia)",
-          "posted": "2026-12-22",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Graduate-Talent--Package-Electrical-Engineer-_JR0289816"
-        },
-        {
-          "title": "Site Director of Construction (Penang)",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Site-Director-of-Construction--Penang-_JR0289836-1"
-        },
-        {
-          "title": "Software Development Engineer",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Software-Development-Engineer_JR0290266"
-        },
-        {
-          "title": "Factory Planning Coordinator",
-          "location": "Malaysia, Penang",
-          "posted": "2026-12-19",
-          "url": "https://intel.wd1.myworkdayjobs.com/External/job/Malaysia-Penang/Factory-Planning-Coordinator_JR0290230"
         }
       ],
-      "total": 147,
-      "source": "workday",
-      "stale": true
+      "total": 149,
+      "source": "workday"
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2113,6 +2110,18 @@
       ],
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
+        {
+          "title": "Assistant Supervisor",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-29",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Assistant-Supervisor_R-10068734-1"
+        },
+        {
+          "title": "Assistant Supervisor",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-29",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Assistant-Supervisor_R-10068730"
+        },
         {
           "title": "Semiconductor Assembler1",
           "location": "Kuala Lumpur",
@@ -2174,12 +2183,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Staff-Engineer---Wafer-Map-Domain_R-10068409-1"
         },
         {
-          "title": "OSAT Supply Chain Analyst",
-          "location": "Kuala Lumpur",
-          "posted": "2026-12-08",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SCO---OSAT-Factory-Planner_R-10064431"
-        },
-        {
           "title": "NPI Product Engineer",
           "location": "Kuala Lumpur",
           "posted": "2026-12-02",
@@ -2206,7 +2209,7 @@
         {
           "title": "Wire Bond Technician",
           "location": "Kuala Lumpur",
-          "posted": "2026-11-28",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Wire-Bond-Technician_R-10067890"
         },
         {
@@ -2346,15 +2349,9 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10065943"
-        },
-        {
-          "title": "SEMICONDUCTOR ASSEMBLER I",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10066014"
         }
       ],
-      "total": 56,
+      "total": 57,
       "source": "workday"
     },
     "st": {
@@ -2436,7 +2433,7 @@
         {
           "title": "FPGA Board Applications Engineer",
           "location": "Penang 15, Penang, Malaysia",
-          "posted": "2026-11-27",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Board-Applications-Engineer_R03120-1"
         },
         {
@@ -2615,8 +2612,7 @@
         }
       ],
       "total": 41,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
