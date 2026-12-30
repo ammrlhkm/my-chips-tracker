@@ -1738,5 +1738,29 @@
     "source_url": "https://www.businesstoday.com.my/2026/12/29/stock-today-mn-holdings-gains-0-85-after-securing-rm77-33-million-tnb-contract/?utm_source=rss&utm_medium=rss&utm_campaign=stock-today-mn-holdings-gains-0-85-after-securing-rm77-33-million-tnb-contract",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/30/chinese-energy-giant-cgn-eyes-over-rm5b-investment-to-power-melakas-data-centre-ambitions/248992",
+    "created_at": "2026-12-30T23:18:36Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 December 2026",
+    "title": "Chinese energy giant CGN eyes over RM5b investment to power Melaka’s data centre ambitions",
+    "summary": "ALOR GAJAH, Dec 30 — China General Nuclear Power Corporation (CGN), the owner of Edra Power Holdings (Edra), based in Ma...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/30/chinese-energy-giant-cgn-eyes-over-rm5b-investment-to-power-melakas-data-centre-ambitions/248992",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/30/nestle-hong-leong-bank-tops-gainers-as-lysaght-steel-leads-losers/?utm_source=rss&utm_medium=rss&utm_campaign=nestle-hong-leong-bank-tops-gainers-as-lysaght-steel-leads-losers",
+    "created_at": "2026-12-30T23:18:36Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "30 December 2026",
+    "title": "Nestle, Hong Leong Bank Tops Gainers As Lysaght Steel Leads Losers",
+    "summary": "Nestle (Malaysia) Bhd led the selected blue-chip gainers on Bursa Malaysia on Wednesday, rising RM1.08 or 1.11% to RM98.76 at the close. Hong Leong Bank Bhd followed, adding 36 sen or 1.72% to RM21.26, while United Plantations Bhd gained 30 sen or 1.02% to RM29.76.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/30/nestle-hong-leong-bank-tops-gainers-as-lysaght-steel-leads-losers/?utm_source=rss&utm_medium=rss&utm_campaign=nestle-hong-leong-bank-tops-gainers-as-lysaght-steel-leads-losers",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
