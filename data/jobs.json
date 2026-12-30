@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:28:51Z",
+  "updated": "2026-12-30T03:05:11Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -980,6 +980,12 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Facilities & Environmental Engineering Technician (Building Maintenance)",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-29",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000169189059"
+        },
+        {
           "title": "Equip Maint Technician (Wafer Sort)",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-24",
@@ -1008,12 +1014,6 @@
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-22",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000168452979"
-        },
-        {
-          "title": "Facilities & Environmental Engineering Technician",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-12-14",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000167048259"
         },
         {
           "title": "Manufacturing Specialist",
@@ -1301,7 +1301,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1438,7 +1439,8 @@
       "careers_url": "https://jobs.vishay.com/career-areas/",
       "jobs": [],
       "total": 0,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "vitrox": {
       "name": "ViTrox Corporation Berhad",
@@ -1456,6 +1458,12 @@
       ],
       "careers_url": "https://www.westerndigital.com/careers",
       "jobs": [
+        {
+          "title": "Operator 1, Manufacturing",
+          "location": "Kuching, Sarawak, Malaysia",
+          "posted": "2026-12-30",
+          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000169351549"
+        },
         {
           "title": "Operator 1, Manufacturing",
           "location": "Kuching, Sarawak, Malaysia",
@@ -1689,15 +1697,9 @@
           "location": "Kuching, Sarawak, Malaysia",
           "posted": "2026-12-04",
           "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161309"
-        },
-        {
-          "title": "Technician 3, Manufacturing",
-          "location": "Kuching, Sarawak, Malaysia",
-          "posted": "2026-12-04",
-          "url": "https://jobs.smartrecruiters.com/WesternDigital/744000165161039"
         }
       ],
-      "total": 126,
+      "total": 127,
       "source": "smartrecruiters"
     },
     "wolfspeed": {
@@ -2053,7 +2055,8 @@
         }
       ],
       "total": 149,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "analog": {
       "name": "Analog Devices, Inc.",
@@ -2352,7 +2355,8 @@
         }
       ],
       "total": 57,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "st": {
       "name": "STMicroelectronics",
@@ -2612,7 +2616,8 @@
         }
       ],
       "total": 41,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nexperia": {
       "name": "Nexperia",
