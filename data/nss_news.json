@@ -1774,5 +1774,29 @@
     "source_url": "https://thesun.my/business/renewable-energy-assets-put-sarawak-on-ai-data-centre-map/",
     "entity_linked": "Malaysian semiconductor ecosystem",
     "facility_slug": null
+  },
+  {
+    "id": "https://www.malaymail.com/news/money/2026/12/31/penangs-semiconductor-industry-rides-ai-wave-in-2026-eyes-higher-value-growth-in-2027/249097",
+    "created_at": "2026-12-31T14:38:28Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "31 December 2026",
+    "title": "Penang’s semiconductor industry rides AI wave in 2026, eyes higher-value growth in 2027",
+    "summary": "GEORGE TOWN, Dec 31 — Penang’s semiconductor industry sustained its investment momentum in 2026, buoyed by growing deman...",
+    "source_name": "Malay Mail",
+    "source_url": "https://www.malaymail.com/news/money/2026/12/31/penangs-semiconductor-industry-rides-ai-wave-in-2026-eyes-higher-value-growth-in-2027/249097",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
+  },
+  {
+    "id": "https://www.businesstoday.com.my/2026/12/31/marc-sees-robust-november-exports-extending-in-december-but-raises-concerns-over-policy-uncertainties/?utm_source=rss&utm_medium=rss&utm_campaign=marc-sees-robust-november-exports-extending-in-december-but-raises-concerns-over-policy-uncertainties",
+    "created_at": "2026-12-31T14:38:28Z",
+    "nss_target": "INVESTMENT_RM500B",
+    "date": "31 December 2026",
+    "title": "MARC Sees Robust November Exports Extending In December But Raises Concerns Over Policy Uncertainties",
+    "summary": "Malaysia’s exports surged 75.4% year-on-year (YoY) to RM236.9 billion in November 2026, driven by robust demand for electrical and electronics (E&E) products as global investment in artificial intelligence (AI) infrastructure continued to support semiconductor exports, according to MARC Ratings.",
+    "source_name": "Business Today Malaysia",
+    "source_url": "https://www.businesstoday.com.my/2026/12/31/marc-sees-robust-november-exports-extending-in-december-but-raises-concerns-over-policy-uncertainties/?utm_source=rss&utm_medium=rss&utm_campaign=marc-sees-robust-november-exports-extending-in-december-but-raises-concerns-over-policy-uncertainties",
+    "entity_linked": "Malaysian semiconductor ecosystem",
+    "facility_slug": null
   }
 ]
