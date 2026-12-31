@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T03:05:11Z",
+  "updated": "2026-12-31T03:08:25Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -126,6 +126,18 @@
       "careers_url": "https://www.cohu.com/careers",
       "jobs": [
         {
+          "title": "Sales Support Representative",
+          "location": "Malaysia",
+          "posted": "2026-12-30",
+          "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302901"
+        },
+        {
+          "title": "Sales Support Representative",
+          "location": "Malaysia",
+          "posted": "2026-12-30",
+          "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302900"
+        },
+        {
           "title": "Spares Sales Support Team Leader",
           "location": "Malaysia",
           "posted": "2026-11-27",
@@ -222,7 +234,7 @@
           "url": "https://hcbo.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/302238"
         }
       ],
-      "total": 16,
+      "total": 18,
       "source": "oracle"
     },
     "entegris": {
@@ -980,6 +992,12 @@
       "careers_url": "https://jobs.renesas.com/jobs",
       "jobs": [
         {
+          "title": "Sr Mgr, Engineering",
+          "location": "Bayan Lepas, Malaysia",
+          "posted": "2026-12-30",
+          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000169357969"
+        },
+        {
           "title": "Facilities & Environmental Engineering Technician (Building Maintenance)",
           "location": "Bayan Lepas, Malaysia",
           "posted": "2026-12-29",
@@ -1212,12 +1230,6 @@
           "location": "Kulim, Kedah, Malaysia",
           "posted": "2026-11-18",
           "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000162213530"
-        },
-        {
-          "title": "Process Engineer",
-          "location": "Bayan Lepas, Malaysia",
-          "posted": "2026-11-16",
-          "url": "https://jobs.smartrecruiters.com/RenesasElectronics/744000161722679"
         }
       ],
       "total": 98,
@@ -1301,8 +1313,7 @@
         }
       ],
       "total": 10,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -1405,21 +1416,9 @@
           "location": "Melaka, Malaysia",
           "posted": "2026-11-13",
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020023"
-        },
-        {
-          "title": "Commissioning Lead (Kuala Lumpur, Malaysia)",
-          "location": "Malaysia",
-          "posted": "2026-10-29",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25018834"
-        },
-        {
-          "title": "Project Controls Lead (Kuala Lumpur, Malaysia)",
-          "location": "Malaysia",
-          "posted": "2026-10-29",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019027"
         }
       ],
-      "total": 10,
+      "total": 8,
       "source": "oracle"
     },
     "utacgroup": {
@@ -2114,6 +2113,12 @@
       "careers_url": "https://nxp.myworkdayjobs.com/careers?locations=3db468d56aa610d69085cb272b74495a",
       "jobs": [
         {
+          "title": "Statutory Accounting Manager",
+          "location": "Kuala Lumpur",
+          "posted": "2026-12-30",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Statutory-Accounting-Manager_R-10068800"
+        },
+        {
           "title": "Assistant Supervisor",
           "location": "Kuala Lumpur",
           "posted": "2026-12-29",
@@ -2222,12 +2227,6 @@
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Manufacturing-Operation-Scheduler_R-10068099"
         },
         {
-          "title": "Operator",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Operator_R-10067038"
-        },
-        {
           "title": "Equipment Engineer",
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
@@ -2238,12 +2237,6 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/Process-Engineer--Wirebond-_R-10067620-1"
-        },
-        {
-          "title": "SEMICONDUCTOR ASSEMBLER",
-          "location": "Kuala Lumpur",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER_R-10063028"
         },
         {
           "title": "Packaging development engineer",
@@ -2352,11 +2345,16 @@
           "location": "Kuala Lumpur",
           "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10065943"
+        },
+        {
+          "title": "SEMICONDUCTOR ASSEMBLER I",
+          "location": "Kuala Lumpur",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-I_R-10066014"
         }
       ],
-      "total": 57,
-      "source": "workday",
-      "stale": true
+      "total": 56,
+      "source": "workday"
     },
     "st": {
       "name": "STMicroelectronics",
