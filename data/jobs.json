@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T03:08:25Z",
+  "updated": "2027-01-01T03:19:52Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1313,7 +1313,8 @@
         }
       ],
       "total": 10,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "sidec": {
       "name": "MDEC",
@@ -1376,30 +1377,6 @@
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25014901"
         },
         {
-          "title": "Chargeman BO 11KV",
-          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
-          "posted": "2026-12-23",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020425"
-        },
-        {
-          "title": "Career Accelerator Program - Purchasing Specialist (Fresh Grad/ 1 year working) - Construction Procurement",
-          "location": "Melaka, Malaysia",
-          "posted": "2026-12-16",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020895"
-        },
-        {
-          "title": "Business and Ops Intern",
-          "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
-          "posted": "2026-12-15",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25012045"
-        },
-        {
-          "title": "2027 Procurement Intern (4-6 Months Duration) (KL / Melaka)",
-          "location": "Melaka, Malaysia",
-          "posted": "2026-12-15",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25011801"
-        },
-        {
           "title": "Employee Communications Specialist",
           "location": "Wilayah Persekutuan Kuala Lumpur, Malaysia",
           "posted": "2026-12-10",
@@ -1410,15 +1387,9 @@
           "location": "Malaysia",
           "posted": "2026-12-02",
           "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25019922"
-        },
-        {
-          "title": "Tax Accountant (Senior) (KL/Melaka)",
-          "location": "Melaka, Malaysia",
-          "posted": "2026-11-13",
-          "url": "https://edbz.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/job/25020023"
         }
       ],
-      "total": 8,
+      "total": 3,
       "source": "oracle"
     },
     "utacgroup": {
@@ -2102,8 +2073,7 @@
         }
       ],
       "total": 6,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2199,19 +2169,19 @@
         {
           "title": "SEMICONDUCTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-1_R-10067866"
         },
         {
           "title": "SEMICONDUCTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUCTOR-ASSEMBLER-1_R-10067869"
         },
         {
           "title": "SEMICONDUTOR ASSEMBLER 1",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-01",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/SEMICONDUTOR-ASSEMBLER-1_R-10068191"
         },
         {
@@ -2373,6 +2343,12 @@
       "careers_url": "https://altera.wd1.myworkdayjobs.com/Altera?locations=7a5690ab19831000af4c4eb8a6230000",
       "jobs": [
         {
+          "title": "Product Development Engineer",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "2026-12-30",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Development-Engineer_R03672"
+        },
+        {
           "title": "FPGA IP Logic Design Engineer Intern",
           "location": "Penang 15, Penang, Malaysia",
           "posted": "2026-12-23",
@@ -2439,12 +2415,6 @@
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/FPGA-Board-Applications-Engineer_R03120-1"
         },
         {
-          "title": "Product Development Engineer",
-          "location": "Penang 15, Penang, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Product-Development-Engineer_R03359"
-        },
-        {
           "title": "Tax Analyst",
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
@@ -2491,18 +2461,6 @@
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/HLD-Validation-Technical-Lead_R03264"
-        },
-        {
-          "title": "Senior/Staff Configuration Applications Engineer",
-          "location": "Penang 15, Penang, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Senior-Staff-Configuration-Applications-Engineer_R02903"
-        },
-        {
-          "title": "Application Engineer",
-          "location": "Penang 15, Penang, Malaysia",
-          "posted": "Posted 30+ Days Ago",
-          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Application-Engineer_R03379"
         },
         {
           "title": "FPGA Development Tools Engineer",
@@ -2611,11 +2569,16 @@
           "location": "Penang 15, Penang, Malaysia",
           "posted": "Posted 30+ Days Ago",
           "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/DFT-Architect_R02681"
+        },
+        {
+          "title": "Principal NoC IP Micro-Architect",
+          "location": "Penang 15, Penang, Malaysia",
+          "posted": "Posted 30+ Days Ago",
+          "url": "https://altera.wd1.myworkdayjobs.com/Altera/job/Penang-15-Penang-Malaysia/Principal-NoC-IP-Micro-Architect_R02673"
         }
       ],
-      "total": 41,
-      "source": "workday",
-      "stale": true
+      "total": 39,
+      "source": "workday"
     },
     "nexperia": {
       "name": "Nexperia",
