@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T03:19:52Z",
+  "updated": "2027-01-02T02:59:53Z",
   "companies": {
     "aemulus": {
       "name": "Aemulus Holdings Berhad",
@@ -1313,8 +1313,7 @@
         }
       ],
       "total": 10,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "sidec": {
       "name": "MDEC",
@@ -1351,8 +1350,7 @@
       "careers_url": "https://www.tel.com/careers/",
       "jobs": [],
       "total": 0,
-      "source": "workday",
-      "stale": true
+      "source": "workday"
     },
     "tf-amd": {
       "name": "TongFu Microelectronics",
@@ -2073,7 +2071,8 @@
         }
       ],
       "total": 6,
-      "source": "workday"
+      "source": "workday",
+      "stale": true
     },
     "nxp": {
       "name": "NXP Semiconductors",
@@ -2163,7 +2162,7 @@
         {
           "title": "NPI Product Engineer",
           "location": "Kuala Lumpur",
-          "posted": "2026-12-02",
+          "posted": "Posted 30+ Days Ago",
           "url": "https://nxp.myworkdayjobs.com/careers/job/Kuala-Lumpur/NPI-Product-Engineer_R-10067484-1"
         },
         {
